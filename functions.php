@@ -39,7 +39,32 @@ add_action('wp_enqueue_scripts', function() {
     // Montserrat já é carregado pelo nosso eme-fonts, remover duplicata Elementor
     wp_dequeue_style('elementor-gf-montserrat');
     wp_deregister_style('elementor-gf-montserrat');
+
+    // PERFORMANCE + ERRO JS: as páginas são montadas por shortcode, não pelo Elementor.
+    // O JS do Elementor no front só gera peso e o erro "elementorFrontendConfig is not defined"
+    // (o LiteSpeed combina o script antes da configuração inline). Fica ativo no editor/preview.
+    if (!eme_is_elementor_editing()) {
+        foreach (array('elementor-frontend', 'elementor-frontend-modules', 'elementor-webpack-runtime', 'elementor-waypoints', 'elementor-dialog') as $handle) {
+            wp_dequeue_script($handle);
+        }
+    }
 }, 9999);
+
+/**
+ * Indica se a requisição atual é o editor/preview do Elementor (onde o JS dele é necessário).
+ *
+ * @return bool
+ */
+function eme_is_elementor_editing() {
+    if (is_admin() || isset($_GET['elementor-preview']) || isset($_GET['elementor_library'])) {
+        return true;
+    }
+    return is_user_logged_in() && isset($_GET['action']) && $_GET['action'] === 'elementor';
+}
+
+// Impede o Elementor de imprimir Google Fonts próprias (Roboto, Roboto Slab, Open Sans, Montserrat
+// com todos os pesos). O tema já carrega Montserrat + Source Sans 3.
+add_filter('elementor/frontend/print_google_fonts', '__return_false');
 
 // 2. Preconnect para Google Fonts (declarado apenas no header.php — evitar duplicação)
 
@@ -48,57 +73,19 @@ add_action('after_setup_theme', function() {
     remove_action('hello_elementor_header_display', 'hello_elementor_header_display');
 }, 100);
 
-// 4. Carregar automaticamente todos os arquivos de shortcode
-$shortcodes_path = get_stylesheet_directory() . '/shortcodes/*.php';
-foreach (glob($shortcodes_path) as $file) {
-    require_once $file;
+// 4. Carregar os shortcodes em uso (lista explícita: arquivos legados que ainda existam no
+// servidor, como aulas.php e blog.php, não são carregados e não causam colisão de nomes).
+$eme_shortcodes = array('amigos', 'contato', 'cursos', 'estudio', 'eventos', 'faq', 'galeria', 'home', 'politicas', 'professores', 'projetos', 'quemsomos');
+foreach ($eme_shortcodes as $eme_shortcode) {
+    $eme_file = get_stylesheet_directory() . '/shortcodes/' . $eme_shortcode . '.php';
+    if (file_exists($eme_file)) {
+        require_once $eme_file;
+    }
 }
+unset($eme_shortcodes, $eme_shortcode, $eme_file);
 
-// 5. Processamento AJAX do Formulário de Contato com Envio Real via wp_mail()
-add_action('wp_ajax_eme_submit_contact', 'eme_handle_contact_submission');
-add_action('wp_ajax_nopriv_eme_submit_contact', 'eme_handle_contact_submission');
-
-function eme_handle_contact_submission() {
-    $nome     = isset($_POST['nome']) ? sanitize_text_field($_POST['nome']) : '';
-    $email    = isset($_POST['email']) ? sanitize_email($_POST['email']) : '';
-    $telefone = isset($_POST['telefone']) ? sanitize_text_field($_POST['telefone']) : '';
-    $assunto  = isset($_POST['assunto']) ? sanitize_text_field($_POST['assunto']) : 'Contato via Site EME';
-    $curso    = isset($_POST['curso']) ? sanitize_text_field($_POST['curso']) : '';
-    $mensagem = isset($_POST['mensagem']) ? sanitize_textarea_field($_POST['mensagem']) : '';
-
-    // Validação de campos obrigatórios essenciais
-    if (empty($nome) || empty($email)) {
-        wp_send_json_error(array('message' => 'Por favor, preencha seu nome e e-mail de contato.'));
-    }
-
-    if (empty($mensagem)) {
-        $mensagem = "Solicitação de agendamento de visita presencial / contato enviado através da Página Inicial da EME.";
-    }
-
-    $to = array('contato@escolaeme.com');
-    $subject = 'Nova Mensagem do Site EME: ' . $assunto;
-    $body  = "Nova mensagem recebida através do site da EME (escolaeme.com):\n\n";
-    $body .= "Nome: " . $nome . "\n";
-    $body .= "E-mail: " . $email . "\n";
-    $body .= "Telefone/WhatsApp: " . $telefone . "\n";
-    $body .= "Assunto: " . $assunto . "\n";
-    if (!empty($curso)) {
-        $body .= "Curso de Interesse: " . $curso . "\n";
-    }
-    $body .= "\nMensagem:\n" . $mensagem . "\n\n";
-    $body .= "----------------------------------------\n";
-    $body .= "Enviado em " . date('d/m/Y H:i');
-
-    $headers = array(
-        'Content-Type: text/plain; charset=UTF-8',
-        'From: Escola de Música Esperança <contato@escolaeme.com>',
-        'Reply-To: ' . $nome . ' <' . $email . '>'
-    );
-
-    $sent = @wp_mail($to, $subject, $body, $headers);
-
-    wp_send_json_success(array('message' => 'Obrigado! Sua mensagem foi recebida e enviada com sucesso para nossa equipe (contato@escolaeme.com).'));
-}
+// 5. Formulários de contato: Home e /contato usam o formulário do Emusys (iframe).
+// O antigo handler AJAX eme_submit_contact foi removido.
 
 // Forçar e-mail remetente oficial contato@escolaeme.com para todas as mensagens de sistema
 add_filter('wp_mail_from', function($original_email) {
@@ -108,49 +95,184 @@ add_filter('wp_mail_from_name', function($original_name) {
     return 'Escola de Música Esperança — EME';
 });
 
-// 6. SEO & Google Search: Schema.org Structured Data + OpenGraph Meta Tags
+// 6. SEO: descrição, OpenGraph por página e dados estruturados (Schema.org)
+
+/**
+ * Dados de SEO por slug de página: título e descrição para OpenGraph e fallback de meta description.
+ *
+ * @return array<string, array{title: string, desc: string}>
+ */
+function eme_seo_pages() {
+    return array(
+        'home'          => array('title' => 'Escola de Música Esperança — EME', 'desc' => 'Aulas de música em Belo Horizonte (Padre Eustáquio): violão, piano, canto, bateria, cordas e musicalização infantil, para crianças, jovens e adultos.'),
+        'quem-somos'    => array('title' => 'Quem Somos — EME', 'desc' => 'Conheça a história, a missão e a proposta pedagógica da Escola de Música Esperança, em Belo Horizonte.'),
+        'aulas'         => array('title' => 'Aulas de música em Belo Horizonte — EME', 'desc' => 'Violão, guitarra, piano, canto, bateria, violino, contrabaixo, sopros, musicalização infantil e prática de banda na EME.'),
+        'professores'   => array('title' => 'Professores de música — EME', 'desc' => 'Conheça os professores da EME: músicos com formação acadêmica e experiência em palco, orquestras e estúdio.'),
+        'eventos'       => array('title' => 'Eventos e recitais — EME', 'desc' => 'Recitais, Casa Aberta e workshops da Escola de Música Esperança, em Belo Horizonte.'),
+        'projetos'      => array('title' => 'Projetos — EME', 'desc' => 'Projetos da Escola de Música Esperança: Amigos da EME (bolsas de estudo) e Estúdio de ensaio e gravação.'),
+        'amigos-da-eme' => array('title' => 'Amigos da EME — bolsas de música', 'desc' => 'Apoie o Amigos da EME e ajude a oferecer bolsas de estudo em música para crianças e jovens em Belo Horizonte.'),
+        'estudio'       => array('title' => 'Estúdio de ensaio e gravação — EME', 'desc' => 'Estúdio da EME para ensaios e gravações no bairro Padre Eustáquio, em Belo Horizonte.'),
+        'galeria'       => array('title' => 'Galeria — EME', 'desc' => 'Fotos e vídeos das aulas, recitais, workshops e do espaço da Escola de Música Esperança.'),
+        'faq'           => array('title' => 'Perguntas frequentes — EME', 'desc' => 'Tire suas dúvidas sobre aulas, modalidades, horários, matrícula, bolsas e mensalidades da EME.'),
+        'contato'       => array('title' => 'Contato — EME', 'desc' => 'Fale com a EME: Rua Bonaparte, 86, Padre Eustáquio, Belo Horizonte. WhatsApp (31) 98420-1358.'),
+        'politicas'     => array('title' => 'Política de privacidade — EME', 'desc' => 'Como a Escola de Música Esperança coleta, usa e protege seus dados pessoais, conforme a LGPD.'),
+    );
+}
+
+/**
+ * Retorna título, descrição, URL e imagem de compartilhamento da página atual.
+ *
+ * @return array{title: string, desc: string, url: string, image: string}
+ */
+function eme_seo_current() {
+    $pages = eme_seo_pages();
+    $slug  = (is_front_page() || is_home()) ? 'home' : (is_page() ? get_post_field('post_name', get_queried_object_id()) : '');
+    $data  = isset($pages[$slug]) ? $pages[$slug] : array(
+        'title' => wp_get_document_title(),
+        'desc'  => $pages['home']['desc'],
+    );
+
+    $url = is_front_page() ? home_url('/') : (is_singular() ? get_permalink() : home_url(add_query_arg(array(), $GLOBALS['wp']->request ?? '')));
+
+    $image = '';
+    if (is_singular() && has_post_thumbnail()) {
+        $image = get_the_post_thumbnail_url(null, 'large');
+    }
+    if (!$image) {
+        $image = EME_SHARE_IMAGE;
+    }
+
+    return array('title' => $data['title'], 'desc' => $data['desc'], 'url' => $url, 'image' => $image);
+}
+
+// Imagem padrão de compartilhamento (trocar por uma foto real 1200x630 quando houver).
+if (!defined('EME_SHARE_IMAGE')) {
+    define('EME_SHARE_IMAGE', 'https://escolaeme.com/wp-content/uploads/2026/08/eme-horizontal-verde-renovo-scaled-e1787075643364.png');
+}
+
+// Captura o <head> para não duplicar a meta description: se um plugin de SEO já imprimiu uma,
+// ela é mantida e reaproveitada no OpenGraph; senão, o tema imprime a sua.
 add_action('wp_head', function() {
+    if (!is_admin() && !is_feed()) {
+        ob_start();
+    }
+}, 0);
+
+add_action('wp_head', function() {
+    if (is_admin() || is_feed()) {
+        return;
+    }
+    $head = ob_get_clean();
+    if ($head === false) {
+        return;
+    }
+    $seo = eme_seo_current();
+
+    $plugin_desc = '';
+    if (preg_match('/<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)["\']/i', $head, $m)) {
+        $plugin_desc = html_entity_decode($m[1], ENT_QUOTES, 'UTF-8');
+    }
+    $desc = $plugin_desc !== '' ? $plugin_desc : $seo['desc'];
+
+    echo $head; // phpcs:ignore WordPress.Security.EscapeOutput -- saída original do wp_head.
+
+    if ($plugin_desc === '') {
+        echo '<meta name="description" content="' . esc_attr($desc) . '" />' . "\n";
+    }
+    if (is_search() || is_404()) {
+        return;
+    }
     ?>
     <meta property="og:site_name" content="Escola de Música Esperança — EME" />
+    <meta property="og:locale" content="pt_BR" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Escola de Música Esperança — EME | Arte, Fé e Excelência" />
-    <meta property="og:description" content="Escola de Música Esperança (EME). Formação musical completa em diversas modalidades musicais, corpo docente qualificado e estrutura de ponta em Belo Horizonte (Padre Eustáquio)." />
-    <meta property="og:url" content="https://escolaeme.com/" />
-    <meta name="description" content="Escola de Música Esperança (EME) — Projeto da Igreja Esperança. Cursos didáticos de música, instrumentos e canto com foco em excelência e propósito comunitário em Belo Horizonte." />
-    
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Escola de Música Esperança",
-      "alternateName": ["EME", "Escola EME", "EME Música Esperança"],
-      "url": "https://escolaeme.com/",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Escola de Música Esperança — EME",
-        "logo": "https://escolaeme.com/wp-content/uploads/2026/08/eme-horizontal-verde-renovo-scaled-e1787075643364.png"
-      }
-    }
-    </script>
+    <meta property="og:title" content="<?php echo esc_attr($seo['title']); ?>" />
+    <meta property="og:description" content="<?php echo esc_attr($desc); ?>" />
+    <meta property="og:url" content="<?php echo esc_url($seo['url']); ?>" />
+    <meta property="og:image" content="<?php echo esc_url($seo['image']); ?>" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="<?php echo esc_attr($seo['title']); ?>" />
+    <meta name="twitter:description" content="<?php echo esc_attr($desc); ?>" />
+    <meta name="twitter:image" content="<?php echo esc_url($seo['image']); ?>" />
     <?php
-}, 5);
+    eme_print_schema();
+}, PHP_INT_MAX);
 
-// 7. Configuração dinâmica das opções de título e tagline no banco do WordPress
-add_action('init', function() {
-    if (get_option('blogname') !== 'Escola de Música Esperança — EME') {
-        update_option('blogname', 'Escola de Música Esperança — EME');
+/**
+ * Imprime o JSON-LD: site + escola (endereço, contato, horário) em todas as páginas e FAQPage no /faq.
+ */
+function eme_print_schema() {
+    $logo = 'https://escolaeme.com/wp-content/uploads/2026/08/eme-horizontal-verde-renovo-scaled-e1787075643364.png';
+    $graph = array(
+        array(
+            '@type'         => 'WebSite',
+            '@id'           => home_url('/#website'),
+            'name'          => 'Escola de Música Esperança',
+            'alternateName' => array('EME', 'Escola EME'),
+            'url'           => home_url('/'),
+            'inLanguage'    => 'pt-BR',
+            'publisher'     => array('@id' => home_url('/#escola')),
+        ),
+        array(
+            '@type'     => array('EducationalOrganization', 'LocalBusiness'),
+            '@id'       => home_url('/#escola'),
+            'name'      => 'Escola de Música Esperança — EME',
+            'url'       => home_url('/'),
+            'logo'      => $logo,
+            'image'     => $logo,
+            'telephone' => '+55-31-98420-1358',
+            'email'     => 'contato@escolaeme.com',
+            'address'   => array(
+                '@type'           => 'PostalAddress',
+                'streetAddress'   => 'Rua Bonaparte, 86',
+                'addressLocality' => 'Belo Horizonte',
+                'addressRegion'   => 'MG',
+                'postalCode'      => '30720-070',
+                'addressCountry'  => 'BR',
+            ),
+            'areaServed'                => 'Belo Horizonte',
+            'openingHoursSpecification' => array(
+                '@type'     => 'OpeningHoursSpecification',
+                'dayOfWeek' => array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'),
+                'opens'     => '08:00',
+                'closes'    => '22:00',
+            ),
+            'sameAs'         => array('https://www.instagram.com/eme.esperanca/'),
+            'parentOrganization' => array('@type' => 'Organization', 'name' => 'Igreja Esperança'),
+        ),
+    );
+
+    if (is_page('faq') && function_exists('eme_get_faqs')) {
+        $questions = array();
+        foreach (eme_get_faqs() as $faq) {
+            $questions[] = array(
+                '@type'          => 'Question',
+                'name'           => $faq['pergunta'],
+                'acceptedAnswer' => array('@type' => 'Answer', 'text' => $faq['resposta']),
+            );
+        }
+        $graph[] = array('@type' => 'FAQPage', 'mainEntity' => $questions);
     }
-    if (get_option('blogdescription') !== 'Arte, Fé e Excelência no Ensino Musical em Belo Horizonte') {
-        update_option('blogdescription', 'Arte, Fé e Excelência no Ensino Musical em Belo Horizonte');
-    }
-});
+
+    echo '<script type="application/ld+json">' . wp_json_encode(array('@context' => 'https://schema.org', '@graph' => $graph), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
+}
+
+// Remove o login de usuários do sitemap público (/author/...).
+add_filter('wp_sitemaps_add_provider', function($provider, $name) {
+    return $name === 'users' ? false : $provider;
+}, 10, 2);
+
+// 7. Nome e descrição do site: configurados uma vez em Configurações > Geral
+// ("Escola de Música Esperança — EME" / "Arte, Fé e Excelência no Ensino Musical em Belo Horizonte").
 
 // 8. Título super limpo, curto e elegante nas guias dos navegadores ("Página — EME")
 add_filter('document_title_parts', function($title) {
     if (is_front_page() || is_home()) {
         return array('title' => 'EME — Escola de Música Esperança');
     }
-    $page_title = isset($title['title']) ? $title['title'] : '';
+    $page_title = isset($title['title']) ? trim($title['title']) : '';
+    // Títulos de SEO que já terminam com a marca ("... | EME") não recebem "— EME" de novo.
+    $page_title = preg_replace('/\s*[|\-–—]\s*EME$/u', '', $page_title);
     return array('title' => $page_title, 'site' => 'EME');
 }, 99999);
 
@@ -223,3 +345,41 @@ function eme_get_instrument_svg($key, $size = 36) {
 
 
 
+
+/**
+ * 11. Converte a URL de uma imagem da Biblioteca de Mídia na URL de um tamanho menor gerado pelo
+ * WordPress (ex.: "medium", até 300 px). Se a imagem não estiver na biblioteca, devolve a URL original.
+ *
+ * @param string $url  URL do arquivo enviado (pode ser a versão "-scaled").
+ * @param string $size Tamanho registrado no WordPress.
+ * @return string
+ */
+function eme_sized_image_url($url, $size = 'medium') {
+    $id = attachment_url_to_postid($url);
+    if ($id) {
+        $sized = wp_get_attachment_image_url($id, $size);
+        if ($sized) {
+            return $sized;
+        }
+    }
+    return $url;
+}
+
+/**
+ * 12. Tag do contêiner de conteúdo aberto no header.php e fechado no footer.php.
+ * Nas páginas do tema (shortcodes e 404 próprio) é o <main>; nos templates do tema pai, que já
+ * têm o próprio <main>, vira <div> para não haver dois landmarks principais.
+ *
+ * @return string "main" ou "div"
+ */
+function eme_main_tag() {
+    return (is_front_page() || is_page() || is_404()) ? 'main' : 'div';
+}
+
+/**
+ * 13. Tags do Google: o site não exibe anúncios e o Analytics já é enviado pelo MonsterInsights
+ * (G-FVYX2L1QW7). A tag do Site Kit (GT-5TJM2963) aponta para a mesma propriedade e duplicava as visitas.
+ * O Site Kit continua no painel para Search Console e relatórios.
+ */
+add_filter('googlesitekit_adsense_tag_blocked', '__return_true');
+add_filter('googlesitekit_analytics-4_tag_blocked', '__return_true');

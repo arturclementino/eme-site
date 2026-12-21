@@ -9,70 +9,75 @@ if (!defined('ABSPATH')) {
 }
 
 function eme_shortcode_eventos($atts) {
-    $proximos_eventos = [
-        [
-            'titulo' => 'I Casa Aberta EME',
-            'data' => '1ª Quinta-feira do Mês',
-            'horario' => '19:30 - 21:00',
-            'local' => 'Sede EME (Rua Bonaparte, 86 — Padre Eustáquio, BH)',
-            'categoria' => 'Pocket Show & Convivência',
-            'publico' => 'Comunidade, Alunos e Famílias (Entrada Franca)',
-            'desc' => 'Pocket show intimista com música ao vivo, gastronomia e apresentação de alunos e professores da EME na área externa da escola.',
-            'img' => 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=600&q=75',
-            'sympla_url' => 'https://www.sympla.com.br/produtor/escolaeme',
-            'status' => 'disponivel'
-        ],
-        [
-            'titulo' => 'Curso Complementar: Harmonia Funcional',
-            'data' => 'Encontros Semanais (Inscrições Abertas)',
-            'horario' => '19:00 - 20:30',
-            'local' => 'Sede EME (Rua Bonaparte, 86 — Padre Eustáquio, BH)',
-            'categoria' => 'Curso Complementar',
-            'publico' => 'Instrumentistas Intermediários e Avançados',
-            'desc' => 'Ministrado pela coordenação pedagógica da EME. Aprofundamento em rearmonização, modulação, campo harmônico menor e arranjos práticos.',
-            'img' => 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=600&q=75',
-            'sympla_url' => 'https://www.sympla.com.br/produtor/escolaeme',
-            'status' => 'disponivel'
-        ],
-        [
-            'titulo' => 'Workshop de Bateria',
-            'data' => 'Edição Semestral',
-            'horario' => '09:00 - 11:30 (Duração: 2h30)',
-            'local' => 'Estúdio EME (Rua Bonaparte, 86 — Padre Eustáquio, BH)',
-            'categoria' => 'Workshop Técnico',
-            'publico' => 'Bateristas e Estudantes',
-            'desc' => 'Ministrado pelo Prof. Rodrigo Leles. Regulagem de hardware, afinação e práticas de estúdio.',
-            'img' => 'https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=600&q=75',
-            'sympla_url' => 'https://www.sympla.com.br/produtor/escolaeme',
-            'status' => 'disponivel'
-        ],
-        [
-            'titulo' => 'Recitais de 2º Semestre EME',
-            'data' => '10 e 11 de Novembro',
-            'horario' => '19:00 - 21:30',
-            'local' => 'Auditório Principal — Igreja Esperança (Belo Horizonte / MG)',
-            'categoria' => 'Recital Semestral',
-            'publico' => 'Alunos, Familiares e Comunidade',
-            'desc' => 'Grande audição de encerramento semestral reunindo apresentações solo e turmas de prática de conjunto de todas as modalidades da EME.',
-            'img' => 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=75',
-            'sympla_url' => 'https://www.sympla.com.br/produtor/escolaeme',
-            'status' => 'em_breve'
-        ]
-    ];
+    // Próximos eventos confirmados. Lista vazia mostra o aviso "agenda em breve".
+    // Formato: titulo, data, horario, local, categoria, publico, desc, img (URL da Mídia), sympla_url.
+    $proximos_eventos = [];
 
+    // Eventos já realizados (mais recente primeiro). 'album' é opcional (link público de fotos).
     $eventos_anteriores = [
         [
-            'titulo' => 'Recitais do 1º Semestre',
-            'data' => 'Junho de 2026',
-            'badge' => 'Apresentação Semestral',
-            'desc' => 'Primeira grande audição do ano reunindo alunos em apresentações solo e conjuntos no auditório da Igreja Esperança.'
+            'titulo' => 'Recital Trilha Orquestral',
+            'data' => 'Novembro de 2026',
+            'badge' => 'Recital do 2º semestre',
+            'desc' => 'Alunos de cordas, sopros e piano apresentaram o repertório erudito do semestre no auditório da Igreja Esperança.',
+            'img' => 'https://escolaeme.com/wp-content/uploads/2026/12/eme-recital-orquestral-alunos-de-cordas-no-recital-trilha-orquestral.jpg',
+            'album' => 'https://photos.app.goo.gl/T8sz4f6f9HjmUCdb7'
+        ],
+        [
+            'titulo' => 'Recital Trilha Popular',
+            'data' => 'Novembro de 2026',
+            'badge' => 'Recital do 2º semestre',
+            'desc' => 'Voz, violão, guitarra, bateria e bandas de alunos em uma noite de música popular no auditório da Igreja Esperança.',
+            'img' => 'https://escolaeme.com/wp-content/uploads/2026/12/eme-recital-popular-aluna-em-voz-e-violao-no-recital-trilha-popular.jpg',
+            'album' => 'https://photos.app.goo.gl/kMky32HNPr87tF8AA'
+        ],
+        [
+            'titulo' => 'II Casa Aberta: Daniel Faria Sexteto',
+            'data' => 'Outubro de 2026',
+            'badge' => 'Projeto Casa Aberta',
+            'desc' => 'Segunda edição do Casa Aberta, com o sexteto do professor Daniel Faria tocando ao vivo na varanda da EME.',
+            'img' => 'https://escolaeme.com/wp-content/uploads/2026/12/eme-casa-aberta-2-daniel-faria-sexteto-na-ii-casa-aberta.jpg',
+            'album' => 'https://photos.app.goo.gl/R7vv7vuzziJC4jqv9'
+        ],
+        [
+            'titulo' => 'I Casa Aberta: Ana Esther Duo',
+            'data' => 'Setembro de 2026',
+            'badge' => 'Projeto Casa Aberta',
+            'desc' => 'Estreia do projeto Casa Aberta, com música ao vivo e convivência entre alunos, famílias e comunidade na sede da EME.',
+            'img' => 'https://escolaeme.com/wp-content/uploads/2026/12/eme-casa-aberta-1-ana-esther-duo-na-i-casa-aberta.jpg',
+            'album' => 'https://photos.app.goo.gl/QuaztKUJr8yqrjq29'
+        ],
+        [
+            'titulo' => 'Recital do 1º semestre',
+            'data' => '11 de junho de 2026',
+            'badge' => 'Recital do 1º semestre',
+            'desc' => 'Primeira grande audição do ano, com apresentações solo e em conjunto no auditório da Igreja Esperança.',
+            'img' => 'https://escolaeme.com/wp-content/uploads/2026/12/eme-recital-jun-conjunto-de-alunos-no-recital-de-junho-de-2026.jpg',
+            'album' => 'https://photos.app.goo.gl/TTQHVE8LeQVKjefA8'
         ],
         [
             'titulo' => 'Harmonia Funcional — Módulo I',
-            'data' => '1º Semestre de 2026',
-            'badge' => 'Curso Complementar',
-            'desc' => 'Lançamento da linha de cursos complementares da EME ministrado pelo Prof. João Camilo.'
+            'data' => '1º semestre de 2026',
+            'badge' => 'Curso complementar',
+            'desc' => 'Lançamento da linha de cursos complementares da EME, ministrado pelo Prof. João Camilo.'
         ]
+    ];
+
+    // Fotos do carrossel de eventos realizados (mais recentes primeiro): arquivo em uploads/2026/12, largura, altura, legenda.
+    $eme_fotos_eventos = [
+        ['eme-recital-orquestral-alunos-de-cordas-no-recital-trilha-orquestral.jpg', 1600, 1067, 'Alunos de cordas no Recital Trilha Orquestral'],
+        ['eme-recital-orquestral-violinista-no-recital-trilha-orquestral.jpg', 1067, 1600, 'Violinista no Recital Trilha Orquestral'],
+        ['eme-recital-orquestral-publico-no-recital-trilha-orquestral.jpg', 1600, 1067, 'Público no Recital Trilha Orquestral'],
+        ['eme-recital-popular-aluna-em-voz-e-violao-no-recital-trilha-popular.jpg', 1067, 1600, 'Aluna em voz e violão no Recital Trilha Popular'],
+        ['eme-recital-popular-publico-no-recital-trilha-popular.jpg', 1067, 1600, 'Público no Recital Trilha Popular'],
+        ['eme-casa-aberta-2-daniel-faria-sexteto-na-ii-casa-aberta.jpg', 1067, 1600, 'Daniel Faria Sexteto na II Casa Aberta'],
+        ['eme-casa-aberta-2-saxofone-na-ii-casa-aberta.jpg', 1067, 1600, 'Saxofone na II Casa Aberta'],
+        ['eme-casa-aberta-2-varanda-da-eme-preparada-para-a-ii-casa-aberta.jpg', 900, 1600, 'Varanda da EME preparada para a II Casa Aberta'],
+        ['eme-casa-aberta-1-ana-esther-duo-na-i-casa-aberta.jpg', 900, 1600, 'Ana Esther Duo na I Casa Aberta'],
+        ['eme-casa-aberta-1-palco-da-i-casa-aberta-na-varanda-da-eme.jpg', 1067, 1600, 'Palco da I Casa Aberta na varanda da EME'],
+        ['eme-recital-jun-conjunto-de-alunos-no-recital-de-junho-de-2026.jpg', 1600, 1067, 'Conjunto de alunos no Recital de junho de 2026'],
+        ['eme-recital-jun-aluno-ao-violao-no-recital-de-junho-de-2026.jpg', 1600, 1067, 'Aluno ao violão no Recital de junho de 2026'],
+        ['eme-recital-jun-professor-e-aluno-no-recital-de-junho-de-2026.jpg', 1067, 1600, 'Professor e aluno no Recital de junho de 2026'],
     ];
 
     ob_start();
@@ -113,6 +118,17 @@ function eme_shortcode_eventos($atts) {
                 <div class="eme-divider"></div>
                 <p class="eme-section-desc">Confira os eventos com inscrições abertas ou programação confirmada.</p>
 
+                <?php if (empty($proximos_eventos)): ?>
+                    <div class="eme-events-empty">
+                        <h3>A agenda de 2027 será divulgada em breve</h3>
+                        <p>Recitais, Casa Aberta e workshops são anunciados no Instagram e no Sympla da EME.</p>
+                        <div class="eme-events-empty-actions">
+                            <a href="https://www.instagram.com/eme.esperanca/" target="_blank" rel="noopener noreferrer" class="eme-btn-primary">Seguir @eme.esperanca</a>
+                            <a href="https://www.sympla.com.br/produtor/escolaeme" target="_blank" rel="noopener noreferrer" class="eme-btn-outline">Ver o Sympla da EME</a>
+                        </div>
+                    </div>
+                <?php endif; ?>
+
                 <div class="eme-events-list">
                     <?php foreach ($proximos_eventos as $evt): 
                         $sympla_link = isset($evt['sympla_url']) ? $evt['sympla_url'] : 'https://www.sympla.com.br/produtor/escolaeme';
@@ -120,7 +136,7 @@ function eme_shortcode_eventos($atts) {
                     ?>
                         <div class="eme-event-card">
                             <div class="eme-event-img">
-                                <img src="<?php echo esc_url($evt['img']); ?>" alt="<?php echo esc_attr($evt['titulo']); ?>" decoding="async" loading="lazy" />
+                                <img src="<?php echo esc_url(eme_sized_image_url($evt['img'], 'medium_large')); ?>" alt="<?php echo esc_attr($evt['titulo']); ?>" decoding="async" loading="lazy" />
                                 <span class="eme-event-tag"><?php echo esc_html($evt['categoria']); ?></span>
                             </div>
                             <div class="eme-event-content">
@@ -150,18 +166,51 @@ function eme_shortcode_eventos($atts) {
             </div>
         </section>
 
+        <!-- Carrossel de fotos dos eventos realizados -->
+        <section class="eme-section eme-events-carousel-section" aria-labelledby="eme-carrossel-titulo">
+            <div class="eme-container">
+                <h2 class="eme-section-title" id="eme-carrossel-titulo">Momentos dos nossos eventos</h2>
+                <div class="eme-divider"></div>
+                <div class="eme-carousel" data-eme-carousel>
+                    <button type="button" class="eme-carousel-btn eme-carousel-prev" aria-label="Fotos anteriores" aria-controls="eme-carrossel-eventos">
+                        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <ul class="eme-carousel-track" id="eme-carrossel-eventos" tabindex="0" aria-label="Fotos dos eventos realizados">
+                        <?php foreach ($eme_fotos_eventos as $i => $foto):
+                            $foto_url = 'https://escolaeme.com/wp-content/uploads/2026/12/' . $foto[0]; ?>
+                            <li class="eme-carousel-slide">
+                                <figure>
+                                    <img src="<?php echo esc_url(eme_sized_image_url($foto_url, 'medium_large')); ?>" alt="<?php echo esc_attr($foto[3]); ?>" width="<?php echo (int) $foto[1]; ?>" height="<?php echo (int) $foto[2]; ?>" decoding="async"<?php echo $i > 2 ? ' loading="lazy"' : ''; ?> />
+                                    <figcaption><?php echo esc_html($foto[3]); ?></figcaption>
+                                </figure>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <button type="button" class="eme-carousel-btn eme-carousel-next" aria-label="Próximas fotos" aria-controls="eme-carrossel-eventos">
+                        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
         <!-- Eventos Anteriores -->
         <section class="eme-section eme-bg-light">
             <div class="eme-container">
-                <h2 class="eme-section-title">Eventos Anteriores</h2>
+                <h2 class="eme-section-title">Eventos Realizados</h2>
                 <div class="eme-divider"></div>
                 <div class="eme-grid-2">
                     <?php foreach ($eventos_anteriores as $prev): ?>
                         <div class="eme-prev-event-card" style="padding: 28px; background: #FFFFFF; border-radius: 14px; border: 1px solid #E2DACD;">
-                            <span class="eme-prev-date" style="color: #C17B4A; font-weight: 600; font-size: 13px; display: block; margin-bottom: 6px;"><?php echo esc_html($prev['data']); ?></span>
-                            <h4 style="color: #0F2E23; font-size: 18px; margin: 0 0 10px; font-weight: 600;"><?php echo esc_html($prev['titulo']); ?></h4>
+                            <?php if (!empty($prev['img'])): ?>
+                                <img class="eme-prev-event-photo" src="<?php echo esc_url(eme_sized_image_url($prev['img'], 'medium_large')); ?>" alt="<?php echo esc_attr($prev['titulo']); ?>" width="768" height="480" loading="lazy" decoding="async" />
+                            <?php endif; ?>
+                            <span class="eme-prev-date" style="color: var(--terracota-texto); font-weight: 600; font-size: 13px; display: block; margin-bottom: 6px;"><?php echo esc_html($prev['data']); ?></span>
+                            <h3 style="color: #0F2E23; font-size: 18px; margin: 0 0 10px; font-weight: 600;"><?php echo esc_html($prev['titulo']); ?></h3>
                             <p style="color: #555555; font-size: 14px; margin: 0 0 12px; line-height: 1.6; font-weight: 400;"><?php echo esc_html($prev['desc']); ?></p>
                             <span class="eme-prev-badge" style="background: rgba(45,106,79,0.1); color: #2D6A4F; font-weight: 500; font-size: 12px; padding: 4px 12px; border-radius: 20px; display: inline-block;"><?php echo esc_html($prev['badge']); ?></span>
+                            <?php if (!empty($prev['album'])): ?>
+                                <a class="eme-prev-album-link" href="<?php echo esc_url($prev['album']); ?>" target="_blank" rel="noopener noreferrer">Ver álbum de fotos</a>
+                            <?php endif; ?>
                         </div>
                     <?php endforeach; ?>
                 </div>

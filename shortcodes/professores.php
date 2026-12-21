@@ -225,6 +225,7 @@ function eme_shortcode_professores($atts) {
                 </div>
 
                 <!-- Grid de Cards dos Professores (Ordem Alfabética) -->
+                <h2 class="eme-sr-only">Corpo docente</h2>
                 <div class="eme-grid-3 eme-prof-grid">
                     <?php foreach ($professores as $prof): 
                         $primeiro_nome = explode(' ', $prof['nome'])[0];
@@ -235,7 +236,7 @@ function eme_shortcode_professores($atts) {
                             <div class="eme-prof-header">
                                 <div class="eme-prof-avatar">
                                     <?php if (!empty($prof['foto'])): ?>
-                                        <img src="<?php echo esc_url($prof['foto']); ?>" alt="<?php echo esc_attr($prof['nome']); ?>" class="eme-prof-img <?php echo esc_attr($prof['foto_class'] ?? ''); ?>" style="<?php echo esc_attr($prof['foto_style'] ?? ''); ?>" decoding="async" loading="lazy" />
+                                        <img src="<?php echo esc_url(eme_sized_image_url($prof['foto'], 'medium')); ?>" alt="<?php echo esc_attr($prof['nome']); ?>" width="96" height="96" class="eme-prof-img <?php echo esc_attr($prof['foto_class'] ?? ''); ?>" style="<?php echo esc_attr($prof['foto_style'] ?? ''); ?>" decoding="async" loading="lazy" />
                                     <?php else: ?>
                                         <span><?php echo esc_html(mb_substr($prof['nome'], 0, 1)); ?></span>
                                     <?php endif; ?>
@@ -255,7 +256,7 @@ function eme_shortcode_professores($atts) {
                                 </div>
                             </div>
                             <div class="eme-prof-footer">
-                                <a href="<?php echo esc_url($wa_link); ?>" target="_blank" class="eme-prof-wa-btn" title="Falar no WhatsApp da Secretaria">
+                                <a href="<?php echo esc_url($wa_link); ?>" target="_blank" rel="noopener noreferrer" class="eme-prof-wa-btn" title="Falar no WhatsApp da Secretaria">
                                     <span style="display: inline-flex; align-items: center; justify-content: center; gap: 6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Quero fazer aula com <?php echo esc_html($primeiro_nome); ?></span>
                                 </a>
                             </div>
