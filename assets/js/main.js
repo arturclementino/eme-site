@@ -328,3 +328,45 @@ window.emeToast = function(message, type) {
         }, 400);
     }, 5000);
 };
+
+/* Carrossel de fotos (página de Eventos): botões anterior/próximo sobre a rolagem nativa */
+(function() {
+    function initCarousel(root) {
+        var track = root.querySelector('.eme-carousel-track');
+        var prev = root.querySelector('.eme-carousel-prev');
+        var next = root.querySelector('.eme-carousel-next');
+        if (!track || !prev || !next) return;
+
+        function update() {
+            var max = track.scrollWidth - track.clientWidth - 2;
+            prev.disabled = track.scrollLeft <= 2;
+            next.disabled = track.scrollLeft >= max;
+        }
+        function go(dir) {
+            track.scrollBy({ left: dir * track.clientWidth * 0.8 });
+        }
+        prev.addEventListener('click', function() { go(-1); });
+        next.addEventListener('click', function() { go(1); });
+        track.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+        });
+        var ticking = false;
+        track.addEventListener('scroll', function() {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(function() { update(); ticking = false; });
+        }, { passive: true });
+        window.addEventListener('resize', update);
+        window.addEventListener('load', update);
+        update();
+    }
+    function boot() {
+        document.querySelectorAll('[data-eme-carousel]').forEach(initCarousel);
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+    } else {
+        boot();
+    }
+})();

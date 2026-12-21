@@ -63,6 +63,23 @@ function eme_shortcode_eventos($atts) {
         ]
     ];
 
+    // Fotos do carrossel de eventos realizados (mais recentes primeiro): arquivo em uploads/2026/12, largura, altura, legenda.
+    $eme_fotos_eventos = [
+        ['eme-recital-orquestral-alunos-de-cordas-no-recital-trilha-orquestral.jpg', 1600, 1067, 'Alunos de cordas no Recital Trilha Orquestral'],
+        ['eme-recital-orquestral-violinista-no-recital-trilha-orquestral.jpg', 1067, 1600, 'Violinista no Recital Trilha Orquestral'],
+        ['eme-recital-orquestral-publico-no-recital-trilha-orquestral.jpg', 1600, 1067, 'Público no Recital Trilha Orquestral'],
+        ['eme-recital-popular-aluna-em-voz-e-violao-no-recital-trilha-popular.jpg', 1067, 1600, 'Aluna em voz e violão no Recital Trilha Popular'],
+        ['eme-recital-popular-publico-no-recital-trilha-popular.jpg', 1067, 1600, 'Público no Recital Trilha Popular'],
+        ['eme-casa-aberta-2-daniel-faria-sexteto-na-ii-casa-aberta.jpg', 1067, 1600, 'Daniel Faria Sexteto na II Casa Aberta'],
+        ['eme-casa-aberta-2-saxofone-na-ii-casa-aberta.jpg', 1067, 1600, 'Saxofone na II Casa Aberta'],
+        ['eme-casa-aberta-2-varanda-da-eme-preparada-para-a-ii-casa-aberta.jpg', 900, 1600, 'Varanda da EME preparada para a II Casa Aberta'],
+        ['eme-casa-aberta-1-ana-esther-duo-na-i-casa-aberta.jpg', 900, 1600, 'Ana Esther Duo na I Casa Aberta'],
+        ['eme-casa-aberta-1-palco-da-i-casa-aberta-na-varanda-da-eme.jpg', 1067, 1600, 'Palco da I Casa Aberta na varanda da EME'],
+        ['eme-recital-jun-conjunto-de-alunos-no-recital-de-junho-de-2026.jpg', 1600, 1067, 'Conjunto de alunos no Recital de junho de 2026'],
+        ['eme-recital-jun-aluno-ao-violao-no-recital-de-junho-de-2026.jpg', 1600, 1067, 'Aluno ao violão no Recital de junho de 2026'],
+        ['eme-recital-jun-professor-e-aluno-no-recital-de-junho-de-2026.jpg', 1067, 1600, 'Professor e aluno no Recital de junho de 2026'],
+    ];
+
     ob_start();
     ?>
     <div class="eme-eventos-wrapper">
@@ -145,6 +162,33 @@ function eme_shortcode_eventos($atts) {
                             </div>
                         </div>
                     <?php endforeach; ?>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carrossel de fotos dos eventos realizados -->
+        <section class="eme-section eme-events-carousel-section" aria-labelledby="eme-carrossel-titulo">
+            <div class="eme-container">
+                <h2 class="eme-section-title" id="eme-carrossel-titulo">Momentos dos nossos eventos</h2>
+                <div class="eme-divider"></div>
+                <div class="eme-carousel" data-eme-carousel>
+                    <button type="button" class="eme-carousel-btn eme-carousel-prev" aria-label="Fotos anteriores" aria-controls="eme-carrossel-eventos">
+                        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <ul class="eme-carousel-track" id="eme-carrossel-eventos" tabindex="0" aria-label="Fotos dos eventos realizados">
+                        <?php foreach ($eme_fotos_eventos as $i => $foto):
+                            $foto_url = 'https://escolaeme.com/wp-content/uploads/2026/12/' . $foto[0]; ?>
+                            <li class="eme-carousel-slide">
+                                <figure>
+                                    <img src="<?php echo esc_url(eme_sized_image_url($foto_url, 'medium_large')); ?>" alt="<?php echo esc_attr($foto[3]); ?>" width="<?php echo (int) $foto[1]; ?>" height="<?php echo (int) $foto[2]; ?>" decoding="async"<?php echo $i > 2 ? ' loading="lazy"' : ''; ?> />
+                                    <figcaption><?php echo esc_html($foto[3]); ?></figcaption>
+                                </figure>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <button type="button" class="eme-carousel-btn eme-carousel-next" aria-label="Próximas fotos" aria-controls="eme-carrossel-eventos">
+                        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
                 </div>
             </div>
         </section>
