@@ -3945,3 +3945,10 @@ body .eme-back-to-top svg,
 body .eme-carousel-btn svg { flex-shrink: 0; }
 body .eme-faq-question:hover,
 body .eme-faq-item.active .eme-faq-question { color: var(--terracota-texto); }
+
+/* Fotos em pé dentro de cards deitados: enquadra o rosto, não o centro da foto */
+body .eme-prev-event-photo,
+body .eme-project-photo,
+body .eme-home-event-card img,
+body .eme-gallery-img-box img { object-position: center 30%; }
+.eme-block-gap > .eme-img-card { aspect-ratio: 4 / 3; object-fit: cover; }
