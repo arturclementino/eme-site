@@ -80,6 +80,8 @@ jQuery(document).ready(function($) {
         } catch(e) {}
         if (linkPath === currentPath || (currentPath === '' && linkPath === '')) {
             $(this).addClass('eme-nav-active').attr('aria-current', 'page');
+            // Página dentro do submenu: destaca também o item pai ("Projetos")
+            $(this).closest('.eme-dropdown-menu').siblings('.eme-dropdown-link').addClass('eme-nav-active');
         }
     });
 

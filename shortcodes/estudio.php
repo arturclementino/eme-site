@@ -27,12 +27,13 @@ function eme_shortcode_estudio($atts) {
             <div class="eme-container">
                 <h2 class="eme-sr-only">Serviços do estúdio</h2>
                 <!-- Apresentação Institucional do Estúdio (Gravação & Ensaio) -->
-                <div style="max-width: 800px; margin: 0 auto 60px;">
+                <div class="eme-grid-2 eme-align-center eme-block-gap">
+                    <img class="eme-img-card" src="<?php echo esc_url(eme_sized_image_url('https://escolaeme.com/wp-content/uploads/2026/12/eme-espaco-estudio-de-gravacao-da-eme.jpg', 'medium_large')); ?>" alt="Estúdio de gravação da EME" width="768" height="512" decoding="async" />
                     <!-- Card Gravações -->
-                    <div style="background: var(--branco-puro); padding: 35px; border-radius: 16px; box-shadow: var(--sombra-card); border-top: 5px solid var(--verde-escuro); display: flex; flex-direction: column; justify-content: space-between;">
+                    <div class="eme-pedagogia-box">
                         <div>
                             <span class="eme-badge-tag">Gravações & Produção</span>
-                            <h3 style="color: var(--verde-escuro); margin: 10px 0 15px; font-size: 24px; font-weight: 700;">Gravação e Produção</h3>
+                            <h3>Gravação e Produção</h3>
                             <ul class="eme-feature-checklist">
                                 <li>
                                     <svg class="eme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -52,20 +53,20 @@ function eme_shortcode_estudio($atts) {
                                 </li>
                             </ul>
                         </div>
-                        <div style="margin-top: 20px;">
-                            <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20or%C3%A7ar%20uma%20grava%C3%A7%C3%A3o%20no%20Est%C3%Badio%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-outline" style="width: 100%; text-align: center; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                        <div class="eme-box-actions">
+                            <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20or%C3%A7ar%20uma%20grava%C3%A7%C3%A3o%20no%20Est%C3%Badio%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-outline">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                                <span>Orçar Gravação no WhatsApp</span>
+                                <span>Orçar gravação</span>
                             </a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Equipamentos & Infraestrutura -->
-                <div style="text-align: center; margin-bottom: 40px;">
+                <div class="eme-section-head">
                     <h2 class="eme-section-title">Infraestrutura & Equipamentos</h2>
-                    <p class="eme-section-desc">Tecnologia e acervo instrumental à disposição do seu ensaio ou gravação</p>
                     <div class="eme-divider"></div>
+                    <p class="eme-section-desc">Tecnologia e acervo instrumental à disposição do seu ensaio ou gravação</p>
                 </div>
 
                 <div class="eme-grid-3">
@@ -95,16 +96,16 @@ function eme_shortcode_estudio($atts) {
                 </div>
 
                 <!-- CTA Orçamento WhatsApp -->
-                <div class="eme-recruitment-box" style="margin-top: 60px;">
-                    <div class="eme-recruitment-icon" style="color: var(--terracota); display: flex; justify-content: center; margin-bottom: 14px;">
+                <div class="eme-recruitment-box">
+                    <div class="eme-recruitment-icon">
                         <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
                     </div>
                     <h3>Quer consultar horários e valores de ensaio ou gravação?</h3>
                     <p>Fale diretamente com nossa equipe no WhatsApp. Responderemos com os valores de hora de ensaio, diárias de gravação e pacotes por música.</p>
-                    <div style="margin-top: 20px;">
-                        <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20valores%20de%20ensaio%20e%20grava%C3%A7%C3%A3o%20no%20Est%C3%Badio%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-primary" style="font-size: 14px; padding: 14px 32px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                    <div class="eme-box-actions">
+                        <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20valores%20de%20ensaio%20e%20grava%C3%A7%C3%A3o%20no%20Est%C3%Badio%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-primary">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                            <span>Falar com a Secretaria no WhatsApp (31) 98420-1358</span>
+                            <span>Falar no WhatsApp</span>
                         </a>
                     </div>
                 </div>

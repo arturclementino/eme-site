@@ -3595,3 +3595,353 @@ button.eme-footer-policy-link {
     .eme-carousel-btn { display: flex; }
 }
 @media (prefers-reduced-motion: reduce) { .eme-carousel-track { scroll-behavior: auto; } }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   REVISÃO DE DESIGN (dez/2026): escala tipográfica, alinhamento e consistência
+   O prefixo "body" dá precedência sobre os snippets antigos do WPCode (impressos
+   no fim da página) e sobre o CSS do Elementor Kit, sem precisar de !important.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+    --cinza-suave: #565E6B;          /* 4,5:1 também sobre bege */
+    --whatsapp-texto: #0B6B5F;       /* verde do WhatsApp legível com texto branco */
+    --raio: 14px;
+    --raio-botao: 8px;
+    --espaco-secao: clamp(48px, 7vw, 88px);
+}
+html body {
+    background-color: var(--off-white);
+    color: var(--grafite);
+}
+
+/* ─── Escala tipográfica: h1 > h2 > h3 ──────────────────────────────────── */
+body h1, body h2, body h3, body h4 { text-wrap: balance; }
+body .eme-hero-title { font-size: clamp(30px, 4.6vw, 52px) !important; letter-spacing: -0.02em; }
+body .eme-hero-sub .eme-hero-title { font-size: clamp(28px, 3.6vw, 42px) !important; margin-bottom: 14px !important; }
+body .eme-section-title {
+    font-size: clamp(24px, 2.6vw, 32px) !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.015em;
+    text-transform: none;
+    margin: 0 0 14px;
+}
+body .eme-section-desc,
+body .eme-home-events-intro {
+    font-size: 17px !important;
+    line-height: 1.6 !important;
+    max-width: 680px;
+    margin: 0 auto 40px !important;
+    color: var(--cinza-suave);
+    text-align: center;
+    text-wrap: balance;
+}
+body .eme-hero-subtitle { text-wrap: balance; }
+body .eme-hero-sub .eme-hero-subtitle { font-size: clamp(16px, 1.5vw, 18px) !important; margin-bottom: 0 !important; }
+body .eme-badge-tag { font-size: 13px; letter-spacing: 0.6px; font-weight: 600; }
+body .eme-hero-sub .eme-badge-tag,
+body .eme-lead-info .eme-badge-tag {
+    background: rgba(255, 255, 255, 0.12);
+    color: #F3CB7E;
+    border-color: rgba(229, 169, 60, 0.4);
+}
+body .eme-divider { margin-bottom: 26px; }
+.eme-home-about-text p,
+.eme-about-text p { font-size: 17px; line-height: 1.7; }
+
+/* ─── Ritmo vertical ────────────────────────────────────────────────────── */
+body .eme-section,
+body .eme-faq-section { padding: var(--espaco-secao) 0 !important; }
+body .eme-faq-section { background: var(--off-white); }
+body .eme-hero-sub { padding: clamp(40px, 5vw, 68px) 0 !important; }
+.eme-block-gap { margin-bottom: var(--espaco-secao); }
+.eme-section-actions { text-align: center; margin-top: 40px; }
+.eme-section-head { text-align: center; }
+.eme-mt-sm { margin-top: 14px; }
+
+/* ─── Botões: um só tamanho e duas variantes ────────────────────────────── */
+body .eme-btn-primary,
+body .eme-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 28px !important;
+    border-radius: var(--raio-botao);
+    font-size: 14px !important;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+}
+body .eme-btn-primary {
+    background: linear-gradient(135deg, var(--terracota-escuro) 0%, var(--terracota-texto) 100%);
+    color: #FFFFFF !important;
+    box-shadow: 0 6px 18px rgba(154, 85, 48, 0.25);
+}
+body .eme-btn-primary:hover {
+    background: var(--terracota-texto);
+    box-shadow: 0 8px 22px rgba(154, 85, 48, 0.35);
+}
+body .eme-btn-outline {
+    background: transparent;
+    border: 2px solid var(--verde);
+    color: var(--verde) !important;
+}
+body .eme-btn-outline:hover { background: var(--verde); color: #FFFFFF !important; }
+body .eme-hero-actions .eme-btn-outline { border-color: rgba(255, 255, 255, 0.8); color: #FFFFFF !important; }
+body .eme-hero-actions .eme-btn-outline:hover { background: #FFFFFF; color: var(--verde-escuro) !important; }
+body .eme-btn-whatsapp,
+body .eme-btn-whatsapp:hover { background: var(--whatsapp-texto); box-shadow: none; }
+body .eme-btn-block { display: flex; width: 100%; }
+body .eme-btn-primary svg,
+body .eme-btn-outline svg { flex-shrink: 0; }
+.eme-btn-inner { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+
+/* O tema pai pinta todo <button> de rosa ao passar o mouse, tocar ou focar */
+body .eme-mobile-toggle:hover, body .eme-mobile-toggle:focus,
+body .eme-bio-toggle-btn:hover, body .eme-bio-toggle-btn:focus,
+body .eme-faq-question:hover, body .eme-faq-question:focus,
+body .eme-footer-policy-link:hover, body .eme-footer-policy-link:focus { background-color: transparent; }
+body .eme-carousel-btn:focus { background-color: var(--off-white); color: var(--verde-escuro); }
+body .eme-carousel-btn:hover, body .eme-carousel-btn:focus-visible { background-color: var(--ambar-ouro); color: var(--verde-escuro); }
+body .eme-back-to-top:focus { background-color: var(--verde-escuro); }
+body .eme-filter-btn:focus:not(.active):not(:hover) { background-color: var(--branco-puro); color: var(--grafite); }
+
+/* ─── Menu ──────────────────────────────────────────────────────────────── */
+.eme-arrow { display: block; transition: transform 0.2s ease; }
+@media (min-width: 993px) {
+    body .eme-nav-list { align-items: center !important; }
+    body .eme-nav-list > li { display: flex !important; align-items: center !important; }
+    body .eme-nav-dropdown { flex-wrap: nowrap !important; gap: 0 !important; }
+    body .eme-dropdown-toggle { padding: 6px !important; margin-right: -6px !important; }
+    body .eme-dropdown-menu { left: -18px !important; margin-top: 0 !important; }
+}
+@media (min-width: 993px) and (max-width: 1140px) {
+    body .eme-nav-list { gap: 15px !important; }
+    body .eme-nav-list > li > a { font-size: 13px !important; }
+    body .eme-header-logo { height: 46px !important; }
+}
+
+/* ─── Imagens e cards ───────────────────────────────────────────────────── */
+/* O Elementor Kit arredonda toda imagem em 20px: dentro de um card quem recorta é o card */
+body .eme-gallery-img-box img,
+body .eme-home-event-card img,
+body .eme-carousel-slide img,
+body .eme-prev-event-card img,
+body .eme-project-card img,
+body .eme-brand img { border-radius: 0; }
+body .eme-img-card,
+body .eme-img-fluid { border-radius: var(--raio); }
+.eme-card-caption { margin-top: 10px; font-size: 14.5px; color: var(--cinza-suave); text-align: center; }
+
+body .eme-diff-card p,
+body .eme-card-item p,
+body .eme-method-card p,
+body .eme-facility-info p,
+body .eme-partner-card p,
+body .eme-pillar-card p,
+body .eme-prof-bio,
+body .eme-aula-desc,
+body .eme-gallery-content p { font-size: 15.5px !important; line-height: 1.6 !important; text-wrap: pretty; }
+body .eme-method-card h4 { font-size: 17px; }
+.eme-card-item .eme-icon,
+.eme-pillar-icon,
+.eme-partner-logo,
+.eme-recruitment-icon { display: flex; justify-content: center; color: var(--terracota); }
+.eme-aula-icon { color: var(--terracota); line-height: 1; }
+body .eme-prof-instr,
+body .eme-bio-toggle-btn,
+body .eme-method-step,
+body .eme-aula-cat-badge { color: var(--terracota-texto); }
+body .eme-aula-cat-badge { font-size: 13px !important; text-transform: none; letter-spacing: 0; font-weight: 600; }
+.eme-detail-label { font-weight: 600; font-size: inherit; color: var(--verde-escuro); }
+
+/* Rodapé dos cards sempre alinhado na base da linha */
+.eme-aula-card,
+.eme-prof-card { display: flex; flex-direction: column; height: 100%; }
+.eme-aula-details { font-size: 14px; }
+.eme-card-footer { margin-top: auto; padding-top: 20px; }
+.eme-prof-footer { margin-top: auto; }
+.eme-partner-card p { margin-bottom: 20px; }
+.eme-partner-card .eme-btn-block { margin-top: auto; }
+.eme-prof-header { min-height: 92px; }
+.eme-prof-form { font-size: 14px !important; }
+body .eme-prof-wa-btn { font-size: 14px !important; color: var(--whatsapp-texto); }
+body .eme-prof-wa-btn:hover { background: var(--whatsapp-texto); border-color: var(--whatsapp-texto); color: #FFFFFF; box-shadow: none; }
+.eme-prof-intro-text { max-width: 820px; margin: 0 auto 44px; text-align: center; font-size: 17px; text-wrap: pretty; }
+
+/* Última linha incompleta fica centralizada (e continua funcionando com os filtros) */
+@media (min-width: 993px) {
+    body .eme-cursos-grid,
+    body .eme-gallery-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+    .eme-cursos-grid > *,
+    .eme-gallery-grid > * { flex: 0 0 calc((100% - 60px) / 3); height: auto; }
+}
+
+/* ─── Destaques (faixa da Home e Amigos da EME) ─────────────────────────── */
+body .eme-stats-bar .eme-stat-label { color: rgba(255, 255, 255, 0.88); }
+body .eme-stat-label { font-size: 14px !important; text-transform: none; letter-spacing: 0 !important; line-height: 1.4; text-wrap: balance; }
+.eme-stats-light { margin-bottom: var(--espaco-secao); }
+.eme-stats-light .eme-stat-item {
+    background: var(--branco-puro);
+    border: 1px solid var(--cinza-borda);
+    border-top: 3px solid var(--terracota);
+    border-radius: var(--raio);
+    padding: 24px 16px;
+}
+body .eme-stats-light .eme-stat-number { color: var(--verde-escuro) !important; font-size: 19px; text-shadow: none; }
+
+/* ─── Home ──────────────────────────────────────────────────────────────── */
+.eme-home-event-card { border: 1px solid var(--cinza-borda); border-radius: var(--raio); }
+body .eme-home-event-date { font-size: 14px; }
+.eme-testimonial-card { display: flex; flex-direction: column; }
+.eme-testimonial-author { margin-top: auto; }
+.eme-testimonial-author strong { font-weight: 600; }
+.eme-testimonial-author span { font-size: 14.5px; }
+body .eme-lead-info h2 { color: #FFFFFF; font-size: clamp(26px, 3vw, 36px) !important; line-height: 1.25; margin: 0 0 18px; }
+body .eme-lead-info p { font-size: 17px !important; line-height: 1.65 !important; }
+body .eme-lead-check-list li { font-size: 16px !important; align-items: flex-start; }
+.eme-lead-check-list .eme-check-icon { flex-shrink: 0; margin-top: 5px; color: var(--ambar-ouro); }
+
+/* ─── Quem Somos ────────────────────────────────────────────────────────── */
+.eme-pedagogia-badge { color: var(--terracota-texto); font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+.eme-pedagogia-box { border-radius: var(--raio); }
+.eme-pedagogia-box h3 { font-size: 22px; margin: 0 0 14px; color: var(--verde-escuro); }
+.eme-pedagogia-box p { font-size: 16.5px; line-height: 1.7; margin-bottom: 0; }
+.eme-pedagogia-grid > .eme-pedagogia-box { display: flex; flex-direction: column; justify-content: center; }
+.eme-pedagogia-grid .eme-grid-2 { gap: 20px; }
+.eme-facility-info { align-items: flex-start; }
+
+/* ─── Eventos ───────────────────────────────────────────────────────────── */
+.eme-events-empty { border-radius: var(--raio); margin-bottom: 0; }
+.eme-events-empty h3 { font-size: 22px; }
+body .eme-prev-event-card { display: flex; flex-direction: column; overflow: hidden; }
+body .eme-prev-event-photo { width: 100%; max-width: 100%; margin: 0; aspect-ratio: 3 / 2; border-radius: 0; }
+.eme-prev-event-nophoto { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--verde-escuro), var(--verde-claro)); color: var(--ambar-ouro); }
+.eme-prev-event-body { display: flex; flex-direction: column; flex: 1; padding: 20px 22px 22px; }
+.eme-prev-event-body h3 { font-size: 18px; line-height: 1.35; margin: 0 0 8px; color: var(--verde-escuro); }
+.eme-prev-event-body p { font-size: 15.5px; margin: 0; color: var(--cinza-suave); }
+.eme-prev-date { font-size: 14px; font-weight: 600; color: var(--terracota-texto); margin-bottom: 6px; }
+.eme-prev-event-body .eme-card-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.eme-prev-badge { background: rgba(45, 106, 79, 0.1); color: var(--verde-claro); font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 20px; }
+body .eme-prev-album-link { margin: 0; padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; }
+.eme-event-meta { color: var(--verde); }
+.eme-carousel-slide figcaption { font-style: normal; }
+
+/* ─── Projetos ──────────────────────────────────────────────────────────── */
+.eme-project-card { display: flex; flex-direction: column; background: var(--branco-puro); border: 1px solid var(--cinza-borda); border-radius: var(--raio); box-shadow: var(--sombra-card); overflow: hidden; }
+.eme-project-photo { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.eme-project-body { display: flex; flex-direction: column; flex: 1; padding: 24px; }
+.eme-project-body h3 { font-size: 21px; margin: 0 0 10px; color: var(--verde-escuro); }
+.eme-project-body p { font-size: 16px; color: var(--cinza-suave); margin: 0; }
+
+/* ─── Caixas de chamada ─────────────────────────────────────────────────── */
+body .eme-recruitment-box { border: 1px solid var(--cinza-borda); border-radius: var(--raio); margin-top: var(--espaco-secao); padding: clamp(28px, 4vw, 48px) !important; }
+body .eme-recruitment-box.eme-box-flush { margin-top: 0; background: var(--branco-puro); }
+body .eme-recruitment-box h2,
+body .eme-recruitment-box h3 { font-size: clamp(20px, 2vw, 24px) !important; margin: 0 0 10px; color: var(--verde-escuro); }
+body .eme-recruitment-box p { font-size: 16.5px !important; max-width: 640px; margin: 0 auto 22px; }
+body .eme-recruitment-box p a { display: inline !important; color: var(--terracota-texto); text-decoration: underline; }
+.eme-box-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 20px; }
+.eme-pedagogia-box .eme-box-actions { justify-content: flex-start; }
+.eme-feature-checklist li { font-size: 16px; }
+
+/* ─── FAQ ───────────────────────────────────────────────────────────────── */
+body .eme-faq-question { white-space: normal; font-size: 16.5px; }
+body .eme-faq-icon { color: var(--terracota-texto); }
+.eme-faq-answer p { margin: 0; }
+body .eme-faq-help-box { margin-top: var(--espaco-secao); }
+
+/* ─── Contato ───────────────────────────────────────────────────────────── */
+.eme-grid-contato { align-items: stretch; }
+.eme-contato-form-box { background: var(--branco-puro); border: 1px solid var(--cinza-borda); border-radius: var(--raio); box-shadow: var(--sombra-card); padding: 32px; }
+.eme-contato-form-box h3 { font-size: 22px; margin: 0 0 8px; color: var(--verde-escuro); }
+.eme-contato-form-box > p { color: var(--cinza-suave); margin-bottom: 20px; }
+body .eme-contato-info-box { justify-content: space-between; }
+.eme-info-icon { color: var(--terracota); }
+.eme-info-text h3 { font-size: 17px; line-height: 1.35; margin: 0 0 6px; color: var(--verde-escuro); }
+body .eme-info-text p { font-size: 15.5px !important; color: var(--cinza-suave) !important; }
+body .eme-info-text p.eme-info-strong { color: var(--grafite) !important; font-weight: 500; }
+.eme-info-text .eme-btn-primary,
+.eme-info-text .eme-btn-outline { margin-top: 14px; }
+.eme-info-link { display: inline-block; padding: 8px 0 0; font-weight: 600; font-size: 16px; color: var(--terracota-texto); text-decoration: underline; text-underline-offset: 3px; }
+.eme-map-section { margin-top: var(--espaco-secao); }
+.eme-map-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px; margin-bottom: 22px; }
+.eme-map-head p { margin: 0; color: var(--cinza-suave); }
+.eme-map-head .eme-section-title { margin-bottom: 6px; }
+.eme-map-responsive { border: 1px solid var(--cinza-borda); border-radius: var(--raio); overflow: hidden; }
+.eme-map-responsive iframe { display: block; }
+
+/* ─── Políticas ─────────────────────────────────────────────────────────── */
+.eme-policy-box { max-width: 780px; margin: 0 auto; font-size: 17px; line-height: 1.7; }
+.eme-policy-box h2 { font-size: 23px; margin: 0 0 12px; color: var(--verde-escuro); }
+.eme-policy-box li { margin-bottom: 10px; }
+.eme-policy-hr { border: 0; border-top: 1px solid var(--cinza-borda); margin: 34px 0; }
+
+/* ─── Rodapé ────────────────────────────────────────────────────────────── */
+body .eme-footer-about,
+body .eme-footer-contact-list { font-size: 15px; }
+body .eme-footer-pillars { font-size: 13px; }
+.eme-footer-contact-list { line-height: 1.6; }
+.eme-footer-contact-list li { margin-bottom: 12px; }
+body .eme-footer-contact-list small { font-size: 13.5px !important; }
+body .eme-footer-policy-link { display: inline-block; padding: 10px 0; font-size: 14px; white-space: normal; text-align: left; }
+body .eme-social-pill,
+body .eme-social-pill:hover { width: fit-content; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.35); box-shadow: none; font-size: 14px; }
+body .eme-social-pill:hover { background: rgba(255, 255, 255, 0.2); transform: none; }
+
+/* O anel do botão de WhatsApp (snippet) acompanha o tamanho do botão */
+body .eme-whatsapp-float::before { inset: 0; width: 100%; height: 100%; }
+
+/* ─── Celular ───────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .eme-stats-light .eme-stat-item { padding: 18px 12px; }
+    body .eme-stats-light .eme-stat-number { font-size: 16px !important; }
+    body .eme-gallery-grid { grid-template-columns: 1fr 1fr !important; gap: 14px !important; }
+    body .eme-prof-header { min-height: 0; }
+    body .eme-nav-list a { white-space: normal !important; }
+}
+@media (max-width: 576px) {
+    /* O cabeçalho da sala encosta nas bordas do card */
+    body .eme-facility-card { padding: 0 !important; }
+    body .eme-facility-info { padding: 16px 18px; }
+    body .eme-pedagogia-box { padding: 24px 20px; }
+
+    /* Diferenciais: ícone à esquerda, texto alinhado à esquerda */
+    body .eme-features .eme-diff-card { display: grid; grid-template-columns: 40px 1fr; column-gap: 16px; text-align: left; align-items: start; }
+    .eme-features .eme-diff-icon { grid-row: 1 / span 2; margin: 2px 0 0; }
+    .eme-features .eme-diff-icon svg { width: 34px; height: 34px; }
+    .eme-features .eme-diff-card h3 { margin-bottom: 4px; }
+
+    /* Cursos em destaque: duas colunas; a descrição completa fica em /aulas */
+    body .eme-courses-compact { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+    .eme-courses-compact .eme-card-item { justify-content: center; }
+    .eme-courses-compact .eme-card-item p { display: none; }
+    .eme-courses-compact .eme-card-item h3 { font-size: 15.5px; margin: 0; }
+    .eme-courses-compact .eme-icon { margin-bottom: 10px; }
+
+    body .eme-gallery-content { padding: 10px 12px 12px; }
+    body .eme-gallery-title { font-size: 14.5px; margin: 0; }
+    body .eme-gallery-content p { display: none; }
+    body .eme-gallery-badge { left: 8px; top: 8px; font-size: 13px; padding: 2px 8px; }
+
+    body .eme-events-empty-actions a,
+    body .eme-box-actions a,
+    body .eme-map-head > a { width: 100%; }
+    body .eme-bio-toggle-btn { padding: 10px 0; }
+    body .eme-lead-form-box { margin-top: 8px !important; }
+    body .eme-contato-form-box { padding: 20px 16px !important; }
+}
+
+/* Botão dos cards de aula em uma linha só */
+body .eme-aula-card .eme-btn-block { padding: 12px 12px !important; letter-spacing: 0.2px; }
+body .eme-gallery-badge, body .eme-hero-badge, body .eme-filter-btn { font-size: 13px !important; }
+
+/* O padding padrão de <button> do tema pai espremia os ícones dos botões redondos */
+body .eme-back-to-top,
+body .eme-carousel-btn { padding: 0; }
+body .eme-back-to-top svg,
+body .eme-carousel-btn svg { flex-shrink: 0; }
+body .eme-faq-question:hover,
+body .eme-faq-item.active .eme-faq-question { color: var(--terracota-texto); }

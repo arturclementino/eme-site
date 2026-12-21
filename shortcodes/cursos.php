@@ -129,14 +129,16 @@ function eme_shortcode_cursos($atts) {
 
                 <!-- Grid de Cursos -->
                 <div class="eme-grid-3 eme-cursos-grid">
-                    <?php foreach ($cursos as $c): 
+                    <?php
+                    $eme_cat_labels = ['teclas' => 'Teclas', 'cordas' => 'Cordas', 'voz' => 'Canto', 'ritmo' => 'Bateria', 'sopros' => 'Sopros', 'coletiva' => 'Coletiva', 'infantil' => 'Infantil', 'teoria' => 'Teoria'];
+                    foreach ($cursos as $c):
                         $wa_msg = urlencode("Olá! Gostaria de mais informações sobre as aulas de " . $c['titulo'] . " na EME.");
                         $wa_link = "https://wa.me/5531984201358?text=" . $wa_msg;
                     ?>
                         <div class="eme-aula-card" data-cat="<?php echo esc_attr($c['cat']); ?>" data-category="<?php echo esc_attr($c['cat']); ?>">
                             <div class="eme-aula-header">
                                 <span class="eme-aula-icon"><?php echo function_exists('eme_get_instrument_svg') ? eme_get_instrument_svg($c['titulo'], 28) : eme_get_category_svg($c['cat']); ?></span>
-                                <span class="eme-aula-cat-badge"><?php echo esc_html(strtoupper($c['cat'])); ?></span>
+                                <span class="eme-aula-cat-badge"><?php echo esc_html($eme_cat_labels[$c['cat']] ?? ucfirst($c['cat'])); ?></span>
                             </div>
                             <h3 class="eme-aula-title"><?php echo esc_html($c['titulo']); ?></h3>
                             <p class="eme-aula-desc"><?php echo esc_html($c['desc']); ?></p>
@@ -144,8 +146,8 @@ function eme_shortcode_cursos($atts) {
                                 <div><span class="eme-detail-label">Público:</span> <?php echo esc_html($c['publico']); ?></div>
                                 <div><span class="eme-detail-label">Formato:</span> <?php echo esc_html($c['formato']); ?></div>
                             </div>
-                            <div style="margin-top: 18px;">
-                                <a href="<?php echo esc_url($wa_link); ?>" target="_blank" rel="noopener noreferrer" class="eme-btn-outline eme-btn-block" style="font-size: 13px; padding: 11px 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                            <div class="eme-card-footer">
+                                <a href="<?php echo esc_url($wa_link); ?>" target="_blank" rel="noopener noreferrer" class="eme-btn-outline eme-btn-block">
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                                     <span>Agendar Aula Experimental</span>
                                 </a>
@@ -155,15 +157,15 @@ function eme_shortcode_cursos($atts) {
                 </div>
 
                 <!-- Banner Agendamento -->
-                <div class="eme-recruitment-box" style="margin-top: 60px;">
-                    <div class="eme-recruitment-icon" style="color: var(--terracota); display: flex; justify-content: center; margin-bottom: 12px;">
+                <div class="eme-recruitment-box">
+                    <div class="eme-recruitment-icon">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
                     </div>
                     <h3>Não encontrou a sua modalidade ou prefere atendimento personalizado?</h3>
                     <p>Oferecemos diversas opções de aulas práticas e teóricas. Fale com nossa secretaria e descubra o plano ideal para seu objetivo.</p>
-                    <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20todas%20as%20modalidades%20dispon%C3%ADveis%20na%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-primary" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                    <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20todas%20as%20modalidades%20dispon%C3%ADveis%20na%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-primary">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        <span>Falar com a Secretaria no WhatsApp</span>
+                        <span>Falar no WhatsApp</span>
                     </a>
                 </div>
             </div>
