@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git pull:*)",
+      "Bash(node --check:*)",
+      "Bash(node scripts/deploy.js --dry-run)",
+      "Bash(php -l:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(node scripts/deploy.js)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*.ps1)",
+      "Read(./**/*.bat)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)"
+    ]
+  }
+}

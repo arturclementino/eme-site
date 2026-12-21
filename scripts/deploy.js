@@ -9,15 +9,49 @@ const THEME_DIR_NAME = 'eme-child-theme-old-6abacacb3cc53';
 const DOMAIN = 'escolaeme.com';
 
 function getEnvConfig() {
-    const envContent = fs.readFileSync(path.join(__dirname, '..', '.env'), 'utf8');
+    // .env é opcional: se TUS_* já estiverem no ambiente, não é necessário.
+    const envPath = path.join(__dirname, '..', '.env');
     const config = {};
-    for (const line of envContent.split('\n')) {
+    if (!fs.existsSync(envPath)) return config;
+    const envContent = fs.readFileSync(envPath, 'utf8');
+    for (const line of envContent.split(/\r?\n/)) {
         const match = line.match(/^\s*([\w.-]+)\s*=\s*(.*)?\s*$/);
         if (match) {
-            config[match[1]] = (match[2] || '').trim();
+            config[match[1]] = (match[2] || '').trim().replace(/^["']|["']$/g, '');
         }
     }
     return config;
+}
+
+// LISTA PERMITIDA: só estes arquivos/pastas do tema vão para o servidor.
+// Qualquer outra coisa (scripts .ps1/.bat, .env, docs, .stubs, .claude...) NUNCA é enviada.
+const ALLOWED_ROOT_FILE = /^(style\.css|screenshot\.(png|jpg)|[\w-]+\.php)$/;
+const ALLOWED_DIRS = ['assets', 'shortcodes'];
+const ALLOWED_EXT = new Set(['.php', '.css', '.js', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.gif', '.ico', '.woff', '.woff2']);
+
+function collectThemeFiles(baseDir) {
+    const results = [];
+    for (const entry of fs.readdirSync(baseDir, { withFileTypes: true })) {
+        if (entry.isFile() && ALLOWED_ROOT_FILE.test(entry.name)) {
+            results.push({ fullPath: path.join(baseDir, entry.name), relPath: entry.name });
+        }
+    }
+    function walk(dir) {
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+            if (entry.name.startsWith('.')) continue;
+            const fullPath = path.join(dir, entry.name);
+            if (entry.isDirectory()) {
+                walk(fullPath);
+            } else if (entry.isFile() && ALLOWED_EXT.has(path.extname(entry.name).toLowerCase())) {
+                results.push({ fullPath, relPath: path.relative(baseDir, fullPath).replace(/\\/g, '/') });
+            }
+        }
+    }
+    for (const d of ALLOWED_DIRS) {
+        const full = path.join(baseDir, d);
+        if (fs.existsSync(full)) walk(full);
+    }
+    return results;
 }
 
 async function uploadFileTus(uploadBaseUrl, authKey, restAuthKey, remoteSubPath, localFilePath) {
@@ -60,17 +94,29 @@ async function uploadFileTus(uploadBaseUrl, authKey, restAuthKey, remoteSubPath,
 }
 
 async function main() {
-    console.log(`[Deploy] Iniciando sincronização para o tema fixo: ${THEME_DIR_NAME}`);
-    const env = getEnvConfig();
-    const apiKey = env.HOSTINGER_API_KEY;
-    const username = env.HOSTINGER_FTP_USER.split('.')[0]; // u679026315
+    const dryRun = process.argv.includes('--dry-run');
+    const baseDir = path.join(__dirname, '..');
+    const files = collectThemeFiles(baseDir);
+
+    console.log(`[Deploy] Tema fixo: ${THEME_DIR_NAME}${dryRun ? ' (DRY RUN — nada será enviado)' : ''}`);
+    console.log(`[Deploy] ${files.length} arquivos do tema:`);
+    if (dryRun) {
+        for (const f of files) console.log(`  - ${f.relPath}`);
+        return;
+    }
 
     let url = process.env.TUS_URL;
     let auth_key = process.env.TUS_AUTH_KEY;
     let rest_auth_key = process.env.TUS_REST_AUTH_KEY;
 
     if (!url || !auth_key || !rest_auth_key) {
-        // Obter credenciais de upload TUS
+        const env = getEnvConfig();
+        const apiKey = process.env.HOSTINGER_API_KEY || env.HOSTINGER_API_KEY;
+        const ftpUser = process.env.HOSTINGER_FTP_USER || env.HOSTINGER_FTP_USER;
+        if (!apiKey || !ftpUser) {
+            throw new Error('Defina TUS_URL/TUS_AUTH_KEY/TUS_REST_AUTH_KEY ou HOSTINGER_API_KEY/HOSTINGER_FTP_USER (no ambiente ou no .env).');
+        }
+        const username = ftpUser.split('.')[0]; // ex.: u679026315
         console.log('[Deploy] Gerando credenciais TUS via Hostinger API...');
         const urlGenRes = await fetch(`https://api.hostinger.com/api/hosting/v1/accounts/${username}/websites/${DOMAIN}/files/upload-url`, {
             method: 'POST',
@@ -79,40 +125,15 @@ async function main() {
                 'Content-Type': 'application/json'
             }
         });
-
         if (!urlGenRes.ok) {
             throw new Error(`Falha ao obter URL de upload: ${urlGenRes.status} ${await urlGenRes.text()}`);
         }
-
         const creds = await urlGenRes.json();
         url = creds.url;
         auth_key = creds.auth_key;
         rest_auth_key = creds.rest_auth_key;
     }
-    console.log('[Deploy] Credenciais TUS configuradas com sucesso.');
-
-    // Arquivos para upload (apenas arquivos do tema)
-    const baseDir = path.join(__dirname, '..');
-    const ignoreList = new Set(['.git', '.vscode', '.agents', 'node_modules', '.env', 'test_ftp.ps1', 'scripts', '.stubs']);
-
-    function collectFiles(dir, relativeTo) {
-        let results = [];
-        const entries = fs.readdirSync(dir, { withFileTypes: true });
-        for (const entry of entries) {
-            if (ignoreList.has(entry.name)) continue;
-            const fullPath = path.join(dir, entry.name);
-            const relPath = path.relative(relativeTo, fullPath).replace(/\\/g, '/');
-            if (entry.isDirectory()) {
-                results = results.concat(collectFiles(fullPath, relativeTo));
-            } else if (entry.isFile()) {
-                results.push({ fullPath, relPath });
-            }
-        }
-        return results;
-    }
-
-    const files = collectFiles(baseDir, baseDir);
-    console.log(`[Deploy] Enviando ${files.length} arquivos para wp-content/themes/${THEME_DIR_NAME}...`);
+    console.log('[Deploy] Credenciais TUS configuradas.');
 
     for (const f of files) {
         const destPath = `wp-content/themes/${THEME_DIR_NAME}/${f.relPath}`;
@@ -121,7 +142,7 @@ async function main() {
         console.log('OK');
     }
 
-    console.log('\n[Deploy] Todos os arquivos foram sincronizados com sucesso no tema ativo fixo!');
+    console.log('\n[Deploy] Arquivos sincronizados no tema ativo fixo. Agora limpe o LiteSpeed Cache e valide ao vivo.');
 }
 
 main().catch(err => {
