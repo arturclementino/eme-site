@@ -25,6 +25,7 @@ function eme_shortcode_contato($atts) {
 
         <section class="eme-section">
             <div class="eme-container">
+                <h2 class="eme-sr-only">Formulário e canais de atendimento</h2>
                 <div class="eme-grid-contato">
                     <!-- Formulário de Contato Completo (Coluna Esquerda) -->
                     <div class="eme-contato-form-box">
@@ -34,7 +35,7 @@ function eme_shortcode_contato($atts) {
                         </p>
 
                         <div style="width: 100%; min-height: 700px;">
-                            <iframe src="https://web.emusys.com.br/eme/Zm9ybV9sZWFkcy8x" width="100%" height="100%" style="min-height: 700px;" frameborder="0"></iframe>
+                            <iframe src="https://web.emusys.com.br/eme/Zm9ybV9sZWFkcy8x" title="Formulário de contato e matrícula da EME (Emusys)" class="eme-emusys-iframe eme-emusys-iframe-tall" loading="lazy"></iframe>
                         </div>
                     </div>
 
@@ -48,7 +49,7 @@ function eme_shortcode_contato($atts) {
                             <div class="eme-info-text">
                                 <h4 style="color: #128C7E;">Atendimento via WhatsApp</h4>
                                 <p style="margin-bottom: 12px;">Fale diretamente com nossa secretaria pedagógica em tempo real:</p>
-                                <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20as%20aulas%20da%20EME." target="_blank" class="eme-btn-primary" style="padding: 10px 20px; font-size: 13px; background: #25D366; border-color: #25D366;">
+                                <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20as%20aulas%20da%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-primary" style="padding: 10px 20px; font-size: 13px; background: #25D366; border-color: #25D366;">
                                     (31) 98420-1358
                                 </a>
                             </div>
@@ -68,7 +69,7 @@ function eme_shortcode_contato($atts) {
                                     Belo Horizonte / MG — CEP: 30720-070<br>
                                     <em>(Núcleo de Arte e Música Esperança — NAME)</em>
                                 </p>
-                                <a href="https://maps.google.com/?q=Rua+Bonaparte,+86,+Padre+Eust%C3%A1quio,+Belo+Horizonte+-+MG" target="_blank" class="eme-btn-outline" style="padding: 8px 16px; font-size: 12px;">
+                                <a href="https://maps.google.com/?q=Rua+Bonaparte,+86,+Padre+Eust%C3%A1quio,+Belo+Horizonte+-+MG" target="_blank" rel="noopener noreferrer" class="eme-btn-outline" style="padding: 8px 16px; font-size: 12px;">
                                     Abrir no Google Maps / Waze
                                 </a>
                             </div>
@@ -121,7 +122,7 @@ function eme_shortcode_contato($atts) {
                             <h3 class="eme-section-title text-left" style="margin-bottom: 6px;">Como Chegar à EME</h3>
                             <p style="color: var(--cinza-suave); font-size: 15px; margin: 0;">Rua Bonaparte, 86 — Bairro Padre Eustáquio, Belo Horizonte / MG</p>
                         </div>
-                        <a href="https://maps.google.com/?q=Rua+Bonaparte,+86,+Padre+Eust%C3%A1quio,+Belo+Horizonte+-+MG" target="_blank" class="eme-btn-primary" style="padding: 10px 20px; font-size: 13px; display: inline-flex; align-items: center; gap: 8px;">
+                        <a href="https://maps.google.com/?q=Rua+Bonaparte,+86,+Padre+Eust%C3%A1quio,+Belo+Horizonte+-+MG" target="_blank" rel="noopener noreferrer" class="eme-btn-primary" style="padding: 10px 20px; font-size: 13px; display: inline-flex; align-items: center; gap: 8px;">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
                             <span>Traçar Rota no GPS</span>
                         </a>
@@ -129,6 +130,7 @@ function eme_shortcode_contato($atts) {
                     <div class="eme-divider divider-left"></div>
                     <div class="eme-map-responsive" style="border-radius: 16px; overflow: hidden; box-shadow: var(--sombra-card); border: 2px solid var(--cinza-borda);">
                         <iframe 
+                            title="Mapa: Rua Bonaparte, 86, Padre Eustáquio, Belo Horizonte"
                             src="https://maps.google.com/maps?q=Rua+Bonaparte,+86,+Padre+Eust%C3%A1quio,+Belo+Horizonte+-+MG,+30720-070&t=&z=17&ie=UTF8&iwloc=&output=embed" 
                             width="100%" 
                             height="420" 

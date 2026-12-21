@@ -159,7 +159,7 @@ function eme_shortcode_eventos($atts) {
                     <?php foreach ($eventos_anteriores as $prev): ?>
                         <div class="eme-prev-event-card" style="padding: 28px; background: #FFFFFF; border-radius: 14px; border: 1px solid #E2DACD;">
                             <span class="eme-prev-date" style="color: #C17B4A; font-weight: 600; font-size: 13px; display: block; margin-bottom: 6px;"><?php echo esc_html($prev['data']); ?></span>
-                            <h4 style="color: #0F2E23; font-size: 18px; margin: 0 0 10px; font-weight: 600;"><?php echo esc_html($prev['titulo']); ?></h4>
+                            <h3 style="color: #0F2E23; font-size: 18px; margin: 0 0 10px; font-weight: 600;"><?php echo esc_html($prev['titulo']); ?></h3>
                             <p style="color: #555555; font-size: 14px; margin: 0 0 12px; line-height: 1.6; font-weight: 400;"><?php echo esc_html($prev['desc']); ?></p>
                             <span class="eme-prev-badge" style="background: rgba(45,106,79,0.1); color: #2D6A4F; font-weight: 500; font-size: 12px; padding: 4px 12px; border-radius: 20px; display: inline-block;"><?php echo esc_html($prev['badge']); ?></span>
                         </div>

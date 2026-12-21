@@ -15,28 +15,30 @@ if (!defined('ABSPATH')) {
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<a class="eme-skip-link" href="#eme-conteudo">Pular para o conteúdo</a>
 
 <!-- Header Fixo EME -->
 <header class="eme-main-header">
     <div class="eme-container eme-header-container">
         <!-- Marca / Logo -->
         <a href="<?php echo esc_url(home_url('/')); ?>" class="eme-brand" title="Escola de Música Esperança">
-            <img src="https://escolaeme.com/wp-content/uploads/2026/08/eme-horizontal-verde-renovo-scaled-e1787075643364.png" 
+            <img src="<?php echo esc_url(eme_sized_image_url('https://escolaeme.com/wp-content/uploads/2026/08/eme-horizontal-verde-renovo-scaled-e1787075643364.png', 'medium_large')); ?>" 
                  alt="Escola de Música Esperança" 
                  class="eme-header-logo"
+                 width="256" height="56"
                  decoding="async"
                  fetchpriority="high" />
         </a>
 
         <!-- Botão Menu Mobile -->
-        <button class="eme-mobile-toggle" aria-label="Abrir Menu">
+        <button type="button" class="eme-mobile-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="eme-main-nav">
             <span></span>
             <span></span>
             <span></span>
         </button>
 
         <!-- Navegação -->
-        <nav class="eme-main-nav">
+        <nav class="eme-main-nav" id="eme-main-nav" aria-label="Menu principal">
             <ul class="eme-nav-list">
                 <li><a href="<?php echo esc_url(home_url('/')); ?>">Início</a></li>
                 <li><a href="<?php echo esc_url(home_url('/quem-somos')); ?>">Quem Somos</a></li>
@@ -44,10 +46,11 @@ if (!defined('ABSPATH')) {
                 <li><a href="<?php echo esc_url(home_url('/professores')); ?>">Professores</a></li>
                 <li><a href="<?php echo esc_url(home_url('/eventos')); ?>">Eventos</a></li>
                 <li class="eme-nav-dropdown">
-                    <a href="<?php echo esc_url(home_url('/projetos')); ?>" class="eme-dropdown-toggle">
-                        Projetos <span class="eme-arrow">▾</span>
-                    </a>
-                    <ul class="eme-dropdown-menu">
+                    <a href="<?php echo esc_url(home_url('/projetos')); ?>" class="eme-dropdown-link">Projetos</a>
+                    <button type="button" class="eme-dropdown-toggle" aria-expanded="false" aria-controls="eme-submenu-projetos" aria-label="Mostrar submenu de Projetos">
+                        <span class="eme-arrow" aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="eme-dropdown-menu" id="eme-submenu-projetos">
                         <li><a href="<?php echo esc_url(home_url('/amigos-da-eme')); ?>">Amigos da EME (Bolsas & Apoio)</a></li>
                         <li><a href="<?php echo esc_url(home_url('/estudio')); ?>">Estúdio & Gravações</a></li>
                     </ul>
@@ -60,5 +63,7 @@ if (!defined('ABSPATH')) {
     </div>
 </header>
 <div class="eme-header-spacer"></div>
+<?php $eme_main_tag = eme_main_tag(); ?>
+<<?php echo $eme_main_tag; ?> id="eme-conteudo" class="eme-main-content" tabindex="-1">
 
 

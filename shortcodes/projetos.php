@@ -26,6 +26,7 @@ function eme_shortcode_projetos($atts) {
         <!-- Grid de Projetos -->
         <section class="eme-section">
             <div class="eme-container">
+                <h2 class="eme-sr-only">Nossos projetos</h2>
                 <div class="eme-grid-3">
                     
                     <!-- Card 1: Amigos da EME -->

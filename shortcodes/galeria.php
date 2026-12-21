@@ -94,27 +94,29 @@ function eme_shortcode_galeria($atts) {
             <div class="eme-container">
                 <!-- Filtros de Galeria -->
                 <div class="eme-filter-bar">
-                    <button class="eme-filter-btn active" data-gallery-filter="all">Todos os Registros</button>
-                    <button class="eme-filter-btn" data-gallery-filter="espaco">Espaço Físico</button>
-                    <button class="eme-filter-btn" data-gallery-filter="aulas">Aulas em Andamento</button>
-                    <button class="eme-filter-btn" data-gallery-filter="recitais">Recitais</button>
-                    <button class="eme-filter-btn" data-gallery-filter="casa-aberta">Projeto Casa Aberta</button>
-                    <button class="eme-filter-btn" data-gallery-filter="videos">Vídeos</button>
+                    <button type="button" class="eme-filter-btn active" aria-pressed="true" data-gallery-filter="all">Todos os Registros</button>
+                    <button type="button" class="eme-filter-btn" aria-pressed="false" data-gallery-filter="espaco">Espaço Físico</button>
+                    <button type="button" class="eme-filter-btn" aria-pressed="false" data-gallery-filter="aulas">Aulas em Andamento</button>
+                    <button type="button" class="eme-filter-btn" aria-pressed="false" data-gallery-filter="recitais">Recitais</button>
+                    <button type="button" class="eme-filter-btn" aria-pressed="false" data-gallery-filter="casa-aberta">Projeto Casa Aberta</button>
+                    <button type="button" class="eme-filter-btn" aria-pressed="false" data-gallery-filter="videos">Vídeos</button>
                 </div>
+
+                <p class="eme-gallery-note">Imagens ilustrativas. Em breve, fotos e vídeos reais das aulas, recitais e do espaço da EME.</p>
 
                 <!-- Grid de Galeria -->
                 <div class="eme-grid-3 eme-gallery-grid">
                     <?php foreach ($midias as $item): ?>
                         <div class="eme-gallery-card" data-gallery-cat="<?php echo esc_attr($item['categoria']); ?>">
                             <div class="eme-gallery-img-box">
-                                <img src="<?php echo esc_url($item['url']); ?>" alt="<?php echo esc_attr($item['titulo']); ?>" />
+                                <img src="<?php echo esc_url($item['url']); ?>" alt="<?php echo esc_attr($item['titulo']); ?>" width="800" height="533" loading="lazy" decoding="async" />
                                 <span class="eme-gallery-badge"><?php echo esc_html($item['cat_label']); ?></span>
                                 <?php if ($item['tipo'] === 'video'): ?>
-                                    <div class="eme-video-play-btn">▶</div>
+                                    <div class="eme-video-play-btn" aria-hidden="true">▶</div>
                                 <?php endif; ?>
                             </div>
                             <div class="eme-gallery-content">
-                                <h4><?php echo esc_html($item['titulo']); ?></h4>
+                                <h2 class="eme-gallery-title"><?php echo esc_html($item['titulo']); ?></h2>
                                 <p><?php echo esc_html($item['legenda']); ?></p>
                             </div>
                         </div>

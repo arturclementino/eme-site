@@ -49,6 +49,9 @@ if (have_posts()) {
             case 'projetos':
                 echo do_shortcode('[eme_projetos]');
                 break;
+            case 'politicas':
+                echo do_shortcode('[eme_politicas]');
+                break;
             default:
                 the_content();
                 break;

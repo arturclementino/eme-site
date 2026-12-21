@@ -304,92 +304,15 @@ function eme_shortcode_home($atts) {
                             </li>
                         </ul>
                     </div>
-                    <div class="eme-lead-form-box">
+                    <div class="eme-lead-form-box eme-lead-form-emusys">
                         <h3>Agende sua Visita Presencial</h3>
-                        <form action="#" method="post" id="eme-home-contact-form" class="eme-form">
-                            <div class="eme-form-group">
-                                <label for="eme-home-nome">Nome Completo *</label>
-                                <input type="text" id="eme-home-nome" name="nome" placeholder="Seu nome completo" required />
-                            </div>
-                            <div class="eme-form-group">
-                                <label for="eme-home-email">E-mail Principal *</label>
-                                <input type="email" id="eme-home-email" name="email" placeholder="seu@email.com" required />
-                            </div>
-                            <div class="eme-form-group">
-                                <label for="eme-home-tel">Telefone / WhatsApp *</label>
-                                <input type="tel" id="eme-home-tel" name="telefone" placeholder="(31) 98420-1358" required />
-                            </div>
-                            <div class="eme-form-group">
-                                <label for="eme-home-curso">Curso de Interesse *</label>
-                                <select id="eme-home-curso" name="curso" required>
-                                    <option value="" disabled selected>Selecione uma modalidade</option>
-                                    <option value="violao">Violão / Guitarra</option>
-                                    <option value="piano">Piano Erudito e Popular / Teclado</option>
-                                    <option value="bateria">Bateria</option>
-                                    <option value="pratica-banda">Prática de Banda</option>
-                                    <option value="contrabaixo">Contrabaixo Acústico e Elétrico</option>
-                                    <option value="canto">Canto</option>
-                                    <option value="violino">Violino / Violoncelo</option>
-                                    <option value="flauta">Flauta Doce / Transversal</option>
-                                    <option value="saxofone">Saxofone</option>
-                                    <option value="harmonia">Harmonia Funcional</option>
-                                    <option value="musicalizacao">Musicalização Infantil</option>
-                                </select>
-                            </div>
-                            <div class="eme-form-group" style="margin-bottom: 24px;">
-                                <label class="eme-checkbox-label" style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer; user-select: none; margin: 0; padding: 4px 0; width: 100%;">
-                                    <input type="checkbox" id="eme-lgpd-check-home" name="lgpd_agree" required style="width: 22px; height: 22px; min-width: 22px; min-height: 22px; accent-color: #C17B4A; cursor: pointer; flex-shrink: 0; margin-top: 2px; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; display: inline-block !important; -webkit-appearance: checkbox !important; appearance: checkbox !important; z-index: 10 !important;" />
-                                    <span style="font-size: 14px; color: #111827; font-weight: 400; line-height: 1.5; cursor: pointer;">
-                                        Concordo com o contato da equipe da EME conforme os <a href="javascript:void(0);" class="eme-link-modal-btn eme-open-lgpd-modal" id="eme-open-modal-home-btn" role="button">Termos de Privacidade e LGPD</a>. *
-                                    </span>
-                                </label>
-                            </div>
-                            <button type="submit" class="eme-btn-primary eme-btn-block">Agendar minha visita</button>
-                        </form>
+                        <iframe src="https://web.emusys.com.br/eme/Zm9ybV9sZWFkcy8x" title="Formulário de agendamento de visita da EME (Emusys)" class="eme-emusys-iframe" loading="lazy"></iframe>
                     </div>
                 </div>
             </div>
         </section>
     </div>
 
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const homeForm = document.getElementById('eme-home-contact-form');
-
-        if (homeForm) {
-            homeForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const btn = homeForm.querySelector('button[type="submit"]');
-                const origText = btn.textContent;
-                btn.textContent = 'Agendando...';
-                btn.disabled = true;
-
-                const formData = new FormData(homeForm);
-                formData.append('action', 'eme_submit_contact');
-                formData.append('assunto', 'Agendamento de Visita Presencial (Home)');
-
-                fetch('<?php echo admin_url('admin-ajax.php'); ?>', {
-                    method: 'POST',
-                    body: formData
-                })
-                .then(r => r.json())
-                .then(data => {
-                    const msg = (data && data.data && data.data.message) ? data.data.message : 'Obrigado pelo seu interesse! A equipe da EME entrará em contato em breve via WhatsApp/E-mail.';
-                    if (typeof emeToast === 'function') { emeToast(msg, 'success'); } else { alert(msg); }
-                    homeForm.reset();
-                })
-                .catch(err => {
-                    if (typeof emeToast === 'function') { emeToast('Obrigado pelo seu interesse! A equipe da EME entrará em contato em breve.', 'success'); } else { alert('Obrigado pelo seu interesse!'); }
-                    homeForm.reset();
-                })
-                .finally(() => {
-                    btn.textContent = origText;
-                    btn.disabled = false;
-                });
-            });
-        }
-    });
-    </script>
     <?php
     return ob_get_clean();
 }

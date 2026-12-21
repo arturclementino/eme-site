@@ -3266,3 +3266,215 @@ select:focus-visible {
 
 
 
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CORREÇÕES DO DIAGNÓSTICO (dez/2026): acessibilidade, contraste, menu e mobile
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+    /* Terracota para TEXTO: contraste ≥ 4,5:1 sobre branco e bege (o #C17B4A dava 3,4:1). */
+    --terracota-texto: #9A5530;
+}
+
+/* Texto só para leitores de tela */
+.eme-sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Link "Pular para o conteúdo" (aparece ao navegar com Tab) */
+.eme-skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 100000;
+    background: var(--verde-escuro);
+    color: #FFFFFF !important;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+}
+.eme-skip-link:focus {
+    top: 12px;
+}
+.eme-main-content:focus {
+    outline: none;
+}
+
+/* Contraste: estados de link e selos em terracota */
+.eme-nav-list a:hover,
+.eme-nav-list a.eme-nav-active,
+.eme-dropdown-menu a:hover {
+    color: var(--terracota-texto) !important;
+}
+.eme-badge-tag {
+    color: var(--terracota-texto);
+}
+.eme-event-date-badge {
+    background: var(--terracota-texto);
+}
+.eme-link-modal-btn {
+    color: var(--terracota-texto) !important;
+}
+
+/* Rótulos do hero da Home: o seletor genérico de .eme-stat-label (Amigos) deixava cinza sobre verde */
+.eme-hero .eme-stat-label {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Tamanho mínimo de leitura */
+.eme-hero-badge,
+.eme-aula-cat-badge,
+.eme-event-tag,
+.eme-footer-contact-list small {
+    font-size: 12.5px !important;
+}
+@media (max-width: 576px) {
+    .eme-stat-label {
+        font-size: 12px !important;
+    }
+}
+
+/* Menu: "Projetos" é link e a setinha é um botão separado que abre o submenu */
+.eme-nav-dropdown {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 2px !important;
+}
+.eme-dropdown-toggle {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 4px 6px !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+    color: var(--grafite) !important;
+    font-size: 15px !important;
+    line-height: 1 !important;
+    border-radius: 4px !important;
+    min-height: 0 !important;
+    box-shadow: none !important;
+}
+.eme-dropdown-toggle:focus-visible,
+.eme-mobile-toggle:focus-visible,
+.eme-filter-btn:focus-visible,
+.eme-faq-question:focus-visible,
+.eme-footer-policy-link:focus-visible {
+    outline: 2px solid var(--terracota-texto) !important;
+    outline-offset: 3px !important;
+}
+.eme-nav-dropdown.open .eme-arrow {
+    display: inline-block;
+    transform: rotate(180deg);
+}
+@media (min-width: 993px) {
+    .eme-nav-dropdown.open .eme-dropdown-menu {
+        display: block !important;
+    }
+}
+@media (max-width: 992px) {
+    .eme-nav-dropdown > .eme-dropdown-link {
+        flex: 1 1 auto !important;
+    }
+    .eme-dropdown-toggle {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 16px !important;
+        color: var(--verde-escuro) !important;
+    }
+    .eme-nav-dropdown > .eme-dropdown-menu {
+        flex-basis: 100% !important;
+    }
+}
+
+/* Link LGPD do rodapé quando é botão (sem página /politicas publicada) */
+button.eme-footer-policy-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    color: var(--ambar-ouro);
+    text-decoration: underline;
+    text-align: left;
+}
+.eme-modal-header h2 {
+    font-size: 20px;
+    margin: 0 0 6px;
+    color: var(--verde-escuro);
+}
+.eme-btn-compact {
+    padding: 10px 26px;
+    font-size: 13.5px;
+}
+
+/* Filtros com rolagem lateral no celular: degradê indica que há mais opções */
+@media (max-width: 768px) {
+    .eme-filter-bar {
+        -webkit-mask-image: linear-gradient(to right, #000 85%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 85%, transparent 100%);
+        padding-right: 32px !important;
+    }
+}
+
+/* Botão do WhatsApp não cobre o fim da página no celular */
+@media (max-width: 768px) {
+    .eme-footer-bottom {
+        padding-bottom: 72px !important;
+    }
+}
+
+/* Formulário do Emusys (Home e Contato) */
+.eme-emusys-iframe {
+    display: block;
+    width: 100%;
+    min-height: 640px;
+    border: 0;
+    background: #FFFFFF;
+    border-radius: 12px;
+}
+.eme-emusys-iframe-tall {
+    min-height: 700px;
+}
+
+/* Galeria */
+.eme-gallery-note {
+    text-align: center;
+    font-size: 14px;
+    color: var(--cinza-suave);
+    margin: -16px 0 28px;
+}
+.eme-gallery-title {
+    font-size: 18px;
+    margin: 0 0 6px;
+    color: var(--verde-escuro);
+}
+
+/* Página 404 */
+.eme-404-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+/* Animações: com movimento reduzido, nada fica escondido esperando o scroll */
+@media (prefers-reduced-motion: reduce) {
+    .eme-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    html {
+        scroll-behavior: auto;
+    }
+}

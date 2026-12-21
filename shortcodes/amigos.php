@@ -89,7 +89,7 @@ function eme_shortcode_amigos($atts) {
                         <p style="font-size: 14px; color: var(--cinza-suave); margin-bottom: 20px; font-weight: 400;">
                             Faça uma contribuição mensal e ajude a cobrir a bolsa de estudos de um futuro instrumentista.
                         </p>
-                        <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20apadrinhar%20um%20aluno%20bolsista%20no%20projeto%20Amigos%20da%20EME." target="_blank" class="eme-btn-outline eme-btn-block">
+                        <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20apadrinhar%20um%20aluno%20bolsista%20no%20projeto%20Amigos%20da%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-outline eme-btn-block">
                             Seja um Padrinho
                         </a>
                     </div>
@@ -116,7 +116,7 @@ function eme_shortcode_amigos($atts) {
                     <h3>Quer saber mais ou inscrever-se para o Programa de Bolsas?</h3>
                     <p style="font-weight: 400;">Fale diretamente com nossa coordenação pedagógica para conhecer os critérios de seleção e vagas disponíveis.</p>
                     <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
-                        <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20as%20bolsas%20de%20estudo%20Amigos%20da%20EME." target="_blank" class="eme-btn-primary">
+                        <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20as%20bolsas%20de%20estudo%20Amigos%20da%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-primary">
                             Falar no WhatsApp (31) 98420-1358
                         </a>
                         <a href="mailto:coordenacao@escolaeme.com?subject=Informac%C3%B5es%20Bolsas%20Amigos%20da%20EME" class="eme-btn-outline">
@@ -131,4 +131,3 @@ function eme_shortcode_amigos($atts) {
     return ob_get_clean();
 }
 add_shortcode('eme_amigos', 'eme_shortcode_amigos');
-add_shortcode('eme_projetos', 'eme_shortcode_amigos');

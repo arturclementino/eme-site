@@ -8,8 +8,13 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-function eme_shortcode_faq($atts) {
-    $faqs = [
+/**
+ * Perguntas e respostas do FAQ (usadas na página e no schema FAQPage).
+ *
+ * @return array<int, array{pergunta: string, resposta: string}>
+ */
+function eme_get_faqs() {
+    return [
         [
             'pergunta' => 'Quais modalidades estão disponíveis?',
             'resposta' => 'Oferecemos aulas de Violão, Guitarra, Piano Erudito e Popular, Teclado, Canto, Bateria, Violino, Viola de Arco, Violoncelo, Contrabaixo Acústico e Elétrico, Flauta Doce e Transversal, Saxofone, Cavaquinho, Ukulele, Musicalização Infantil, Teoria Musical e Percepção, e Prática de Banda. Consulte nossa página de Aulas para a grade completa.'
@@ -59,6 +64,10 @@ function eme_shortcode_faq($atts) {
             'resposta' => 'Todos os alunos ativos da EME têm a oportunidade de se apresentar nos recitais semestrais em auditório profissional, vivenciando a experiência de palco com familiares e amigos.'
         ]
     ];
+}
+
+function eme_shortcode_faq($atts) {
+    $faqs = eme_get_faqs();
 
     ob_start();
     ?>
@@ -75,14 +84,15 @@ function eme_shortcode_faq($atts) {
 
         <section class="eme-faq-section">
             <div class="eme-container">
+                <h2 class="eme-sr-only">Perguntas e respostas</h2>
                 <div class="eme-faq-accordion-list">
                     <?php foreach ($faqs as $index => $faq): ?>
                         <div class="eme-faq-item">
-                            <button type="button" class="eme-faq-question" aria-expanded="false">
+                            <button type="button" class="eme-faq-question" aria-expanded="false" aria-controls="eme-faq-resposta-<?php echo (int) $index; ?>" id="eme-faq-pergunta-<?php echo (int) $index; ?>">
                                 <span><?php echo esc_html($faq['pergunta']); ?></span>
-                                <span class="eme-faq-icon">+</span>
+                                <span class="eme-faq-icon" aria-hidden="true">+</span>
                             </button>
-                            <div class="eme-faq-answer">
+                            <div class="eme-faq-answer" id="eme-faq-resposta-<?php echo (int) $index; ?>" role="region" aria-labelledby="eme-faq-pergunta-<?php echo (int) $index; ?>">
                                 <p style="margin: 0;"><?php echo esc_html($faq['resposta']); ?></p>
                             </div>
                         </div>
@@ -93,7 +103,7 @@ function eme_shortcode_faq($atts) {
                 <div class="eme-faq-help-box">
                     <h3>Não encontrou a resposta que procurava?</h3>
                     <p>Nossa equipe de atendimento pedagógico está pronta para conversar com você no WhatsApp.</p>
-                    <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20as%20aulas%20da%20EME." target="_blank" class="eme-btn-primary" style="background: #25D366; border-color: #25D366; color: #FFFFFF !important; padding: 13px 30px; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px;">
+                    <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20as%20aulas%20da%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-primary" style="background: #25D366; border-color: #25D366; color: #FFFFFF !important; padding: 13px 30px; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px;">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                         <span>Falar no WhatsApp (31) 98420-1358</span>
                     </a>

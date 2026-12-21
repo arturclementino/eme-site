@@ -7,6 +7,8 @@ if (!defined('ABSPATH')) {
 }
 ?>
 
+</<?php echo eme_main_tag(); ?>>
+
 <!-- Footer Completo EME -->
 <footer class="eme-main-footer">
     <div class="eme-container">
@@ -14,7 +16,7 @@ if (!defined('ABSPATH')) {
             <!-- Coluna 1: Marca & Identidade -->
             <div class="eme-footer-col">
                 <a href="<?php echo esc_url(home_url('/')); ?>" class="eme-brand eme-footer-brand">
-                    <img src="https://escolaeme.com/wp-content/uploads/2026/08/eme-horizontal-verde-renovo-scaled-e1787075643364.png" alt="Escola de Música Esperança — EME" class="eme-footer-logo" />
+                    <img src="<?php echo esc_url(eme_sized_image_url('https://escolaeme.com/wp-content/uploads/2026/08/eme-horizontal-verde-renovo-scaled-e1787075643364.png', 'medium_large')); ?>" alt="Escola de Música Esperança — EME" class="eme-footer-logo" width="237" height="52" loading="lazy" decoding="async" />
                 </a>
                 <p class="eme-footer-about">
                     Projeto do Núcleo de Arte e Música Esperança (NAME), braço cultural e educacional da Igreja Esperança. Unindo técnica e acolhimento, excelência e acessibilidade para servir Belo Horizonte através do ensino musical com propósito.
@@ -26,7 +28,7 @@ if (!defined('ABSPATH')) {
 
             <!-- Coluna 2: Atendimento & Sede -->
             <div class="eme-footer-col">
-                <h4 class="eme-footer-heading">Atendimento & Sede</h4>
+                <h2 class="eme-footer-heading">Atendimento & Sede</h2>
                 <ul class="eme-footer-contact-list">
                     <li>
                         <span class="eme-fc-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
@@ -34,7 +36,7 @@ if (!defined('ABSPATH')) {
                     </li>
                     <li>
                         <span class="eme-fc-icon eme-fc-whatsapp"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
-                        <span>WhatsApp: <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20as%20aulas%20da%20EME." target="_blank">(31) 98420-1358</a></span>
+                        <span>WhatsApp: <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20as%20aulas%20da%20EME." target="_blank" rel="noopener noreferrer">(31) 98420-1358</a></span>
                     </li>
                     <li>
                         <span class="eme-fc-icon eme-fc-email"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span>
@@ -49,7 +51,7 @@ if (!defined('ABSPATH')) {
 
             <!-- Coluna 3: Rede Social Oficial & LGPD -->
             <div class="eme-footer-col">
-                <h4 class="eme-footer-heading">Canal Oficial</h4>
+                <h2 class="eme-footer-heading">Canal Oficial</h2>
                 <div class="eme-footer-social">
                     <a href="https://www.instagram.com/eme.esperanca/" target="_blank" rel="noopener noreferrer" class="eme-social-pill">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
@@ -57,9 +59,16 @@ if (!defined('ABSPATH')) {
                     </a>
                 </div>
                 <div class="eme-footer-legal">
-                    <a href="javascript:void(0);" class="eme-footer-policy-link eme-open-lgpd-modal" id="eme-footer-lgpd-btn" role="button">
-                        Termos de Privacidade & Proteção de Dados (LGPD)
-                    </a>
+                    <?php $eme_politicas = get_page_by_path('politicas'); ?>
+                    <?php if ($eme_politicas && $eme_politicas->post_status === 'publish'): ?>
+                        <a href="<?php echo esc_url(get_permalink($eme_politicas)); ?>" class="eme-footer-policy-link">
+                            Termos de Privacidade & Proteção de Dados (LGPD)
+                        </a>
+                    <?php else: ?>
+                        <button type="button" class="eme-footer-policy-link eme-open-lgpd-modal" id="eme-footer-lgpd-btn" aria-haspopup="dialog">
+                            Termos de Privacidade & Proteção de Dados (LGPD)
+                        </button>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -74,11 +83,11 @@ if (!defined('ABSPATH')) {
 </footer>
 
 <!-- Pop-up Modal Global de Termos de Privacidade e Proteção de Dados (LGPD) -->
-<div id="eme-modal-lgpd-global" class="eme-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="eme-modal-content">
+<div id="eme-modal-lgpd-global" class="eme-modal-overlay" aria-hidden="true">
+    <div class="eme-modal-content" role="dialog" aria-modal="true" aria-labelledby="eme-modal-lgpd-title" tabindex="-1">
         <button type="button" class="eme-modal-close eme-modal-close-btn" aria-label="Fechar">&times;</button>
         <div class="eme-modal-header">
-            <h3>Termos de Privacidade e Proteção de Dados (LGPD)</h3>
+            <h2 id="eme-modal-lgpd-title">Termos de Privacidade e Proteção de Dados (LGPD)</h2>
             <span class="eme-modal-sub">Escola de Música Esperança (EME / NAME)</span>
         </div>
         <div class="eme-modal-body">
@@ -91,14 +100,14 @@ if (!defined('ABSPATH')) {
             <p>4. Direitos do Titular: Você tem o direito de solicitar a atualização, confirmação, correção ou exclusão definitiva dos seus dados de nossos cadastros a qualquer momento pelo e-mail oficial <a href="mailto:contato@escolaeme.com">contato@escolaeme.com</a>.</p>
         </div>
         <div class="eme-modal-footer">
-            <button type="button" class="eme-btn-primary eme-modal-accept-btn" style="padding: 10px 26px; font-size: 13.5px;">Compreendi e Aceito</button>
+            <button type="button" class="eme-btn-primary eme-modal-accept-btn eme-btn-compact">Compreendi e Aceito</button>
         </div>
     </div>
 </div>
 
 <!-- Botão Flutuante de WhatsApp -->
 <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20as%20aulas%20da%20EME." 
-   target="_blank" 
+   target="_blank" rel="noopener noreferrer" 
    class="eme-whatsapp-float" 
    aria-label="Falar pelo WhatsApp com a Secretaria EME" 
    title="Falar com a Secretaria da EME">

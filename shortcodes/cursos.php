@@ -114,16 +114,17 @@ function eme_shortcode_cursos($atts) {
         <section class="eme-section">
             <div class="eme-container">
                 <!-- Filtros por Categoria -->
+                <h2 class="eme-sr-only">Modalidades</h2>
                 <div class="eme-filter-bar">
-                    <button class="eme-filter-btn active" data-filter="all">Todas as Modalidades</button>
-                    <button class="eme-filter-btn" data-filter="teclas">Piano Erudito & Popular</button>
-                    <button class="eme-filter-btn" data-filter="cordas">Cordas & Baixo</button>
-                    <button class="eme-filter-btn" data-filter="voz">Canto</button>
-                    <button class="eme-filter-btn" data-filter="ritmo">Bateria</button>
-                    <button class="eme-filter-btn" data-filter="sopros">Sopros</button>
-                    <button class="eme-filter-btn" data-filter="coletiva">Prática de Banda</button>
-                    <button class="eme-filter-btn" data-filter="infantil">Infantil</button>
-                    <button class="eme-filter-btn" data-filter="teoria">Teoria & Harmonia</button>
+                    <button type="button" class="eme-filter-btn active" aria-pressed="true" data-filter="all">Todas as Modalidades</button>
+                    <button type="button" class="eme-filter-btn" aria-pressed="false" data-filter="teclas">Piano Erudito & Popular</button>
+                    <button type="button" class="eme-filter-btn" aria-pressed="false" data-filter="cordas">Cordas & Baixo</button>
+                    <button type="button" class="eme-filter-btn" aria-pressed="false" data-filter="voz">Canto</button>
+                    <button type="button" class="eme-filter-btn" aria-pressed="false" data-filter="ritmo">Bateria</button>
+                    <button type="button" class="eme-filter-btn" aria-pressed="false" data-filter="sopros">Sopros</button>
+                    <button type="button" class="eme-filter-btn" aria-pressed="false" data-filter="coletiva">Prática de Banda</button>
+                    <button type="button" class="eme-filter-btn" aria-pressed="false" data-filter="infantil">Infantil</button>
+                    <button type="button" class="eme-filter-btn" aria-pressed="false" data-filter="teoria">Teoria & Harmonia</button>
                 </div>
 
                 <!-- Grid de Cursos -->
@@ -144,7 +145,7 @@ function eme_shortcode_cursos($atts) {
                                 <div><span class="eme-detail-label">Formato:</span> <?php echo esc_html($c['formato']); ?></div>
                             </div>
                             <div style="margin-top: 18px;">
-                                <a href="<?php echo esc_url($wa_link); ?>" target="_blank" class="eme-btn-outline eme-btn-block" style="font-size: 13px; padding: 11px 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                                <a href="<?php echo esc_url($wa_link); ?>" target="_blank" rel="noopener noreferrer" class="eme-btn-outline eme-btn-block" style="font-size: 13px; padding: 11px 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                                     <span>Agendar Aula Experimental</span>
                                 </a>
@@ -160,7 +161,7 @@ function eme_shortcode_cursos($atts) {
                     </div>
                     <h3>Não encontrou a sua modalidade ou prefere atendimento personalizado?</h3>
                     <p>Oferecemos diversas opções de aulas práticas e teóricas. Fale com nossa secretaria e descubra o plano ideal para seu objetivo.</p>
-                    <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20todas%20as%20modalidades%20dispon%C3%ADveis%20na%20EME." target="_blank" class="eme-btn-primary" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                    <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20todas%20as%20modalidades%20dispon%C3%ADveis%20na%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-primary" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                         <span>Falar com a Secretaria no WhatsApp</span>
                     </a>
@@ -169,28 +170,6 @@ function eme_shortcode_cursos($atts) {
         </section>
     </div>
 
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const filterBtns = document.querySelectorAll('.eme-filter-btn');
-        const cards = document.querySelectorAll('.eme-aula-card');
-
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', function() {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-
-                const filter = this.getAttribute('data-filter');
-                cards.forEach(card => {
-                    if (filter === 'all' || card.getAttribute('data-cat') === filter) {
-                        card.style.display = 'block';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
-        });
-    });
-    </script>
     <?php
     return ob_get_clean();
 }

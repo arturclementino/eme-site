@@ -31,9 +31,8 @@ Uma alteração só está concluída depois de: Git + envio à Hostinger + limpe
    e conferir que o conteúdo novo aparece no HTML.
 
 ## Arquitetura
-- `functions.php`: enfileira CSS/JS com versão por `filemtime()`; remove fontes e header do Elementor;
-  carrega **todos** os `shortcodes/*.php` via `glob()` (ordem alfabética); AJAX `eme_submit_contact`;
-  OpenGraph + JSON-LD; títulos curtos das abas.
+- `functions.php`: enfileira CSS/JS com versão por `filemtime()`; remove fontes, JS e header do Elementor no front;
+  carrega os shortcodes da lista `$eme_shortcodes`; meta description/OpenGraph por página + JSON-LD; títulos curtos.
 - `page-<slug>.php` renderiza o shortcode da página e ignora o conteúdo do Elementor. `page.php` é o fallback por slug.
 - `header.php` (menu, dropdown Projetos) e `footer.php` (3 colunas, modal LGPD global, botão WhatsApp, back-to-top).
 - `assets/css/style.css`: design system (tokens em `:root`). `assets/js/main.js`: menu, filtros, FAQ, reveal, LGPD, toast.
@@ -52,10 +51,8 @@ Uma alteração só está concluída depois de: Git + envio à Hostinger + limpe
 | FAQ | `/faq` | `[eme_faq]` | `shortcodes/faq.php` |
 | Contato | `/contato` | `[eme_contato]` (iframe Emusys) | `shortcodes/contato.php` |
 
-**Colisões conhecidas** (por causa da ordem alfabética do `glob()`):
-`[eme_aulas]` está em `aulas.php` e `cursos.php` (vence `cursos.php`); `[eme_projetos]` está em `amigos.php`
-e `projetos.php` (vence `projetos.php`). Ao editar, mexa no arquivo que vence ou elimine a duplicata.
-Legado: `shortcodes/blog.php` (página removida do menu), `assets/images/logo-eme.png` (não usado).
+Shortcodes novos precisam entrar na lista `$eme_shortcodes` do `functions.php`.
+Legado (não carregado): `shortcodes/aulas.php`, `shortcodes/blog.php`, `assets/images/logo-eme.png`.
 
 ## Design system (manter)
 - Cores: verde-escuro `#0F2E23`, verde `#1B4332`, verde-claro `#2D6A4F`, terracota `#C17B4A`,
@@ -76,12 +73,13 @@ Legado: `shortcodes/blog.php` (página removida do menu), `assets/images/logo-em
 - Não leia nem exiba o conteúdo de `.env` ou de scripts de upload locais.
 - Links `target="_blank"` sempre com `rel="noopener noreferrer"`. Escape a saída com `esc_html`/`esc_url`/`esc_attr`.
 
-## Backlog conhecido (priorizar quando o Artur pedir melhorias)
-1. `eme_submit_contact` (form da Home): sem nonce, sem honeypot/rate limit, usa `@wp_mail` e ignora o retorno.
-   Avaliar migrar a Home para o iframe Emusys, igual ao `/contato`.
-2. `window.emeToast` usa `innerHTML` → trocar por `textContent`.
-3. Resolver as colisões de shortcode e completar `page.php` (faltam `politicas`).
-4. OpenGraph estático (mesmo título e URL em todas as páginas) → dinamizar por página.
-5. Reduzir estilos inline, `<script>` inline nos shortcodes e o uso de `!important`.
+## Backlog conhecido
+Resolvido em dez/2026: form da Home migrado para o iframe Emusys (handler `eme_submit_contact` removido),
+`emeToast` com `textContent`, colisão `eme_projetos`, shortcodes carregados por lista explícita em `functions.php`,
+`politicas` no `page.php`, OpenGraph/Twitter por página (`eme_seo_pages()`), JSON-LD da escola + FAQPage.
+Pendente:
+1. Fotos reais (galeria, eventos, home, quem somos) e uma imagem de compartilhamento 1200×630 (`EME_SHARE_IMAGE`).
+2. Agenda de Eventos ainda fixa em `shortcodes/eventos.php`.
+3. Reduzir estilos inline, `<script>` inline nos shortcodes e o uso de `!important`.
 
 `AGENTS.md` e `.agents/rules/` são as regras usadas pela ferramenta anterior (Antigravity). Este arquivo prevalece.

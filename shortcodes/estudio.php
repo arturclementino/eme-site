@@ -25,6 +25,7 @@ function eme_shortcode_estudio($atts) {
 
         <section class="eme-section">
             <div class="eme-container">
+                <h2 class="eme-sr-only">Serviços do estúdio</h2>
                 <!-- Apresentação Institucional do Estúdio (Gravação & Ensaio) -->
                 <div style="max-width: 800px; margin: 0 auto 60px;">
                     <!-- Card Gravações -->
@@ -52,7 +53,7 @@ function eme_shortcode_estudio($atts) {
                             </ul>
                         </div>
                         <div style="margin-top: 20px;">
-                            <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20or%C3%A7ar%20uma%20grava%C3%A7%C3%A3o%20no%20Est%C3%Badio%20EME." target="_blank" class="eme-btn-outline" style="width: 100%; text-align: center; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                            <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20or%C3%A7ar%20uma%20grava%C3%A7%C3%A3o%20no%20Est%C3%Badio%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-outline" style="width: 100%; text-align: center; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                                 <span>Orçar Gravação no WhatsApp</span>
                             </a>
@@ -101,7 +102,7 @@ function eme_shortcode_estudio($atts) {
                     <h3>Quer consultar horários e valores de ensaio ou gravação?</h3>
                     <p>Fale diretamente com nossa equipe no WhatsApp. Responderemos com os valores de hora de ensaio, diárias de gravação e pacotes por música.</p>
                     <div style="margin-top: 20px;">
-                        <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20valores%20de%20ensaio%20e%20grava%C3%A7%C3%A3o%20no%20Est%C3%Badio%20EME." target="_blank" class="eme-btn-primary" style="font-size: 14px; padding: 14px 32px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                        <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20valores%20de%20ensaio%20e%20grava%C3%A7%C3%A3o%20no%20Est%C3%Badio%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-primary" style="font-size: 14px; padding: 14px 32px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                             <span>Falar com a Secretaria no WhatsApp (31) 98420-1358</span>
                         </a>
