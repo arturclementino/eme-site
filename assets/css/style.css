@@ -3858,7 +3858,8 @@ body .eme-faq-help-box { margin-top: var(--espaco-secao); }
 .eme-contato-form-box { background: var(--branco-puro); border: 1px solid var(--cinza-borda); border-radius: var(--raio); box-shadow: var(--sombra-card); padding: 32px; }
 .eme-contato-form-box h3 { font-size: 22px; margin: 0 0 8px; color: var(--verde-escuro); }
 .eme-contato-form-box > p { color: var(--cinza-suave); margin-bottom: 20px; }
-body .eme-contato-info-box { justify-content: space-between; }
+/* Altura que mostra o formulário inteiro, até o botão Enviar, sem rolagem interna */
+body .eme-emusys-iframe { min-height: 1140px; }
 .eme-info-icon { color: var(--terracota); }
 .eme-info-text h3 { font-size: 17px; line-height: 1.35; margin: 0 0 6px; color: var(--verde-escuro); }
 body .eme-info-text p { font-size: 15.5px !important; color: var(--cinza-suave) !important; }
@@ -3866,12 +3867,9 @@ body .eme-info-text p.eme-info-strong { color: var(--grafite) !important; font-w
 .eme-info-text .eme-btn-primary,
 .eme-info-text .eme-btn-outline { margin-top: 14px; }
 .eme-info-link { display: inline-block; padding: 8px 0 0; font-weight: 600; font-size: 16px; color: var(--terracota-texto); text-decoration: underline; text-underline-offset: 3px; }
-.eme-map-section { margin-top: var(--espaco-secao); }
-.eme-map-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px; margin-bottom: 22px; }
-.eme-map-head p { margin: 0; color: var(--cinza-suave); }
-.eme-map-head .eme-section-title { margin-bottom: 6px; }
 .eme-map-responsive { border: 1px solid var(--cinza-borda); border-radius: var(--raio); overflow: hidden; }
-.eme-map-responsive iframe { display: block; }
+.eme-map-responsive { flex: 1 1 280px; min-height: 280px; position: relative; }
+.eme-map-responsive iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100% !important; border: 0; }
 
 /* ─── Políticas ─────────────────────────────────────────────────────────── */
 .eme-policy-box { max-width: 780px; margin: 0 auto; font-size: 17px; line-height: 1.7; }
@@ -3927,8 +3925,7 @@ body .eme-whatsapp-float::before { inset: 0; width: 100%; height: 100%; }
     body .eme-gallery-badge { left: 8px; top: 8px; font-size: 13px; padding: 2px 8px; }
 
     body .eme-events-empty-actions a,
-    body .eme-box-actions a,
-    body .eme-map-head > a { width: 100%; }
+    body .eme-box-actions a { width: 100%; }
     body .eme-bio-toggle-btn { padding: 10px 0; }
     body .eme-lead-form-box { margin-top: 8px !important; }
     body .eme-contato-form-box { padding: 20px 16px !important; }

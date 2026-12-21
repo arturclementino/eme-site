@@ -109,32 +109,10 @@ function eme_shortcode_contato($atts) {
                                 <a href="https://www.instagram.com/eme.esperanca/" target="_blank" rel="noopener noreferrer" class="eme-info-link">@eme.esperanca</a>
                             </div>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Mapa Interativo do Google Maps (Pino Exato no Endereço: Rua Bonaparte, 86) -->
-                <div class="eme-map-section">
-                    <div class="eme-map-head">
-                        <div>
-                            <h2 class="eme-section-title text-left">Como chegar à EME</h2>
-                            <p>Rua Bonaparte, 86 — Bairro Padre Eustáquio, Belo Horizonte / MG</p>
+                        <!-- Mapa: Rua Bonaparte, 86 -->
+                        <div class="eme-map-responsive">
+                            <iframe title="Mapa: Rua Bonaparte, 86, Padre Eustáquio, Belo Horizonte" src="https://maps.google.com/maps?q=Rua+Bonaparte,+86,+Padre+Eust%C3%A1quio,+Belo+Horizonte+-+MG,+30720-070&t=&z=17&ie=UTF8&iwloc=&output=embed" width="100%" height="320" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                         </div>
-                        <a href="https://maps.google.com/?q=Rua+Bonaparte,+86,+Padre+Eust%C3%A1quio,+Belo+Horizonte+-+MG" target="_blank" rel="noopener noreferrer" class="eme-btn-primary">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
-                            <span>Traçar Rota no GPS</span>
-                        </a>
-                    </div>
-                    <div class="eme-map-responsive">
-                        <iframe 
-                            title="Mapa: Rua Bonaparte, 86, Padre Eustáquio, Belo Horizonte"
-                            src="https://maps.google.com/maps?q=Rua+Bonaparte,+86,+Padre+Eust%C3%A1quio,+Belo+Horizonte+-+MG,+30720-070&t=&z=17&ie=UTF8&iwloc=&output=embed" 
-                            width="100%" 
-                            height="420" 
-                            style="border:0;" 
-                            allowfullscreen="" 
-                            loading="lazy" 
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
                     </div>
                 </div>
             </div>
