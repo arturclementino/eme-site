@@ -375,3 +375,11 @@ function eme_sized_image_url($url, $size = 'medium') {
 function eme_main_tag() {
     return (is_front_page() || is_page() || is_404()) ? 'main' : 'div';
 }
+
+/**
+ * 13. Tags do Google: o site não exibe anúncios e o Analytics já é enviado pelo MonsterInsights
+ * (G-FVYX2L1QW7). A tag do Site Kit (GT-5TJM2963) aponta para a mesma propriedade e duplicava as visitas.
+ * O Site Kit continua no painel para Search Console e relatórios.
+ */
+add_filter('googlesitekit_adsense_tag_blocked', '__return_true');
+add_filter('googlesitekit_analytics-4_tag_blocked', '__return_true');
