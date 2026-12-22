@@ -191,7 +191,8 @@ jQuery(document).ready(function($) {
                 }
             });
         }, {
-            threshold: 0.08,
+            // 0: em seções muito altas (Professores no celular) uma fração maior nunca seria atingida
+            threshold: 0,
             rootMargin: '0px 0px -40px 0px'
         });
 
