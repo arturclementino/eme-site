@@ -29,7 +29,7 @@ function eme_shortcode_professores($atts) {
             'foto_style' => 'object-fit: cover !important; object-position: center 20% !important;'
         ],
         [
-            'nome' => 'Artley Fernandes',
+            'nome' => 'Artiley Fernandes',
             'instr' => 'Contrabaixo Acústico e Elétrico',
             'form' => 'Bacharelado em Música — Habilitação em Contrabaixo Acústico pela UEMG (em andamento).',
             'bio' => 'Músico multi-instrumentista com trajetória iniciada aos 8 anos. Domina violão, contrabaixo acústico e elétrico, flauta transversal, trompete, trombone, saxofone e bateria. Atuou no programa Escola Aberta (PBH) e integrou a Orquestra Parque Sagrada Geração. É professor de contrabaixo na EME, unindo vivência prática, formação técnica e paixão pelo ensino.',
