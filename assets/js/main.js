@@ -164,6 +164,48 @@ jQuery(document).ready(function($) {
     });
 
     // ─── 8. Expansor de Bio dos Professores ──────────────────────────────────
+    // Os cards da mesma linha dividem as alturas (subgrid). Com uma bio aberta, os vizinhos
+    // ficam presos nas medidas de antes, para só o card aberto crescer.
+    function eme_travar_linhas_professores() {
+        var $cards = $('.eme-prof-grid > .eme-prof-card');
+        var $abertas = $cards.find('.eme-bio-expanded');
+        $cards.css({ gridTemplateRows: '', alignSelf: '' });
+        if (!$abertas.length) {
+            return;
+        }
+
+        $abertas.removeClass('eme-bio-expanded').addClass('eme-bio-truncated');
+        var topo = function(el) { return el.getBoundingClientRect().top; };
+        var medidas = $cards.map(function() {
+            var cabecalho = topo(this.querySelector('.eme-prof-header'));
+            var bio = topo(this.querySelector('.eme-prof-bio-box'));
+            var form = this.querySelector('.eme-prof-form');
+            var meio = form ? topo(form) : bio;
+            return {
+                linha: Math.round(this.offsetTop),
+                r1: meio - cabecalho,
+                r2: bio - meio,
+                r3: topo(this.querySelector('.eme-prof-footer')) - bio
+            };
+        }).get();
+        $abertas.removeClass('eme-bio-truncated').addClass('eme-bio-expanded');
+
+        var linhasAbertas = {};
+        $cards.each(function(i) {
+            if ($(this).find('.eme-bio-expanded').length) {
+                linhasAbertas[medidas[i].linha] = true;
+            }
+        });
+        $cards.each(function(i) {
+            var m = medidas[i];
+            if (!linhasAbertas[m.linha]) {
+                return;
+            }
+            var r3 = $(this).find('.eme-bio-expanded').length ? 'auto' : m.r3 + 'px';
+            $(this).css({ gridTemplateRows: m.r1 + 'px ' + m.r2 + 'px ' + r3 + ' auto', alignSelf: 'start' });
+        });
+    }
+
     $(document).on('click', '.eme-bio-toggle-btn', function() {
         var $bio = $(this).siblings('.eme-prof-bio');
         if ($bio.hasClass('eme-bio-truncated')) {
@@ -173,7 +215,9 @@ jQuery(document).ready(function($) {
             $bio.removeClass('eme-bio-expanded').addClass('eme-bio-truncated');
             $(this).text('Ler mais (+)').attr('aria-expanded', 'false');
         }
+        eme_travar_linhas_professores();
     });
+    $(window).on('resize', eme_travar_linhas_professores);
 
     // ─── 9. Scroll Reveal (IntersectionObserver) ─────────────────────────────
     if ('IntersectionObserver' in window) {

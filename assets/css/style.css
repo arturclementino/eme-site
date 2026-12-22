@@ -3964,3 +3964,12 @@ body .eme-gallery-img-box img { object-position: center 30%; }
     .eme-prof-bio-box { grid-row: 3; }
     .eme-prof-footer { grid-row: 4; margin-top: 0; }
 }
+
+/* Formação sem caixa: rótulo em cima e texto embaixo, para não sobrar vazio com fundo nos textos curtos */
+body .eme-prof-form { background: none; border: 0; border-radius: 0; padding: 0 !important; margin: 0 0 16px !important; line-height: 1.5; }
+body .eme-prof-form .eme-detail-label { display: block; margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--terracota-texto); }
+
+/* O tema pai também deixa o texto do <button> branco ao focar: o "Ler menos" sumia depois do clique */
+body .eme-bio-toggle-btn:hover, body .eme-bio-toggle-btn:focus { color: var(--terracota-texto); text-decoration: underline; }
+.eme-prof-bio.eme-bio-expanded { margin-bottom: 6px; }
+body .eme-faq-question:hover, body .eme-faq-question:focus { color: var(--verde-escuro); }

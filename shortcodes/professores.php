@@ -308,7 +308,7 @@ function eme_shortcode_professores($atts) {
                             <div class="eme-prof-body">
                                 <?php if (!empty($prof['form'])): ?>
                                 <div class="eme-prof-form">
-                                    <span class="eme-detail-label">Formação:</span> <?php echo esc_html($prof['form']); ?>
+                                    <span class="eme-detail-label">Formação</span> <?php echo esc_html($prof['form']); ?>
                                 </div>
                                 <?php endif; ?>
                                 <div class="eme-prof-bio-box">
