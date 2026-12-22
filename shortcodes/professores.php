@@ -110,7 +110,7 @@ function eme_shortcode_professores($atts) {
             'foto_style' => 'object-fit: cover !important; object-position: center 10% !important;'
         ],
         [
-            'nome' => 'João Marcos',
+            'nome' => 'João Marcos Camilo',
             'instr' => 'Harmonia e Violão',
             'form' => 'Músico, arranjador e especialista em Harmonia Funcional e Percepção.',
             'bio' => 'Especialista em Harmonia Funcional, modulação e rearmonização aplicada. Conduz cursos modulares e práticos na EME direcionados a instrumentistas e arranjadores que buscam aprimoramento harmônico.',
