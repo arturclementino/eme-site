@@ -8,6 +8,28 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+/**
+ * Divide a bio em trecho visível e restante, para todos os cards mostrarem a mesma
+ * quantidade de texto antes do "Ler mais". O corte respeita o fim da palavra.
+ *
+ * @param string $bio    Texto completo.
+ * @param int    $limite Máximo de caracteres visíveis.
+ * @return array [trecho visível, restante (vazio quando a bio cabe inteira)]
+ */
+function eme_split_bio($bio, $limite = 120) {
+    $bio = trim($bio);
+    if (mb_strlen($bio) <= $limite) {
+        return array($bio, '');
+    }
+    $corte = mb_strrpos(mb_substr($bio, 0, $limite + 1), ' ');
+    if (!$corte) {
+        $corte = $limite;
+    }
+    // A pontuação do corte vai para o restante, para não aparecer ",…" antes do botão.
+    $inicio = rtrim(mb_substr($bio, 0, $corte), ' ,;:.');
+    return array($inicio, mb_substr($bio, mb_strlen($inicio)));
+}
+
 function eme_shortcode_professores($atts) {
     $professores = [
         [
@@ -114,7 +136,7 @@ function eme_shortcode_professores($atts) {
             'instr' => 'Bateria',
             'form' => 'Bacharelando em Percussão Erudita pela UFMG e formado pelo CEFART.',
             'bio' => 'Baterista, percussionista e educador musical. Tem vivência em formações populares e orquestrais, como bandas sinfônicas, grupos de percussão e Orquestra Jazz Sinfônica. É instrutor de bateria, acompanha artistas da cena blues e country e participa de projetos de música cristã.',
-            'foto' => 'https://escolaeme.com/wp-content/uploads/2026/12/prof-igor-fernandes.jpg',
+            'foto' => 'https://escolaeme.com/wp-content/uploads/2026/12/prof-igor-fernandes.webp',
             'foto_class' => 'eme-img-igor',
             'foto_style' => 'object-fit: cover !important; object-position: center 20% !important;'
         ],
@@ -139,9 +161,9 @@ function eme_shortcode_professores($atts) {
         [
             'nome' => 'Khalil Briki',
             'instr' => 'Contrabaixo Elétrico',
-            'form' => '',
-            'bio' => 'Baixista atuante na cena instrumental de Belo Horizonte. Integrou o Igara Quarteto no festival BH Instrumental de 2023 e tocou no show "Raízes", da clarinetista Thamiris Cunha.',
-            'foto' => 'https://escolaeme.com/wp-content/uploads/2026/12/prof-khalil-briki.jpg',
+            'form' => 'Conservatório Público de Ariana e Jazz Club de Tunísia (Tunísia) e Bituca, Universidade de Música Popular (Brasil).',
+            'bio' => 'Nascido na Tunísia e radicado no Brasil desde 2018, é músico, compositor e educador. Toca baixo, guitarra, oud e gombri, e une em sua linguagem as tradições do norte e do oeste da África, a música afro-brasileira, a música árabe e o jazz. Lidera o Khalil Briki Octet e já se apresentou no Sesc Consolação, no CCBB BH e no BH Instrumental. Nas aulas, integra técnica, escuta, improvisação e identidade artística.',
+            'foto' => 'https://escolaeme.com/wp-content/uploads/2026/12/prof-khalil-briki.webp',
             'foto_class' => 'eme-img-khalil',
             'foto_style' => 'object-fit: cover !important; object-position: center 20% !important;'
         ],
@@ -150,7 +172,7 @@ function eme_shortcode_professores($atts) {
             'instr' => 'Contrabaixo Acústico',
             'form' => 'Bacharelando em Contrabaixo Acústico pela UEMG.',
             'bio' => 'Contrabaixista e cantor, é músico da Orquestra Jovem de Belo Horizonte. Tocou em orquestras e grupos de câmara estudantis da UFMG e da UEMG e participa de recitais, corais, festivais e cantatas.',
-            'foto' => 'https://escolaeme.com/wp-content/uploads/2026/12/prof-pedro-amorim.jpg',
+            'foto' => 'https://escolaeme.com/wp-content/uploads/2026/12/prof-pedro-amorim.webp',
             'foto_class' => 'eme-img-pedro-amorim',
             'foto_style' => 'object-fit: cover !important; object-position: center 20% !important;'
         ],
@@ -222,7 +244,7 @@ function eme_shortcode_professores($atts) {
             'instr' => 'Canto e Musicalização Infantil',
             'form' => 'Clarinetista formada pela UEMG e mestranda em Performance Musical pela UFMG.',
             'bio' => 'Clarinetista e cantora de destaque em Belo Horizonte, é pioneira em grupos de formação exclusivamente feminina e diretora musical do coletivo Sonora Samba. Estreou o show autoral "Raízes" em 2023 e foi eleita Melhor Instrumentista na 23ª edição do BDMG Instrumental. Em 2024, participou do show "Canto Negro para Milton Nascimento", ao lado de Luedji Luna.',
-            'foto' => 'https://escolaeme.com/wp-content/uploads/2026/12/prof-thamiris-cunha.jpg',
+            'foto' => 'https://escolaeme.com/wp-content/uploads/2026/12/prof-thamiris-cunha.webp',
             'foto_class' => 'eme-img-thamiris',
             'foto_style' => 'object-fit: cover !important; object-position: center 20% !important;'
         ],
@@ -265,6 +287,7 @@ function eme_shortcode_professores($atts) {
                 <div class="eme-grid-3 eme-prof-grid">
                     <?php foreach ($professores as $prof): 
                         $primeiro_nome = explode(' ', $prof['nome'])[0];
+                        list($bio_inicio, $bio_resto) = eme_split_bio($prof['bio']);
                         $wa_mensagem = urlencode("Olá! Gostaria de agendar uma aula com o(a) professor(a) " . $prof['nome'] . " na EME.");
                         $wa_link = "https://wa.me/5531984201358?text=" . $wa_mensagem;
                     ?>
@@ -289,8 +312,12 @@ function eme_shortcode_professores($atts) {
                                 </div>
                                 <?php endif; ?>
                                 <div class="eme-prof-bio-box">
-                                    <p class="eme-prof-bio eme-bio-truncated"><?php echo esc_html($prof['bio']); ?></p>
-                                    <button type="button" class="eme-bio-toggle-btn" aria-expanded="false">Ler mais (+)</button>
+                                    <?php if ($bio_resto !== ''): ?>
+                                        <p class="eme-prof-bio eme-bio-truncated"><?php echo esc_html($bio_inicio); ?><span class="eme-bio-dots">…</span><span class="eme-bio-rest"><?php echo esc_html($bio_resto); ?></span></p>
+                                        <button type="button" class="eme-bio-toggle-btn" aria-expanded="false">Ler mais (+)</button>
+                                    <?php else: ?>
+                                        <p class="eme-prof-bio"><?php echo esc_html($bio_inicio); ?></p>
+                                    <?php endif; ?>
                                 </div>
                             </div>
                             <div class="eme-prof-footer">
