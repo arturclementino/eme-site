@@ -110,6 +110,15 @@ function eme_shortcode_professores($atts) {
             'foto_style' => 'object-fit: cover !important; object-position: center 10% !important;'
         ],
         [
+            'nome' => 'Igor Fernandes',
+            'instr' => 'Bateria',
+            'form' => 'Bacharelando em Percussão Erudita pela UFMG e formado pelo CEFART.',
+            'bio' => 'Baterista, percussionista e educador musical. Tem vivência em formações populares e orquestrais, como bandas sinfônicas, grupos de percussão e Orquestra Jazz Sinfônica. É instrutor de bateria, acompanha artistas da cena blues e country e participa de projetos de música cristã.',
+            'foto' => 'https://escolaeme.com/wp-content/uploads/2026/12/prof-igor-fernandes.jpg',
+            'foto_class' => 'eme-img-igor',
+            'foto_style' => 'object-fit: cover !important; object-position: center 20% !important;'
+        ],
+        [
             'nome' => 'João Marcos Camilo',
             'instr' => 'Harmonia e Violão',
             'form' => 'Músico, arranjador e especialista em Harmonia Funcional e Percepção.',
@@ -126,6 +135,24 @@ function eme_shortcode_professores($atts) {
             'foto' => 'https://escolaeme.com/wp-content/uploads/2026/09/joao-pedro-goncalves.jpeg',
             'foto_class' => 'eme-img-joao-pedro',
             'foto_style' => 'object-fit: cover !important; object-position: center 15% !important;'
+        ],
+        [
+            'nome' => 'Khalil Briki',
+            'instr' => 'Contrabaixo Elétrico',
+            'form' => '',
+            'bio' => 'Baixista atuante na cena instrumental de Belo Horizonte. Integrou o Igara Quarteto no festival BH Instrumental de 2023 e tocou no show "Raízes", da clarinetista Thamiris Cunha.',
+            'foto' => 'https://escolaeme.com/wp-content/uploads/2026/12/prof-khalil-briki.jpg',
+            'foto_class' => 'eme-img-khalil',
+            'foto_style' => 'object-fit: cover !important; object-position: center 20% !important;'
+        ],
+        [
+            'nome' => 'Pedro Amorim',
+            'instr' => 'Contrabaixo Acústico',
+            'form' => 'Bacharelando em Contrabaixo Acústico pela UEMG.',
+            'bio' => 'Contrabaixista e cantor, é músico da Orquestra Jovem de Belo Horizonte. Tocou em orquestras e grupos de câmara estudantis da UFMG e da UEMG e participa de recitais, corais, festivais e cantatas.',
+            'foto' => 'https://escolaeme.com/wp-content/uploads/2026/12/prof-pedro-amorim.jpg',
+            'foto_class' => 'eme-img-pedro-amorim',
+            'foto_style' => 'object-fit: cover !important; object-position: center 20% !important;'
         ],
         [
             'nome' => 'Rafael de Preta',
@@ -191,6 +218,15 @@ function eme_shortcode_professores($atts) {
             'foto_style' => 'object-fit: cover !important; object-position: center 15% !important;'
         ],
         [
+            'nome' => 'Thamiris Cunha',
+            'instr' => 'Canto e Musicalização Infantil',
+            'form' => 'Clarinetista formada pela UEMG e mestranda em Performance Musical pela UFMG.',
+            'bio' => 'Clarinetista e cantora de destaque em Belo Horizonte, é pioneira em grupos de formação exclusivamente feminina e diretora musical do coletivo Sonora Samba. Estreou o show autoral "Raízes" em 2023 e foi eleita Melhor Instrumentista na 23ª edição do BDMG Instrumental. Em 2024, participou do show "Canto Negro para Milton Nascimento", ao lado de Luedji Luna.',
+            'foto' => 'https://escolaeme.com/wp-content/uploads/2026/12/prof-thamiris-cunha.jpg',
+            'foto_class' => 'eme-img-thamiris',
+            'foto_style' => 'object-fit: cover !important; object-position: center 20% !important;'
+        ],
+        [
             'nome' => 'Warnei Ferreira da Costa',
             'instr' => 'Guitarra e Violão',
             'form' => 'Músico profissional há mais de 10 anos, com formação com Mozart Mello, Nelson Faria e Celso Moreira.',
@@ -247,9 +283,11 @@ function eme_shortcode_professores($atts) {
                                 </div>
                             </div>
                             <div class="eme-prof-body">
+                                <?php if (!empty($prof['form'])): ?>
                                 <div class="eme-prof-form">
                                     <span class="eme-detail-label">Formação:</span> <?php echo esc_html($prof['form']); ?>
                                 </div>
+                                <?php endif; ?>
                                 <div class="eme-prof-bio-box">
                                     <p class="eme-prof-bio eme-bio-truncated"><?php echo esc_html($prof['bio']); ?></p>
                                     <button type="button" class="eme-bio-toggle-btn" aria-expanded="false">Ler mais (+)</button>

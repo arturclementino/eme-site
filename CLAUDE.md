@@ -42,7 +42,7 @@ Uma alteração só está concluída depois de: Git + envio à Hostinger + limpe
 | Início | `/` | `[eme_home]` | `shortcodes/home.php` |
 | Quem Somos | `/quem-somos` | `[eme_quemsomos]` | `shortcodes/quemsomos.php` |
 | Aulas | `/aulas` | `[eme_cursos]` | `shortcodes/cursos.php` |
-| Professores (21) | `/professores` | `[eme_professores]` | `shortcodes/professores.php` |
+| Professores (25) | `/professores` | `[eme_professores]` | `shortcodes/professores.php` |
 | Eventos | `/eventos` | `[eme_eventos]` | `shortcodes/eventos.php` |
 | Projetos | `/projetos` | `[eme_projetos]` | `shortcodes/projetos.php` |
 | Amigos da EME | `/amigos-da-eme` | `[eme_amigos]` | `shortcodes/amigos.php` |
