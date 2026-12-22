@@ -98,25 +98,38 @@ add_filter('wp_mail_from_name', function($original_name) {
 // 6. SEO: descrição, OpenGraph por página e dados estruturados (Schema.org)
 
 /**
- * Dados de SEO por slug de página: título e descrição para OpenGraph e fallback de meta description.
+ * Dados de SEO por slug de página: título da aba (`tab`, curto: até ~22 caracteres para não ser cortado),
+ * título completo para compartilhamento (`title`) e descrição para OpenGraph e fallback de meta description.
  *
- * @return array<string, array{title: string, desc: string}>
+ * @return array<string, array{tab: string, title: string, desc: string}>
  */
 function eme_seo_pages() {
     return array(
-        'home'          => array('title' => 'Escola de Música Esperança — EME', 'desc' => 'Aulas de música em Belo Horizonte (Padre Eustáquio): violão, piano, canto, bateria, cordas e musicalização infantil, para crianças, jovens e adultos.'),
-        'quem-somos'    => array('title' => 'Quem Somos — EME', 'desc' => 'Conheça a história, a missão e a proposta pedagógica da Escola de Música Esperança, em Belo Horizonte.'),
-        'aulas'         => array('title' => 'Aulas de música em Belo Horizonte — EME', 'desc' => 'Violão, guitarra, piano, canto, bateria, violino, contrabaixo, sopros, musicalização infantil e prática de banda na EME.'),
-        'professores'   => array('title' => 'Professores de música — EME', 'desc' => 'Conheça os professores da EME: músicos com formação acadêmica e experiência em palco, orquestras e estúdio.'),
-        'eventos'       => array('title' => 'Eventos e recitais — EME', 'desc' => 'Recitais, Casa Aberta e workshops da Escola de Música Esperança, em Belo Horizonte.'),
-        'projetos'      => array('title' => 'Projetos — EME', 'desc' => 'Projetos da Escola de Música Esperança: Amigos da EME (bolsas de estudo) e Estúdio de ensaio e gravação.'),
-        'amigos-da-eme' => array('title' => 'Amigos da EME — bolsas de música', 'desc' => 'Apoie o Amigos da EME e ajude a oferecer bolsas de estudo em música para crianças e jovens em Belo Horizonte.'),
-        'estudio'       => array('title' => 'Estúdio de ensaio e gravação — EME', 'desc' => 'Estúdio da EME para ensaios e gravações no bairro Padre Eustáquio, em Belo Horizonte.'),
-        'galeria'       => array('title' => 'Galeria — EME', 'desc' => 'Fotos e vídeos das aulas, recitais, workshops e do espaço da Escola de Música Esperança.'),
-        'faq'           => array('title' => 'Perguntas frequentes — EME', 'desc' => 'Tire suas dúvidas sobre aulas, modalidades, horários, matrícula, bolsas e mensalidades da EME.'),
-        'contato'       => array('title' => 'Contato — EME', 'desc' => 'Fale com a EME: Rua Bonaparte, 86, Padre Eustáquio, Belo Horizonte. WhatsApp (31) 98420-1358.'),
-        'politicas'     => array('title' => 'Política de privacidade — EME', 'desc' => 'Como a Escola de Música Esperança coleta, usa e protege seus dados pessoais, conforme a LGPD.'),
+        'home'          => array('tab' => 'EME — Escola de Música', 'title' => 'Escola de Música Esperança — EME', 'desc' => 'Aulas de música em Belo Horizonte (Padre Eustáquio): violão, piano, canto, bateria, cordas e musicalização infantil, para crianças, jovens e adultos.'),
+        'quem-somos'    => array('tab' => 'Quem somos — EME', 'title' => 'Quem Somos — EME', 'desc' => 'Conheça a história, a missão e a proposta pedagógica da Escola de Música Esperança, em Belo Horizonte.'),
+        'aulas'         => array('tab' => 'Aulas de música em BH', 'title' => 'Aulas de música em Belo Horizonte — EME', 'desc' => 'Violão, guitarra, piano, canto, bateria, violino, contrabaixo, sopros, musicalização infantil e prática de banda na EME.'),
+        'professores'   => array('tab' => 'Professores — EME', 'title' => 'Professores de música — EME', 'desc' => 'Conheça os professores da EME: músicos com formação acadêmica e experiência em palco, orquestras e estúdio.'),
+        'eventos'       => array('tab' => 'Eventos — EME', 'title' => 'Eventos e recitais — EME', 'desc' => 'Recitais, Casa Aberta e workshops da Escola de Música Esperança, em Belo Horizonte.'),
+        'projetos'      => array('tab' => 'Projetos — EME', 'title' => 'Projetos — EME', 'desc' => 'Projetos da Escola de Música Esperança: Amigos da EME (bolsas de estudo) e Estúdio de ensaio e gravação.'),
+        'amigos-da-eme' => array('tab' => 'Amigos da EME', 'title' => 'Amigos da EME — bolsas de música', 'desc' => 'Apoie o Amigos da EME e ajude a oferecer bolsas de estudo em música para crianças e jovens em Belo Horizonte.'),
+        'estudio'       => array('tab' => 'Estúdio — EME', 'title' => 'Estúdio de ensaio e gravação — EME', 'desc' => 'Estúdio da EME para ensaios e gravações no bairro Padre Eustáquio, em Belo Horizonte.'),
+        'galeria'       => array('tab' => 'Galeria — EME', 'title' => 'Galeria — EME', 'desc' => 'Fotos e vídeos das aulas, recitais, workshops e do espaço da Escola de Música Esperança.'),
+        'faq'           => array('tab' => 'Dúvidas — EME', 'title' => 'Perguntas frequentes — EME', 'desc' => 'Tire suas dúvidas sobre aulas, modalidades, horários, matrícula, bolsas e mensalidades da EME.'),
+        'contato'       => array('tab' => 'Contato — EME', 'title' => 'Contato — EME', 'desc' => 'Fale com a EME: Rua Bonaparte, 86, Padre Eustáquio, Belo Horizonte. WhatsApp (31) 98420-1358.'),
+        'politicas'     => array('tab' => 'Privacidade — EME', 'title' => 'Política de privacidade — EME', 'desc' => 'Como a Escola de Música Esperança coleta, usa e protege seus dados pessoais, conforme a LGPD.'),
     );
+}
+
+/**
+ * Retorna o slug da página atual em eme_seo_pages() ('home' na inicial, '' fora de páginas).
+ *
+ * @return string
+ */
+function eme_seo_slug() {
+    if (is_front_page() || is_home()) {
+        return 'home';
+    }
+    return is_page() ? (string) get_post_field('post_name', get_queried_object_id()) : '';
 }
 
 /**
@@ -126,7 +139,7 @@ function eme_seo_pages() {
  */
 function eme_seo_current() {
     $pages = eme_seo_pages();
-    $slug  = (is_front_page() || is_home()) ? 'home' : (is_page() ? get_post_field('post_name', get_queried_object_id()) : '');
+    $slug  = eme_seo_slug();
     $data  = isset($pages[$slug]) ? $pages[$slug] : array(
         'title' => wp_get_document_title(),
         'desc'  => $pages['home']['desc'],
@@ -265,10 +278,13 @@ add_filter('wp_sitemaps_add_provider', function($provider, $name) {
 // 7. Nome e descrição do site: configurados uma vez em Configurações > Geral
 // ("Escola de Música Esperança — EME" / "Arte, Fé e Excelência no Ensino Musical em Belo Horizonte").
 
-// 8. Título super limpo, curto e elegante nas guias dos navegadores ("Página — EME")
+// 8. Título curto na aba do navegador (também usado pelo Google): vem de `tab` em eme_seo_pages();
+// páginas fora da lista usam "Página — EME".
 add_filter('document_title_parts', function($title) {
-    if (is_front_page() || is_home()) {
-        return array('title' => 'EME — Escola de Música Esperança');
+    $pages = eme_seo_pages();
+    $slug  = eme_seo_slug();
+    if (isset($pages[$slug])) {
+        return array('title' => $pages[$slug]['tab']);
     }
     $page_title = isset($title['title']) ? trim($title['title']) : '';
     // Títulos de SEO que já terminam com a marca ("... | EME") não recebem "— EME" de novo.
