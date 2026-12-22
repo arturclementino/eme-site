@@ -257,7 +257,7 @@ function eme_shortcode_professores($atts) {
                             </div>
                             <div class="eme-prof-footer">
                                 <a href="<?php echo esc_url($wa_link); ?>" target="_blank" rel="noopener noreferrer" class="eme-prof-wa-btn" title="Falar no WhatsApp da Secretaria">
-                                    <span style="display: inline-flex; align-items: center; justify-content: center; gap: 6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Quero fazer aula com <?php echo esc_html($primeiro_nome); ?></span>
+                                    <span class="eme-btn-inner"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Quero fazer aula com <?php echo esc_html($primeiro_nome); ?></span>
                                 </a>
                             </div>
                         </div>
@@ -266,13 +266,13 @@ function eme_shortcode_professores($atts) {
 
                 <!-- Seção Trabalhe Conosco / Recrutamento -->
                 <div class="eme-recruitment-box">
-                    <div class="eme-recruitment-icon" style="color: var(--terracota); display: flex; justify-content: center; margin-bottom: 12px;">
+                    <div class="eme-recruitment-icon">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
                     </div>
                     <h3>Quer fazer parte do nosso time?</h3>
-                    <p>Estamos sempre em busca de educadores e instrumentistas apaixonados pelo ensino da música com excelência e acolhimento.</p>
+                    <p>Estamos sempre em busca de educadores e instrumentistas apaixonados pelo ensino da música com excelência e acolhimento. Envie seu currículo para <a href="mailto:coordenacao@escolaeme.com">coordenacao@escolaeme.com</a>.</p>
                     <a href="mailto:coordenacao@escolaeme.com?subject=Curr%C3%ADculo%20-%20Corpo%20Docente%20EME" class="eme-btn-primary">
-                        Envie seu currículo para coordenacao@escolaeme.com
+                        Enviar currículo
                     </a>
                 </div>
             </div>

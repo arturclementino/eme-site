@@ -23,14 +23,14 @@ function eme_shortcode_home($atts) {
                     Onde a arte encontra propósito, técnica e transformação comunitária.
                 </p>
                 <div class="eme-hero-actions">
-                    <a href="<?php echo esc_url(home_url('/contato')); ?>" class="eme-btn-primary eme-cta-pulse">Agende uma visita presencial</a>
+                    <a href="<?php echo esc_url(home_url('/contato')); ?>" class="eme-btn-primary">Agende uma visita presencial</a>
                     <a href="<?php echo esc_url(home_url('/aulas')); ?>" class="eme-btn-outline">Conheça nossas modalidades</a>
                 </div>
             </div>
         </section>
 
         <!-- Pilares de Excelência EME -->
-        <section class="eme-stats-bar" style="background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde) 100%) !important;">
+        <section class="eme-stats-bar">
             <div class="eme-container">
                 <div class="eme-stats-grid">
                     <div class="eme-stat-item">
@@ -70,7 +70,7 @@ function eme_shortcode_home($atts) {
                         <p>
                             Mais do que ensinar técnicas instrumentais ou vocais, a EME forma pessoas por meio da arte, promovendo o desenvolvimento técnico, pessoal e comunitário.
                         </p>
-                        <a href="<?php echo esc_url(home_url('/quem-somos')); ?>" class="eme-btn-outline" style="margin-top: 15px;">Conheça nossa história completa &rarr;</a>
+                        <a href="<?php echo esc_url(home_url('/quem-somos')); ?>" class="eme-btn-outline eme-mt-sm">Conheça nossa história &rarr;</a>
                     </div>
                     <div class="eme-home-about-img">
                         <img src="<?php echo esc_url(eme_sized_image_url('https://escolaeme.com/wp-content/uploads/2026/12/eme-home-professora-e-aluno-em-aula-de-violino-na-eme.jpg', 'medium_large')); ?>" alt="Professora e aluno em aula de violino na EME" class="eme-img-card" width="768" height="511" decoding="async" loading="lazy" />
@@ -86,7 +86,7 @@ function eme_shortcode_home($atts) {
                 <div class="eme-divider"></div>
                 <p class="eme-section-desc">Excelência técnica e acolhimento em uma estrutura preparada para o desenvolvimento musical do aluno.</p>
 
-                <div class="eme-grid-3">
+                <div class="eme-grid-3 eme-features">
                     <div class="eme-diff-card">
                         <div class="eme-diff-icon">
                             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--terracota)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
@@ -138,65 +138,65 @@ function eme_shortcode_home($atts) {
             <div class="eme-container">
                 <h2 class="eme-section-title">Aulas & Cursos em Destaque</h2>
                 <div class="eme-divider"></div>
-                <div class="eme-grid-4">
+                <div class="eme-grid-4 eme-courses-compact">
                     <div class="eme-card-item">
-                        <div class="eme-icon" style="color: var(--terracota);">
+                        <div class="eme-icon">
                             <?php echo eme_get_instrument_svg('violao', 36); ?>
                         </div>
                         <h3>Violão & Guitarra</h3>
                         <p>Técnica, leitura, acordes, dedilhados e solos do nível iniciante ao avançado.</p>
                     </div>
                     <div class="eme-card-item">
-                        <div class="eme-icon" style="color: var(--terracota);">
+                        <div class="eme-icon">
                             <?php echo eme_get_instrument_svg('piano', 36); ?>
                         </div>
                         <h3>Piano Erudito & Popular</h3>
                         <p>Leitura de partitura, percepção, repertório clássico e popular para todas as idades.</p>
                     </div>
                     <div class="eme-card-item">
-                        <div class="eme-icon" style="color: var(--terracota);">
+                        <div class="eme-icon">
                             <?php echo eme_get_instrument_svg('bateria', 36); ?>
                         </div>
                         <h3>Bateria</h3>
                         <p>Independência motora, ritmos variados, afinação e prática instrumental.</p>
                     </div>
                     <div class="eme-card-item">
-                        <div class="eme-icon" style="color: var(--terracota);">
+                        <div class="eme-icon">
                             <?php echo eme_get_instrument_svg('violino', 36); ?>
                         </div>
                         <h3>Violino & Violoncelo</h3>
                         <p>Técnica de arco, postura ergonômica, afinação e execução orquestral.</p>
                     </div>
                     <div class="eme-card-item">
-                        <div class="eme-icon" style="color: var(--terracota);">
+                        <div class="eme-icon">
                             <?php echo eme_get_instrument_svg('baixo', 36); ?>
                         </div>
                         <h3>Contrabaixo Acústico & Elétrico</h3>
                         <p>Condução rítmica, grooves, slap, harmonia e formação de base sólida no baixo elétrico e acústico.</p>
                     </div>
                     <div class="eme-card-item">
-                        <div class="eme-icon" style="color: var(--terracota);">
+                        <div class="eme-icon">
                             <?php echo eme_get_instrument_svg('canto', 36); ?>
                         </div>
                         <h3>Canto</h3>
                         <p>Técnica vocal consciente, saúde da voz, respiração e interpretação artística.</p>
                     </div>
                     <div class="eme-card-item">
-                        <div class="eme-icon" style="color: var(--terracota);">
+                        <div class="eme-icon">
                             <?php echo eme_get_instrument_svg('banda', 36); ?>
                         </div>
                         <h3>Prática de Banda</h3>
                         <p>Dinâmica de conjunto, arranjos coletivos e vivência prática de ensaio e palco.</p>
                     </div>
                     <div class="eme-card-item">
-                        <div class="eme-icon" style="color: var(--terracota);">
+                        <div class="eme-icon">
                             <?php echo eme_get_instrument_svg('infantil', 36); ?>
                         </div>
                         <h3>Musicalização Infantil</h3>
                         <p>Desenvolvimento cognitivo e lúdico para crianças a partir de 4 anos.</p>
                     </div>
                 </div>
-                <div style="text-align: center; margin-top: 35px;">
+                <div class="eme-section-actions">
                     <a href="<?php echo esc_url(home_url('/aulas')); ?>" class="eme-btn-primary">Ver todas as modalidades &rarr;</a>
                 </div>
             </div>
@@ -226,7 +226,7 @@ function eme_shortcode_home($atts) {
                         </article>
                     <?php endforeach; ?>
                 </div>
-                <div style="text-align: center; margin-top: 35px;">
+                <div class="eme-section-actions">
                     <a href="<?php echo esc_url(home_url('/eventos')); ?>" class="eme-btn-outline">Ver todos os eventos &rarr;</a>
                 </div>
             </div>
@@ -242,15 +242,15 @@ function eme_shortcode_home($atts) {
                         <div class="eme-quote-icon">“</div>
                         <p class="eme-testimonial-text">A EME une o profissionalismo de grandes professores com um ambiente acolhedor e seguro. Meu filho teve uma evolução fantástica no violão em pouquíssimos meses!</p>
                         <div class="eme-testimonial-author">
-                            Mariana Ferreira
-                            <span>Mãe de aluno (Belo Horizonte - Padre Eustáquio)</span>
+                            <strong>Mariana Ferreira</strong>
+                            <span>Mãe de aluno, Padre Eustáquio</span>
                         </div>
                     </div>
                     <div class="eme-testimonial-card">
                         <div class="eme-quote-icon">“</div>
                         <p class="eme-testimonial-text">Iniciei o piano na idade adulta e fui extremamente bem acolhido. A coordenação pedagógica se importa com a evolução individual de cada aluno.</p>
                         <div class="eme-testimonial-author">
-                            Carlos Eduardo Ramos
+                            <strong>Carlos Eduardo Ramos</strong>
                             <span>Aluno de Piano & Harmonia Funcional</span>
                         </div>
                     </div>
@@ -263,20 +263,20 @@ function eme_shortcode_home($atts) {
             <div class="eme-container">
                 <div class="eme-grid-2 eme-align-center">
                     <div class="eme-lead-info">
-                        <span class="eme-badge-tag" style="background: rgba(255,255,255,0.18) !important; color: #F59E0B !important; border: 1px solid rgba(245,158,11,0.5) !important; font-weight: 600; padding: 6px 16px; border-radius: 30px; display: inline-block; margin-bottom: 14px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">Técnica & Acolhimento</span>
-                        <h2 style="color: #FFFFFF !important; font-size: 36px !important; font-weight: 700 !important; text-shadow: 0 2px 10px rgba(0,0,0,0.3) !important; margin-bottom: 18px !important; line-height: 1.25 !important;">Venha conhecer a EME de perto</h2>
-                        <p style="color: rgba(255, 255, 255, 0.94) !important; font-size: 17px !important; line-height: 1.65 !important; margin-bottom: 28px !important; font-weight: 400;">Agende uma visita presencial para conhecer nossas instalações, conversar com nossa coordenação didática e encontrar a modalidade perfeita para o seu desenvolvimento musical.</p>
-                        <ul class="eme-lead-check-list" style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px;">
-                            <li style="color: #FFFFFF !important; display: flex; align-items: center; gap: 10px; font-weight: 400;">
-                                <svg class="eme-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E5A93C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span class="eme-badge-tag">Técnica & Acolhimento</span>
+                        <h2>Venha conhecer a EME de perto</h2>
+                        <p>Agende uma visita presencial para conhecer nossas instalações, conversar com nossa coordenação didática e encontrar a modalidade perfeita para o seu desenvolvimento musical.</p>
+                        <ul class="eme-lead-check-list">
+                            <li>
+                                <svg class="eme-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
                                 <span>Tour guiado pelas salas climatizadas e equipadas</span>
                             </li>
-                            <li style="color: #FFFFFF !important; display: flex; align-items: center; gap: 10px; font-weight: 400;">
-                                <svg class="eme-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E5A93C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <li>
+                                <svg class="eme-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
                                 <span>Orientação pedagógica para escolha de instrumento e docente</span>
                             </li>
-                            <li style="color: #FFFFFF !important; display: flex; align-items: center; gap: 10px; font-weight: 400;">
-                                <svg class="eme-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E5A93C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <li>
+                                <svg class="eme-check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
                                 <span>Atendimento acolhedor de segunda a sexta, das 8h às 22h</span>
                             </li>
                         </ul>

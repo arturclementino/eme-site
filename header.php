@@ -48,7 +48,7 @@ if (!defined('ABSPATH')) {
                 <li class="eme-nav-dropdown">
                     <a href="<?php echo esc_url(home_url('/projetos')); ?>" class="eme-dropdown-link">Projetos</a>
                     <button type="button" class="eme-dropdown-toggle" aria-expanded="false" aria-controls="eme-submenu-projetos" aria-label="Mostrar submenu de Projetos">
-                        <span class="eme-arrow" aria-hidden="true">▾</span>
+                        <svg class="eme-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     <ul class="eme-dropdown-menu" id="eme-submenu-projetos">
                         <li><a href="<?php echo esc_url(home_url('/amigos-da-eme')); ?>">Amigos da EME (Bolsas & Apoio)</a></li>
