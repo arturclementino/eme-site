@@ -3949,3 +3949,18 @@ body .eme-project-photo,
 body .eme-home-event-card img,
 body .eme-gallery-img-box img { object-position: center 30%; }
 .eme-block-gap > .eme-img-card { aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* Professores: mesmo tanto de texto antes do "Ler mais" (corte no PHP, eme_split_bio) */
+.eme-prof-bio.eme-bio-truncated { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.eme-bio-truncated .eme-bio-rest,
+.eme-bio-expanded .eme-bio-dots { display: none; }
+
+/* Cabeçalho, formação, bio e botão alinhados entre os cards da mesma linha */
+@supports (grid-template-rows: subgrid) {
+    .eme-prof-grid > .eme-prof-card { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; height: auto; }
+    .eme-prof-body { display: contents; }
+    .eme-prof-header { grid-row: 1; }
+    .eme-prof-form { grid-row: 2; }
+    .eme-prof-bio-box { grid-row: 3; }
+    .eme-prof-footer { grid-row: 4; margin-top: 0; }
+}
