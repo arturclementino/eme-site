@@ -88,15 +88,21 @@ add_action('wp_enqueue_scripts', function() {
             foreach (array('wp-block-library', 'wp-block-library-theme', 'global-styles', 'classic-theme-styles') as $handle) {
                 wp_dequeue_style($handle);
             }
-            foreach ((array) wp_styles()->queue as $handle) {
-                if (strpos($handle, 'elementor-') === 0) {
-                    wp_dequeue_style($handle);
-                }
-            }
             remove_action('wp_footer', 'wp_enqueue_global_styles', 1);
         }
     }
 }, 9999);
+
+// O Elementor volta a enfileirar o próprio CSS depois do wp_enqueue_scripts (e como dependência
+// de outros estilos), então tirar da fila não basta: os handles saem na hora da impressão.
+add_filter('print_styles_array', function($handles) {
+    if (is_admin() || eme_is_elementor_editing() || !eme_is_theme_page()) {
+        return $handles;
+    }
+    return array_values(array_filter((array) $handles, function($handle) {
+        return strpos($handle, 'elementor-') !== 0;
+    }));
+});
 
 // Pré-carrega as duas fontes usadas acima da dobra (títulos e corpo).
 add_action('wp_head', function() {
