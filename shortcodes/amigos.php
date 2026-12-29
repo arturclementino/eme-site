@@ -89,7 +89,7 @@ function eme_shortcode_amigos($atts) {
                         <p>
                             Faça uma contribuição mensal e ajude a cobrir a bolsa de estudos de um futuro instrumentista.
                         </p>
-                        <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20apadrinhar%20um%20aluno%20bolsista%20no%20projeto%20Amigos%20da%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-outline eme-btn-block">
+                        <a href="<?php echo esc_url(eme_wa_link('Olá! Gostaria de apadrinhar um aluno bolsista no projeto Amigos da EME.')); ?>" target="_blank" rel="noopener noreferrer" class="eme-btn-outline eme-btn-block">
                             Seja um Padrinho
                         </a>
                     </div>
@@ -116,7 +116,7 @@ function eme_shortcode_amigos($atts) {
                     <h3>Quer saber mais ou inscrever-se para o Programa de Bolsas?</h3>
                     <p>Fale diretamente com nossa coordenação pedagógica para conhecer os critérios de seleção e vagas disponíveis.</p>
                     <div class="eme-box-actions">
-                        <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20as%20bolsas%20de%20estudo%20Amigos%20da%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-primary">
+                        <a href="<?php echo esc_url(eme_wa_link('Olá! Gostaria de informações sobre as bolsas de estudo Amigos da EME.')); ?>" target="_blank" rel="noopener noreferrer" class="eme-btn-primary">
                             Falar no WhatsApp
                         </a>
                         <a href="mailto:coordenacao@escolaeme.com?subject=Informac%C3%B5es%20Bolsas%20Amigos%20da%20EME" class="eme-btn-outline">

@@ -28,7 +28,7 @@ function eme_shortcode_estudio($atts) {
                 <h2 class="eme-sr-only">Serviços do estúdio</h2>
                 <!-- Apresentação Institucional do Estúdio (Gravação & Ensaio) -->
                 <div class="eme-grid-2 eme-align-center eme-block-gap">
-                    <img class="eme-img-card" src="<?php echo esc_url(eme_sized_image_url('https://escolaeme.com/wp-content/uploads/2026/12/eme-espaco-estudio-de-gravacao-da-eme.jpg', 'medium_large')); ?>" alt="Estúdio de gravação da EME" width="768" height="512" decoding="async" />
+                    <img class="eme-img-card" src="<?php echo esc_url(eme_sized_image_url('https://escolaeme.com/wp-content/uploads/2026/12/eme-espaco-estudio-de-gravacao-da-eme.jpg', 'medium_large')); ?>"<?php echo eme_img_srcset('https://escolaeme.com/wp-content/uploads/2026/12/eme-espaco-estudio-de-gravacao-da-eme.jpg', '(max-width: 992px) 100vw, 570px'); ?> alt="Estúdio de gravação da EME" width="768" height="512" decoding="async" />
                     <!-- Card Gravações -->
                     <div class="eme-pedagogia-box">
                         <div>
@@ -37,7 +37,7 @@ function eme_shortcode_estudio($atts) {
                             <ul class="eme-feature-checklist">
                                 <li>
                                     <svg class="eme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Microfones a condensadores e dinâmicos de alta sensibilidade</span>
+                                    <span>Microfones condensadores e dinâmicos de alta sensibilidade</span>
                                 </li>
                                 <li>
                                     <svg class="eme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -54,7 +54,7 @@ function eme_shortcode_estudio($atts) {
                             </ul>
                         </div>
                         <div class="eme-box-actions">
-                            <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20or%C3%A7ar%20uma%20grava%C3%A7%C3%A3o%20no%20Est%C3%Badio%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-outline">
+                            <a href="<?php echo esc_url(eme_wa_link('Olá! Gostaria de orçar uma gravação no Estúdio EME.')); ?>" target="_blank" rel="noopener noreferrer" class="eme-btn-outline">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                                 <span>Orçar gravação</span>
                             </a>
@@ -103,7 +103,7 @@ function eme_shortcode_estudio($atts) {
                     <h3>Quer consultar horários e valores de ensaio ou gravação?</h3>
                     <p>Fale diretamente com nossa equipe no WhatsApp. Responderemos com os valores de hora de ensaio, diárias de gravação e pacotes por música.</p>
                     <div class="eme-box-actions">
-                        <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20valores%20de%20ensaio%20e%20grava%C3%A7%C3%A3o%20no%20Est%C3%Badio%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-primary">
+                        <a href="<?php echo esc_url(eme_wa_link('Olá! Gostaria de consultar valores de ensaio e gravação no Estúdio EME.')); ?>" target="_blank" rel="noopener noreferrer" class="eme-btn-primary">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                             <span>Falar no WhatsApp</span>
                         </a>

@@ -4,6 +4,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { spawnSync } = require('child_process');
 
 const THEME_DIR_NAME = 'eme-child-theme-old-6abacacb3cc53';
 const DOMAIN = 'escolaeme.com';
@@ -54,6 +55,24 @@ function collectThemeFiles(baseDir) {
     return results;
 }
 
+// Um erro de sintaxe em PHP derruba o site inteiro: confere todos os .php antes de enviar.
+// Sem PHP instalado na máquina, avisa e segue.
+function lintPhp(files) {
+    if (spawnSync('php', ['-v']).error) {
+        console.warn('[Deploy] PHP não encontrado: verificação de sintaxe ignorada.');
+        return;
+    }
+    const errors = [];
+    for (const f of files.filter(f => f.relPath.endsWith('.php'))) {
+        const res = spawnSync('php', ['-l', f.fullPath], { encoding: 'utf8' });
+        if (res.status !== 0) errors.push(`${f.relPath}: ${(res.stdout + res.stderr).trim()}`);
+    }
+    if (errors.length) {
+        throw new Error('Erro de sintaxe em PHP, nada foi enviado:\n' + errors.join('\n'));
+    }
+    console.log('[Deploy] Sintaxe PHP conferida.');
+}
+
 async function uploadFileTus(uploadBaseUrl, authKey, restAuthKey, remoteSubPath, localFilePath) {
     const fileBuffer = fs.readFileSync(localFilePath);
     const size = fileBuffer.length;
@@ -100,6 +119,7 @@ async function main() {
 
     console.log(`[Deploy] Tema fixo: ${THEME_DIR_NAME}${dryRun ? ' (DRY RUN — nada será enviado)' : ''}`);
     console.log(`[Deploy] ${files.length} arquivos do tema:`);
+    lintPhp(files);
     if (dryRun) {
         for (const f of files) console.log(`  - ${f.relPath}`);
         return;
@@ -116,7 +136,7 @@ async function main() {
         if (!apiKey || !ftpUser) {
             throw new Error('Defina TUS_URL/TUS_AUTH_KEY/TUS_REST_AUTH_KEY ou HOSTINGER_API_KEY/HOSTINGER_FTP_USER (no ambiente ou no .env).');
         }
-        const username = ftpUser.split('.')[0]; // ex.: u679026315
+        const username = ftpUser.split('.')[0]; // ex.: u123456789
         console.log('[Deploy] Gerando credenciais TUS via Hostinger API...');
         const urlGenRes = await fetch(`https://api.hostinger.com/api/hosting/v1/accounts/${username}/websites/${DOMAIN}/files/upload-url`, {
             method: 'POST',

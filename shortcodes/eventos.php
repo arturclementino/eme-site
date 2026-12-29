@@ -93,6 +93,7 @@ function eme_shortcode_eventos($atts) {
             </div>
         </section>
 
+        <?php ob_start(); ?>
         <!-- Próximos Eventos -->
         <section class="eme-section">
             <div class="eme-container">
@@ -105,20 +106,20 @@ function eme_shortcode_eventos($atts) {
                         <h3>A agenda de 2027 será divulgada em breve</h3>
                         <p>Recitais, Casa Aberta e workshops são anunciados no Instagram e no Sympla da EME.</p>
                         <div class="eme-events-empty-actions">
-                            <a href="https://www.instagram.com/eme.esperanca/" target="_blank" rel="noopener noreferrer" class="eme-btn-primary">Seguir @eme.esperanca</a>
-                            <a href="https://www.sympla.com.br/produtor/escolaeme" target="_blank" rel="noopener noreferrer" class="eme-btn-outline">Ver o Sympla da EME</a>
+                            <a href="<?php echo esc_url(EME_INSTAGRAM_URL); ?>" target="_blank" rel="noopener noreferrer" class="eme-btn-primary">Seguir @eme.esperanca</a>
+                            <a href="<?php echo esc_url(EME_SYMPLA_URL); ?>" target="_blank" rel="noopener noreferrer" class="eme-btn-outline">Ver o Sympla da EME</a>
                         </div>
                     </div>
                 <?php endif; ?>
 
                 <div class="eme-events-list">
                     <?php foreach ($proximos_eventos as $evt): 
-                        $sympla_link = isset($evt['sympla_url']) ? $evt['sympla_url'] : 'https://www.sympla.com.br/produtor/escolaeme';
+                        $sympla_link = isset($evt['sympla_url']) ? $evt['sympla_url'] : EME_SYMPLA_URL;
                         $is_em_breve = (isset($evt['status']) && $evt['status'] === 'em_breve');
                     ?>
                         <div class="eme-event-card">
                             <div class="eme-event-img">
-                                <img src="<?php echo esc_url(eme_sized_image_url($evt['img'], 'medium_large')); ?>" alt="<?php echo esc_attr($evt['titulo']); ?>" decoding="async" loading="lazy" />
+                                <img src="<?php echo esc_url(eme_sized_image_url($evt['img'], 'medium_large')); ?>"<?php echo eme_img_srcset($evt['img'], '(max-width: 768px) 100vw, 380px'); ?> alt="<?php echo esc_attr($evt['titulo']); ?>" decoding="async" loading="lazy" />
                                 <span class="eme-event-tag"><?php echo esc_html($evt['categoria']); ?></span>
                             </div>
                             <div class="eme-event-content">
@@ -148,6 +149,10 @@ function eme_shortcode_eventos($atts) {
             </div>
         </section>
 
+        <?php $eme_agenda_html = ob_get_clean(); ?>
+
+        <?php if (!empty($proximos_eventos)) { echo $eme_agenda_html; } ?>
+
         <!-- Carrossel de fotos dos eventos realizados -->
         <section class="eme-section eme-bg-light eme-events-carousel-section" aria-labelledby="eme-carrossel-titulo">
             <div class="eme-container">
@@ -162,7 +167,7 @@ function eme_shortcode_eventos($atts) {
                             $foto_url = 'https://escolaeme.com/wp-content/uploads/2026/12/' . $foto[0]; ?>
                             <li class="eme-carousel-slide">
                                 <figure>
-                                    <img src="<?php echo esc_url(eme_sized_image_url($foto_url, 'medium_large')); ?>" alt="<?php echo esc_attr($foto[3]); ?>" width="<?php echo (int) $foto[1]; ?>" height="<?php echo (int) $foto[2]; ?>" decoding="async"<?php echo $i > 2 ? ' loading="lazy"' : ''; ?> />
+                                    <img src="<?php echo esc_url(eme_sized_image_url($foto_url, 'medium_large')); ?>"<?php echo eme_img_srcset($foto_url, '(max-width: 768px) 80vw, 520px'); ?> alt="" width="<?php echo (int) $foto[1]; ?>" height="<?php echo (int) $foto[2]; ?>" decoding="async"<?php echo $i > 2 ? ' loading="lazy"' : ''; ?> />
                                     <figcaption><?php echo esc_html($foto[3]); ?></figcaption>
                                 </figure>
                             </li>
@@ -184,7 +189,7 @@ function eme_shortcode_eventos($atts) {
                     <?php foreach ($eventos_anteriores as $prev): ?>
                         <div class="eme-prev-event-card">
                             <?php if (!empty($prev['img'])): ?>
-                                <img class="eme-prev-event-photo" src="<?php echo esc_url(eme_sized_image_url($prev['img'], 'medium_large')); ?>" alt="<?php echo esc_attr($prev['titulo']); ?>" width="768" height="480" loading="lazy" decoding="async" />
+                                <img class="eme-prev-event-photo" src="<?php echo esc_url(eme_sized_image_url($prev['img'], 'medium_large')); ?>"<?php echo eme_img_srcset($prev['img'], '(max-width: 768px) 100vw, 380px'); ?> alt="<?php echo esc_attr($prev['titulo']); ?>" width="768" height="480" loading="lazy" decoding="async" />
                             <?php else: ?>
                                 <div class="eme-prev-event-photo eme-prev-event-nophoto" aria-hidden="true"><?php echo eme_get_instrument_svg('teoria', 48); ?></div>
                             <?php endif; ?>
@@ -205,16 +210,20 @@ function eme_shortcode_eventos($atts) {
             </div>
         </section>
 
-        <!-- Bilheteria no Sympla -->
+        <?php if (empty($proximos_eventos)) { echo $eme_agenda_html; } ?>
+
+        <!-- Bilheteria no Sympla (com agenda vazia, o aviso acima já leva ao Sympla) -->
+        <?php if (!empty($proximos_eventos)): ?>
         <section class="eme-section eme-bg-light">
             <div class="eme-container">
                 <div class="eme-recruitment-box eme-box-flush">
                     <h2>Ingressos e inscrições no Sympla</h2>
                     <p>Garanta sua presença em workshops, cursos complementares e recitais pelo perfil oficial da EME.</p>
-                    <a href="https://www.sympla.com.br/produtor/escolaeme" target="_blank" rel="noopener noreferrer" class="eme-btn-primary">Abrir o Sympla da EME</a>
+                    <a href="<?php echo esc_url(EME_SYMPLA_URL); ?>" target="_blank" rel="noopener noreferrer" class="eme-btn-primary">Abrir o Sympla da EME</a>
                 </div>
             </div>
         </section>
+        <?php endif; ?>
     </div>
     <?php
     return ob_get_clean();

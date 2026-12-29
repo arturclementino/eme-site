@@ -8,21 +8,6 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('eme_get_category_svg')) {
-    /**
-     * Retorna o ícone SVG da categoria do curso.
-     *
-     * @param string $cat Identificador da categoria
-     * @return string Código SVG
-     */
-    function eme_get_category_svg($cat) {
-        if (function_exists('eme_get_instrument_svg')) {
-            return eme_get_instrument_svg($cat, 22);
-        }
-        return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>';
-    }
-}
-
 function eme_shortcode_cursos($atts) {
     $cursos = [
         [
@@ -126,18 +111,18 @@ function eme_shortcode_cursos($atts) {
                     <button type="button" class="eme-filter-btn" aria-pressed="false" data-filter="infantil">Infantil</button>
                     <button type="button" class="eme-filter-btn" aria-pressed="false" data-filter="teoria">Teoria & Harmonia</button>
                 </div>
+                <p class="eme-sr-only" role="status" data-eme-filter-status></p>
 
                 <!-- Grid de Cursos -->
                 <div class="eme-grid-3 eme-cursos-grid">
                     <?php
                     $eme_cat_labels = ['teclas' => 'Teclas', 'cordas' => 'Cordas', 'voz' => 'Canto', 'ritmo' => 'Bateria', 'sopros' => 'Sopros', 'coletiva' => 'Coletiva', 'infantil' => 'Infantil', 'teoria' => 'Teoria'];
                     foreach ($cursos as $c):
-                        $wa_msg = urlencode("Olá! Gostaria de mais informações sobre as aulas de " . $c['titulo'] . " na EME.");
-                        $wa_link = "https://wa.me/5531984201358?text=" . $wa_msg;
+                        $wa_link = eme_wa_link('Olá! Gostaria de mais informações sobre as aulas de ' . $c['titulo'] . ' na EME.');
                     ?>
                         <div class="eme-aula-card" data-cat="<?php echo esc_attr($c['cat']); ?>" data-category="<?php echo esc_attr($c['cat']); ?>">
                             <div class="eme-aula-header">
-                                <span class="eme-aula-icon"><?php echo function_exists('eme_get_instrument_svg') ? eme_get_instrument_svg($c['titulo'], 28) : eme_get_category_svg($c['cat']); ?></span>
+                                <span class="eme-aula-icon"><?php echo eme_get_instrument_svg($c['titulo'], 28); ?></span>
                                 <span class="eme-aula-cat-badge"><?php echo esc_html($eme_cat_labels[$c['cat']] ?? ucfirst($c['cat'])); ?></span>
                             </div>
                             <h3 class="eme-aula-title"><?php echo esc_html($c['titulo']); ?></h3>
@@ -163,7 +148,7 @@ function eme_shortcode_cursos($atts) {
                     </div>
                     <h3>Não encontrou a sua modalidade ou prefere atendimento personalizado?</h3>
                     <p>Oferecemos diversas opções de aulas práticas e teóricas. Fale com nossa secretaria e descubra o plano ideal para seu objetivo.</p>
-                    <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20todas%20as%20modalidades%20dispon%C3%ADveis%20na%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-primary">
+                    <a href="<?php echo esc_url(eme_wa_link('Olá! Gostaria de consultar todas as modalidades disponíveis na EME.')); ?>" target="_blank" rel="noopener noreferrer" class="eme-btn-primary">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                         <span>Falar no WhatsApp</span>
                     </a>

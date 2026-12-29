@@ -35,8 +35,9 @@ function eme_shortcode_contato($atts) {
                         </p>
 
                         <div>
-                            <iframe src="https://web.emusys.com.br/eme/Zm9ybV9sZWFkcy8x" title="Formulário de contato e matrícula da EME (Emusys)" class="eme-emusys-iframe eme-emusys-iframe-tall" loading="lazy"></iframe>
+                            <iframe src="<?php echo esc_url(EME_EMUSYS_FORM_URL); ?>" title="Formulário de contato e matrícula da EME (Emusys)" class="eme-emusys-iframe eme-emusys-iframe-tall" loading="lazy"></iframe>
                         </div>
+                        <p class="eme-form-alt">O formulário não abriu? <a href="<?php echo esc_url(eme_wa_link('Olá! Gostaria de mais informações sobre as aulas da EME.')); ?>" target="_blank" rel="noopener noreferrer">Fale com a secretaria pelo WhatsApp</a>.</p>
                     </div>
 
                     <!-- Informações de Atendimento & Canais (Coluna Direita Otimizada) -->
@@ -49,8 +50,8 @@ function eme_shortcode_contato($atts) {
                             <div class="eme-info-text">
                                 <h3>Atendimento via WhatsApp</h3>
                                 <p>Fale diretamente com nossa secretaria pedagógica em tempo real:</p>
-                                <a href="https://wa.me/5531984201358?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20as%20aulas%20da%20EME." target="_blank" rel="noopener noreferrer" class="eme-btn-primary eme-btn-whatsapp">
-                                    (31) 98420-1358
+                                <a href="<?php echo esc_url(eme_wa_link('Olá! Gostaria de mais informações sobre as aulas da EME.')); ?>" target="_blank" rel="noopener noreferrer" class="eme-btn-primary eme-btn-whatsapp">
+                                    <?php echo esc_html(EME_WHATSAPP_EXIBICAO); ?>
                                 </a>
                             </div>
                         </div>
@@ -83,7 +84,11 @@ function eme_shortcode_contato($atts) {
                             <div class="eme-info-text">
                                 <h3>Atendimento por E-mail</h3>
                                 <p>Dúvidas gerais, visitas e orientações pedagógicas:</p>
-                                <a href="mailto:contato@escolaeme.com" class="eme-info-link">contato@escolaeme.com</a>
+                                <a href="mailto:<?php echo esc_attr(EME_EMAIL_CONTATO); ?>" class="eme-info-link"><?php echo esc_html(EME_EMAIL_CONTATO); ?></a>
+                                <p class="eme-info-extra">Currículos e coordenação pedagógica:</p>
+                                <a href="mailto:<?php echo esc_attr(EME_EMAIL_COORDENACAO); ?>" class="eme-info-link"><?php echo esc_html(EME_EMAIL_COORDENACAO); ?></a>
+                                <p class="eme-info-extra">Mensalidades e financeiro:</p>
+                                <a href="mailto:<?php echo esc_attr(EME_EMAIL_FINANCEIRO); ?>" class="eme-info-link"><?php echo esc_html(EME_EMAIL_FINANCEIRO); ?></a>
                             </div>
                         </div>
 
@@ -106,7 +111,7 @@ function eme_shortcode_contato($atts) {
                             <div class="eme-info-text">
                                 <h3>Instagram</h3>
                                 <p>Bastidores das aulas, vídeos de alunos e novidades da escola.</p>
-                                <a href="https://www.instagram.com/eme.esperanca/" target="_blank" rel="noopener noreferrer" class="eme-info-link">@eme.esperanca</a>
+                                <a href="<?php echo esc_url(EME_INSTAGRAM_URL); ?>" target="_blank" rel="noopener noreferrer" class="eme-info-link">@eme.esperanca</a>
                             </div>
                         </div>
                         <!-- Mapa: Rua Bonaparte, 86 -->

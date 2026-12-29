@@ -124,44 +124,30 @@ jQuery(document).ready(function($) {
         }
     });
 
-    // ─── 5. Filtro de Cursos / Modalidades ───────────────────────────────────
-    $(document).on('click', '.eme-filter-btn[data-filter]', function() {
-        var category = $(this).attr('data-filter');
-        $('.eme-filter-btn[data-filter]').removeClass('active').attr('aria-pressed', 'false');
-        $(this).addClass('active').attr('aria-pressed', 'true');
-        if (category === 'all') {
-            $('.eme-aula-card').stop(true, true).fadeIn(300);
-        } else {
-            $('.eme-aula-card').hide();
-            $('.eme-aula-card[data-cat="' + category + '"], .eme-aula-card[data-category="' + category + '"]').stop(true, true).fadeIn(300);
-        }
-    });
+    // ─── 5. Filtros (Aulas, Galeria e Professores) ───────────────────────────
+    // Cada filtro: atributo do botão, seletor dos cards e atributo do card com as categorias
+    // (uma ou várias, separadas por espaço).
+    function bindFilter(btnAttr, cardSel, cardAttr, nomes) {
+        $(document).on('click', '.eme-filter-btn[' + btnAttr + ']', function() {
+            var cat = $(this).attr(btnAttr);
+            var $cards = $(cardSel);
+            $('.eme-filter-btn[' + btnAttr + ']').removeClass('active').attr('aria-pressed', 'false');
+            $(this).addClass('active').attr('aria-pressed', 'true');
 
-    // ─── 6. Filtro da Galeria ─────────────────────────────────────────────────
-    $('.eme-filter-btn[data-gallery-filter]').on('click', function() {
-        var cat = $(this).data('gallery-filter');
-        $('.eme-filter-btn[data-gallery-filter]').removeClass('active').attr('aria-pressed', 'false');
-        $(this).addClass('active').attr('aria-pressed', 'true');
-        if (cat === 'all') {
-            $('.eme-gallery-card').fadeIn(300);
-        } else {
-            $('.eme-gallery-card').hide();
-            $('.eme-gallery-card[data-gallery-cat="' + cat + '"]').fadeIn(300);
-        }
-    });
+            var $show = cat === 'all' ? $cards : $cards.filter(function() {
+                return (' ' + ($(this).attr(cardAttr) || '') + ' ').indexOf(' ' + cat + ' ') !== -1;
+            });
+            $cards.not($show).stop(true, true).hide();
+            $show.stop(true, true).fadeIn(300);
 
-    // ─── 7. Filtro do Blog ────────────────────────────────────────────────────
-    $('.eme-filter-btn[data-blog-filter]').on('click', function() {
-        var cat = $(this).data('blog-filter');
-        $('.eme-filter-btn[data-blog-filter]').removeClass('active').attr('aria-pressed', 'false');
-        $(this).addClass('active').attr('aria-pressed', 'true');
-        if (cat === 'all') {
-            $('.eme-blog-card').fadeIn(300);
-        } else {
-            $('.eme-blog-card').hide();
-            $('.eme-blog-card[data-blog-cat="' + cat + '"]').fadeIn(300);
-        }
-    });
+            var n = $show.length;
+            $('[data-eme-filter-status]').text(n + ' ' + (n === 1 ? nomes[0] : nomes[1]));
+            $(document).trigger('eme:filtered');
+        });
+    }
+    bindFilter('data-filter', '.eme-aula-card', 'data-cat', ['modalidade exibida', 'modalidades exibidas']);
+    bindFilter('data-gallery-filter', '.eme-gallery-card', 'data-gallery-cat', ['foto exibida', 'fotos exibidas']);
+    bindFilter('data-prof-filter', '.eme-prof-card', 'data-prof-grupos', ['professor exibido', 'professores exibidos']);
 
     // ─── 8. Expansor de Bio dos Professores ──────────────────────────────────
     // Os cards da mesma linha dividem as alturas (subgrid). Com uma bio aberta, os vizinhos
@@ -210,14 +196,15 @@ jQuery(document).ready(function($) {
         var $bio = $(this).siblings('.eme-prof-bio');
         if ($bio.hasClass('eme-bio-truncated')) {
             $bio.removeClass('eme-bio-truncated').addClass('eme-bio-expanded');
-            $(this).text('Ler menos (-)').attr('aria-expanded', 'true');
+            $(this).text('Ler menos').attr('aria-expanded', 'true');
         } else {
             $bio.removeClass('eme-bio-expanded').addClass('eme-bio-truncated');
-            $(this).text('Ler mais (+)').attr('aria-expanded', 'false');
+            $(this).text('Ler mais').attr('aria-expanded', 'false');
         }
         eme_travar_linhas_professores();
     });
     $(window).on('resize', eme_travar_linhas_professores);
+    $(document).on('eme:filtered', eme_travar_linhas_professores);
 
     // ─── 9. Scroll Reveal (IntersectionObserver) ─────────────────────────────
     if ('IntersectionObserver' in window) {
@@ -251,130 +238,84 @@ jQuery(document).ready(function($) {
         $('#eme-conteudo').trigger('focus');
     });
 
-    // ─── 11. Universal Pop-up Modal LGPD (Home, Contato, Footer) ─────────────
-    var lgpdOpener = null;
-
-    function openLgpdModal() {
-        var $modal = $('#eme-modal-lgpd-global');
-        if (!$modal.length) {
-            $modal = $('#eme-modal-lgpd-home, #eme-modal-lgpd').first();
-        }
-        if ($modal.length) {
-            lgpdOpener = document.activeElement;
-            $modal.addClass('active').attr('aria-hidden', 'false');
-            $('body').css('overflow', 'hidden');
-            $modal.find('.eme-modal-content').trigger('focus');
-        }
-    }
-
-    function closeLgpdModal() {
-        if (!$('.eme-modal-overlay.active').length) {
+    // ─── 11. Medição: cliques de contato viram eventos no Google Analytics ───
+    // Usa o gtag que o plugin de Analytics já carrega; sem ele, não faz nada.
+    $(document).on('click', 'a[href]', function() {
+        var href = this.getAttribute('href') || '';
+        var tipo = href.indexOf('wa.me/') !== -1 ? 'whatsapp'
+            : href.indexOf('sympla.com.br') !== -1 ? 'sympla'
+            : href.indexOf('instagram.com') !== -1 ? 'instagram'
+            : href.indexOf('photos.app.goo.gl') !== -1 ? 'album_fotos'
+            : href.indexOf('mailto:') === 0 ? 'email'
+            : '';
+        var enviar = window.__gtagTracker || window.gtag;
+        if (!tipo || typeof enviar !== 'function') {
             return;
         }
-        $('.eme-modal-overlay').removeClass('active').attr('aria-hidden', 'true');
-        $('body').css('overflow', '');
-        if (lgpdOpener && lgpdOpener.focus) {
-            lgpdOpener.focus();
-        }
-        lgpdOpener = null;
-    }
-
-    // Mantém o foco do teclado dentro do modal aberto
-    $(document).on('keydown', function(e) {
-        var $open = $('.eme-modal-overlay.active');
-        if (e.key !== 'Tab' || !$open.length) {
-            return;
-        }
-        var $f = $open.find('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])').filter(':visible');
-        if (!$f.length) {
-            return;
-        }
-        var first = $f.get(0), last = $f.get($f.length - 1);
-        if (e.shiftKey && (document.activeElement === first || !$open[0].contains(document.activeElement))) {
-            e.preventDefault();
-            last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-            e.preventDefault();
-            first.focus();
-        }
-    });
-
-    // Open handlers
-    $(document).on('click', '.eme-open-lgpd-modal, .eme-open-modal-btn, #eme-open-modal-home-btn, #eme-open-modal-btn, #eme-footer-lgpd-btn', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        openLgpdModal();
-    });
-
-    // Close handlers (Close button)
-    $(document).on('click', '.eme-modal-close, .eme-modal-close-btn, #eme-close-modal-home-btn, #eme-close-modal-btn', function(e) {
-        e.preventDefault();
-        closeLgpdModal();
-    });
-
-    // Accept handler
-    $(document).on('click', '.eme-modal-accept-btn, #eme-accept-modal-home-btn, #eme-accept-modal-btn', function(e) {
-        e.preventDefault();
-        closeLgpdModal();
-        $('#eme-lgpd-check-home, #eme-lgpd-check, input[name="lgpd_agree"]').prop('checked', true).trigger('change');
-    });
-
-    // Backdrop click
-    $(document).on('click', '.eme-modal-overlay', function(e) {
-        if ($(e.target).hasClass('eme-modal-overlay')) {
-            closeLgpdModal();
-        }
-    });
-
-    // Keyboard ESC key to close
-    $(document).on('keydown', function(e) {
-        if (e.key === 'Escape' && $('.eme-modal-overlay.active').length) {
-            closeLgpdModal();
-        }
+        enviar('event', 'clique_contato', {
+            canal: tipo,
+            pagina: window.location.pathname,
+            rotulo: $.trim($(this).text()).slice(0, 80) || this.getAttribute('aria-label') || ''
+        });
     });
 
 });
 
+/* Ampliação de fotos (Galeria): abre a imagem grande em um <dialog>, com anterior/próxima */
+(function() {
+    var dialog, img, caption, links = [], index = 0;
 
-// ─── 11. Toast Notification System ───────────────────────────────────────────
-window.emeToast = function(message, type) {
-    type = type || 'success';
-    var existing = document.querySelector('.eme-toast');
-    if (existing) existing.remove();
+    function visibleLinks() {
+        return Array.prototype.filter.call(document.querySelectorAll('[data-eme-lightbox]'), function(a) {
+            return a.offsetParent !== null;
+        });
+    }
+    function show(i) {
+        index = (i + links.length) % links.length;
+        var a = links[index];
+        img.src = a.href;
+        img.alt = (a.querySelector('img') || {}).alt || '';
+        caption.textContent = a.getAttribute('data-caption') || '';
+    }
+    function build() {
+        dialog = document.createElement('dialog');
+        dialog.className = 'eme-lightbox';
+        dialog.setAttribute('aria-label', 'Foto ampliada');
+        dialog.innerHTML =
+            '<button type="button" class="eme-lightbox-btn eme-lightbox-close" aria-label="Fechar">' +
+            '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
+            '<button type="button" class="eme-lightbox-btn eme-lightbox-prev" aria-label="Foto anterior">' +
+            '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+            '<figure><img alt="" /><figcaption></figcaption></figure>' +
+            '<button type="button" class="eme-lightbox-btn eme-lightbox-next" aria-label="Próxima foto">' +
+            '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+        document.body.appendChild(dialog);
+        img = dialog.querySelector('img');
+        caption = dialog.querySelector('figcaption');
+        dialog.querySelector('.eme-lightbox-close').addEventListener('click', function() { dialog.close(); });
+        dialog.querySelector('.eme-lightbox-prev').addEventListener('click', function() { show(index - 1); });
+        dialog.querySelector('.eme-lightbox-next').addEventListener('click', function() { show(index + 1); });
+        dialog.addEventListener('click', function(e) { if (e.target === dialog) dialog.close(); });
+        dialog.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') show(index - 1);
+            if (e.key === 'ArrowRight') show(index + 1);
+        });
+        dialog.addEventListener('close', function() { img.removeAttribute('src'); });
+    }
 
-    var toast = document.createElement('div');
-    toast.className = 'eme-toast eme-toast-' + type;
-    
-    toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
-
-    var icon = document.createElement('span');
-    icon.className = 'eme-toast-icon';
-    icon.setAttribute('aria-hidden', 'true');
-    icon.textContent = type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ';
-
-    var msg = document.createElement('span');
-    msg.className = 'eme-toast-msg';
-    msg.textContent = String(message);
-
-    toast.appendChild(icon);
-    toast.appendChild(msg);
-    
-    document.body.appendChild(toast);
-    
-    // Trigger animation
-    requestAnimationFrame(function() {
-        toast.classList.add('eme-toast-visible');
+    document.addEventListener('click', function(e) {
+        var a = e.target.closest ? e.target.closest('[data-eme-lightbox]') : null;
+        // Sem suporte a <dialog>, o link abre a foto grande normalmente.
+        if (!a || typeof HTMLDialogElement === 'undefined' || e.ctrlKey || e.metaKey || e.shiftKey) {
+            return;
+        }
+        e.preventDefault();
+        if (!dialog) build();
+        links = visibleLinks();
+        show(Math.max(0, links.indexOf(a)));
+        dialog.showModal();
     });
-    
-    // Auto-dismiss after 5s
-    setTimeout(function() {
-        toast.classList.remove('eme-toast-visible');
-        toast.classList.add('eme-toast-hiding');
-        setTimeout(function() {
-            if (toast.parentNode) toast.remove();
-        }, 400);
-    }, 5000);
-};
+})();
 
 /* Carrossel de fotos (página de Eventos): botões anterior/próximo sobre a rolagem nativa */
 (function() {

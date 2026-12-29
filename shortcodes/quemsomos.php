@@ -43,7 +43,7 @@ function eme_shortcode_quemsomos($atts) {
                     </div>
                     <div class="eme-about-image-box">
                         <div class="eme-image-card">
-                            <img src="<?php echo esc_url(eme_sized_image_url('https://escolaeme.com/wp-content/uploads/2026/12/eme-quemsomos-professora-e-aluna-tocando-violino-na-eme.jpg', 'medium_large')); ?>" alt="Professora e aluna tocando violino na EME" class="eme-img-fluid" width="768" height="511" decoding="async" loading="lazy" />
+                            <img src="<?php echo esc_url(eme_sized_image_url('https://escolaeme.com/wp-content/uploads/2026/12/eme-quemsomos-professora-e-aluna-tocando-violino-na-eme.jpg', 'medium_large')); ?>"<?php echo eme_img_srcset('https://escolaeme.com/wp-content/uploads/2026/12/eme-quemsomos-professora-e-aluna-tocando-violino-na-eme.jpg', '(max-width: 992px) 100vw, 570px'); ?> alt="Professora e aluna tocando violino na EME" class="eme-img-fluid" width="768" height="511" decoding="async" loading="lazy" />
                             <div class="eme-card-caption">Aulas presenciais e acompanhamento pedagógico contínuo.</div>
                         </div>
                     </div>

@@ -31,7 +31,7 @@ function eme_shortcode_projetos($atts) {
                     
                     <!-- Card 1: Amigos da EME -->
                     <div class="eme-project-card">
-                        <img class="eme-project-photo" src="<?php echo esc_url(eme_sized_image_url('https://escolaeme.com/wp-content/uploads/2026/12/eme-recital-jun-conjunto-de-alunos-no-recital-de-junho-de-2026.jpg', 'medium_large')); ?>" alt="Alunos da EME tocando em conjunto em um recital" width="768" height="512" loading="lazy" decoding="async" />
+                        <img class="eme-project-photo" src="<?php echo esc_url(eme_sized_image_url('https://escolaeme.com/wp-content/uploads/2026/12/eme-recital-jun-conjunto-de-alunos-no-recital-de-junho-de-2026.jpg', 'medium_large')); ?>"<?php echo eme_img_srcset('https://escolaeme.com/wp-content/uploads/2026/12/eme-recital-jun-conjunto-de-alunos-no-recital-de-junho-de-2026.jpg', '(max-width: 768px) 100vw, 380px'); ?> alt="Alunos da EME tocando em conjunto em um recital" width="768" height="512" loading="lazy" decoding="async" />
                         <div class="eme-project-body">
                             <h3>Amigos da EME</h3>
                             <p>
@@ -48,7 +48,7 @@ function eme_shortcode_projetos($atts) {
 
                     <!-- Card 2: Estúdio EME -->
                     <div class="eme-project-card">
-                        <img class="eme-project-photo" src="<?php echo esc_url(eme_sized_image_url('https://escolaeme.com/wp-content/uploads/2026/12/eme-espaco-estudio-de-gravacao-da-eme.jpg', 'medium_large')); ?>" alt="Estúdio de gravação da EME" width="768" height="512" loading="lazy" decoding="async" />
+                        <img class="eme-project-photo" src="<?php echo esc_url(eme_sized_image_url('https://escolaeme.com/wp-content/uploads/2026/12/eme-espaco-estudio-de-gravacao-da-eme.jpg', 'medium_large')); ?>"<?php echo eme_img_srcset('https://escolaeme.com/wp-content/uploads/2026/12/eme-espaco-estudio-de-gravacao-da-eme.jpg', '(max-width: 768px) 100vw, 380px'); ?> alt="Estúdio de gravação da EME" width="768" height="512" loading="lazy" decoding="async" />
                         <div class="eme-project-body">
                             <h3>Estúdio & Gravações</h3>
                             <p>
@@ -65,7 +65,7 @@ function eme_shortcode_projetos($atts) {
 
                     <!-- Card 3: Eventos & Recitais -->
                     <div class="eme-project-card">
-                        <img class="eme-project-photo" src="<?php echo esc_url(eme_sized_image_url('https://escolaeme.com/wp-content/uploads/2026/12/eme-casa-aberta-2-daniel-faria-sexteto-na-ii-casa-aberta.jpg', 'medium_large')); ?>" alt="Daniel Faria Sexteto na II Casa Aberta" width="768" height="512" loading="lazy" decoding="async" />
+                        <img class="eme-project-photo" src="<?php echo esc_url(eme_sized_image_url('https://escolaeme.com/wp-content/uploads/2026/12/eme-casa-aberta-2-daniel-faria-sexteto-na-ii-casa-aberta.jpg', 'medium_large')); ?>"<?php echo eme_img_srcset('https://escolaeme.com/wp-content/uploads/2026/12/eme-casa-aberta-2-daniel-faria-sexteto-na-ii-casa-aberta.jpg', '(max-width: 768px) 100vw, 380px'); ?> alt="Daniel Faria Sexteto na II Casa Aberta" width="768" height="512" loading="lazy" decoding="async" />
                         <div class="eme-project-body">
                             <h3>Eventos & Casa Aberta</h3>
                             <p>

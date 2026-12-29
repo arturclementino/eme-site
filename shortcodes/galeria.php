@@ -147,13 +147,16 @@ function eme_shortcode_galeria($atts) {
                     <button type="button" class="eme-filter-btn" aria-pressed="false" data-gallery-filter="recitais">Recitais</button>
                     <button type="button" class="eme-filter-btn" aria-pressed="false" data-gallery-filter="casa-aberta">Projeto Casa Aberta</button>
                 </div>
+                <p class="eme-sr-only" role="status" data-eme-filter-status></p>
 
                 <!-- Grid de Galeria -->
                 <div class="eme-grid-3 eme-gallery-grid">
                     <?php foreach ($midias as $item): ?>
                         <div class="eme-gallery-card" data-gallery-cat="<?php echo esc_attr($item['categoria']); ?>">
                             <div class="eme-gallery-img-box">
-                                <img src="<?php echo esc_url(eme_sized_image_url($item['url'], 'medium_large')); ?>" alt="<?php echo esc_attr($item['legenda']); ?>" width="768" height="512" loading="lazy" decoding="async" />
+                                <a class="eme-gallery-zoom" href="<?php echo esc_url(eme_sized_image_url($item['url'], 'large')); ?>" data-eme-lightbox data-caption="<?php echo esc_attr($item['titulo'] . ' — ' . $item['legenda']); ?>" aria-label="<?php echo esc_attr('Ampliar foto: ' . $item['titulo']); ?>">
+                                <img src="<?php echo esc_url(eme_sized_image_url($item['url'], 'medium_large')); ?>"<?php echo eme_img_srcset($item['url'], '(max-width: 992px) 50vw, 380px'); ?> alt="<?php echo esc_attr($item['legenda']); ?>" width="768" height="512" loading="lazy" decoding="async" />
+                                </a>
                                 <span class="eme-gallery-badge"><?php echo esc_html($item['cat_label']); ?></span>
                             </div>
                             <div class="eme-gallery-content">

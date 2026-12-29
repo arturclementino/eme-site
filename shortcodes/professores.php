@@ -30,6 +30,41 @@ function eme_split_bio($bio, $limite = 120) {
     return array($inicio, mb_substr($bio, mb_strlen($inicio)));
 }
 
+/**
+ * Grupos de instrumento usados no filtro da página, na ordem em que aparecem.
+ *
+ * @return array<string, array{label: string, regex: string}>
+ */
+function eme_prof_grupos() {
+    return array(
+        'violao'      => array('label' => 'Violão e Guitarra', 'regex' => '/viol[ãa]o|guitarra|cavaquinho/iu'),
+        'piano'       => array('label' => 'Piano', 'regex' => '/piano|teclado/iu'),
+        'canto'       => array('label' => 'Canto', 'regex' => '/canto/iu'),
+        'bateria'     => array('label' => 'Bateria', 'regex' => '/bateria|percuss/iu'),
+        'cordas'      => array('label' => 'Violino e Violoncelo', 'regex' => '/violino|viola\b|violoncelo/iu'),
+        'contrabaixo' => array('label' => 'Contrabaixo', 'regex' => '/contrabaixo/iu'),
+        'sopros'      => array('label' => 'Sopros', 'regex' => '/flauta|sax|sopro/iu'),
+        'infantil'    => array('label' => 'Musicalização', 'regex' => '/musicaliza/iu'),
+        'teoria'      => array('label' => 'Teoria e Harmonia', 'regex' => '/teoria|harmonia/iu'),
+    );
+}
+
+/**
+ * Grupos (chaves de eme_prof_grupos()) a que um professor pertence, a partir do texto de instrumentos.
+ *
+ * @param string $instr Ex.: "Violino e Viola".
+ * @return string[]
+ */
+function eme_prof_grupos_de($instr) {
+    $grupos = array();
+    foreach (eme_prof_grupos() as $chave => $grupo) {
+        if (preg_match($grupo['regex'], $instr)) {
+            $grupos[] = $chave;
+        }
+    }
+    return $grupos;
+}
+
 function eme_shortcode_professores($atts) {
     $professores = [
         [
@@ -284,14 +319,20 @@ function eme_shortcode_professores($atts) {
 
                 <!-- Grid de Cards dos Professores (Ordem Alfabética) -->
                 <h2 class="eme-sr-only">Corpo docente</h2>
+                <div class="eme-filter-bar" role="group" aria-label="Filtrar professores por instrumento">
+                    <button type="button" class="eme-filter-btn active" aria-pressed="true" data-prof-filter="all">Todos</button>
+                    <?php foreach (eme_prof_grupos() as $grupo_chave => $grupo): ?>
+                        <button type="button" class="eme-filter-btn" aria-pressed="false" data-prof-filter="<?php echo esc_attr($grupo_chave); ?>"><?php echo esc_html($grupo['label']); ?></button>
+                    <?php endforeach; ?>
+                </div>
+                <p class="eme-sr-only" role="status" data-eme-filter-status></p>
                 <div class="eme-grid-3 eme-prof-grid">
                     <?php foreach ($professores as $prof): 
                         $primeiro_nome = explode(' ', $prof['nome'])[0];
                         list($bio_inicio, $bio_resto) = eme_split_bio($prof['bio']);
-                        $wa_mensagem = urlencode("Olá! Gostaria de agendar uma aula com o(a) professor(a) " . $prof['nome'] . " na EME.");
-                        $wa_link = "https://wa.me/5531984201358?text=" . $wa_mensagem;
+                        $wa_link = eme_wa_link('Olá! Gostaria de agendar uma aula com o(a) professor(a) ' . $prof['nome'] . ' na EME.');
                     ?>
-                        <div class="eme-prof-card">
+                        <div class="eme-prof-card" data-prof-grupos="<?php echo esc_attr(implode(' ', eme_prof_grupos_de($prof['instr']))); ?>">
                             <div class="eme-prof-header">
                                 <div class="eme-prof-avatar">
                                     <?php if (!empty($prof['foto'])): ?>
@@ -314,7 +355,7 @@ function eme_shortcode_professores($atts) {
                                 <div class="eme-prof-bio-box">
                                     <?php if ($bio_resto !== ''): ?>
                                         <p class="eme-prof-bio eme-bio-truncated"><?php echo esc_html($bio_inicio); ?><span class="eme-bio-dots">…</span><span class="eme-bio-rest"><?php echo esc_html($bio_resto); ?></span></p>
-                                        <button type="button" class="eme-bio-toggle-btn" aria-expanded="false">Ler mais (+)</button>
+                                        <button type="button" class="eme-bio-toggle-btn" aria-expanded="false" aria-label="<?php echo esc_attr('Ler a bio completa de ' . $prof['nome']); ?>">Ler mais</button>
                                     <?php else: ?>
                                         <p class="eme-prof-bio"><?php echo esc_html($bio_inicio); ?></p>
                                     <?php endif; ?>

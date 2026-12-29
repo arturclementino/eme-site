@@ -3,6 +3,29 @@
    Versão: 1.1.0 | Revisão Mobile & Design
    ========================================================================== */
 
+/* ─── Fontes locais (variáveis, subconjunto latino) ─────────────────────── */
+@font-face {
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url('../fonts/montserrat-latin-variable.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Source Sans 3';
+    font-style: normal;
+    font-weight: 300 600;
+    font-display: swap;
+    src: url('../fonts/source-sans-3-latin-variable.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Source Sans 3';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/source-sans-3-latin-italic.woff2') format('woff2');
+}
+
 /* ─── Tokens de Design ──────────────────────────────────────────────────── */
 :root {
     --verde-escuro:    #0F2E23;
@@ -2441,8 +2464,8 @@ header:not(.eme-main-header),
     .eme-back-to-top {
         bottom: 74px !important;
         right: 18px !important;
-        width: 38px !important;
-        height: 38px !important;
+        width: 44px !important;
+        height: 44px !important;
     }
 }
 
@@ -3973,3 +3996,119 @@ body .eme-prof-form .eme-detail-label { display: block; margin: 0 0 4px; font-si
 body .eme-bio-toggle-btn:hover, body .eme-bio-toggle-btn:focus { color: var(--terracota-texto); text-decoration: underline; }
 .eme-prof-bio.eme-bio-expanded { margin-bottom: 6px; }
 body .eme-faq-question:hover, body .eme-faq-question:focus { color: var(--verde-escuro); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Revisão dez/2026: ampliação de fotos, alvos de toque e textos auxiliares
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Galeria: a foto é um link que abre a versão grande */
+.eme-gallery-zoom {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-in;
+}
+.eme-gallery-zoom:focus-visible {
+    outline: 3px solid var(--ambar);
+    outline-offset: -3px;
+}
+
+.eme-lightbox {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 56px 16px 16px;
+    border: 0;
+    background: rgba(9, 31, 23, 0.94);
+    color: var(--branco-puro);
+}
+.eme-lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.eme-lightbox::backdrop {
+    background: rgba(9, 31, 23, 0.94);
+}
+.eme-lightbox figure {
+    margin: 0;
+    max-width: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+.eme-lightbox img {
+    max-width: 100%;
+    max-height: calc(100dvh - 140px);
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    object-fit: contain;
+}
+.eme-lightbox figcaption {
+    max-width: 720px;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--off-white);
+}
+body .eme-lightbox-btn {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: var(--branco-puro);
+    color: var(--verde-escuro);
+    cursor: pointer;
+}
+body .eme-lightbox-btn:hover,
+body .eme-lightbox-btn:focus-visible {
+    background: var(--ambar-ouro);
+    color: var(--verde-escuro);
+}
+.eme-lightbox-close { top: 8px; right: 12px; }
+.eme-lightbox-prev  { left: 12px; top: 50%; transform: translateY(-50%); }
+.eme-lightbox-next  { right: 12px; top: 50%; transform: translateY(-50%); }
+
+/* Alternativa ao formulário do Emusys e e-mails por assunto (Contato) */
+.eme-form-alt {
+    margin: 14px 0 0;
+    font-size: 15px;
+    color: var(--cinza-suave);
+}
+.eme-form-alt a {
+    color: var(--terracota-texto);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.eme-info-extra {
+    margin: 12px 0 0;
+}
+
+/* Alvos de toque com pelo menos 44 px */
+body .eme-info-link,
+body .eme-prev-album-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+/* Rótulo "Formação" dos cards de professores: 12 px era pequeno demais */
+body .eme-prof-form .eme-detail-label {
+    font-size: 13px;
+}
+body .eme-bio-toggle-btn {
+    min-height: 44px;
+}

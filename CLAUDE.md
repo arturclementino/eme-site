@@ -31,11 +31,17 @@ Uma alteração só está concluída depois de: Git + envio à Hostinger + limpe
    e conferir que o conteúdo novo aparece no HTML.
 
 ## Arquitetura
-- `functions.php`: enfileira CSS/JS com versão por `filemtime()`; remove fontes, JS e header do Elementor no front;
-  carrega os shortcodes da lista `$eme_shortcodes`; meta description/OpenGraph por página + JSON-LD; títulos curtos.
-- `page-<slug>.php` renderiza o shortcode da página e ignora o conteúdo do Elementor. `page.php` é o fallback por slug.
-- `header.php` (menu, dropdown Projetos) e `footer.php` (3 colunas, modal LGPD global, botão WhatsApp, back-to-top).
-- `assets/css/style.css`: design system (tokens em `:root`). `assets/js/main.js`: menu, filtros, FAQ, reveal, LGPD, toast.
+- `functions.php`: dados institucionais em constantes (`EME_WHATSAPP_NUMERO`, `EME_EMAIL_*`, `EME_INSTAGRAM_URL`,
+  `EME_SYMPLA_URL`, `EME_EMUSYS_FORM_URL`) e `eme_wa_link('mensagem')`: use-os, não escreva o número ou os links à mão.
+  Enfileira CSS/JS com versão por `filemtime()`; nas páginas do tema remove o CSS/JS do Elementor e o CSS de blocos;
+  carrega os shortcodes da lista `$eme_shortcodes`; meta description/OpenGraph por página + JSON-LD; títulos curtos;
+  cabeçalhos de segurança e bloqueio de `/author/`.
+- `page.php` renderiza o shortcode pelo slug (mapa `$eme_page_shortcodes`) e ignora o conteúdo do Elementor;
+  `front-page.php` é a Home. Página nova = entrada no mapa + em `eme_seo_pages()`.
+- `header.php` (menu fixo no código, dropdown Projetos) e `footer.php` (3 colunas, botão WhatsApp, back-to-top).
+- `assets/css/style.css`: design system (tokens em `:root`) e `@font-face`. `assets/fonts/`: Montserrat e Source Sans 3
+  em `.woff2` (sem Google Fonts). `assets/js/main.js`: menu, filtros, FAQ, reveal, ampliação de fotos, eventos de clique no GA.
+- Fotos: `eme_sized_image_url()` + `eme_img_srcset()` (srcset limitado a 768 px).
 
 | Página | Slug | Shortcode | Arquivo |
 |---|---|---|---|
@@ -52,12 +58,13 @@ Uma alteração só está concluída depois de: Git + envio à Hostinger + limpe
 | Contato | `/contato` | `[eme_contato]` (iframe Emusys) | `shortcodes/contato.php` |
 
 Shortcodes novos precisam entrar na lista `$eme_shortcodes` do `functions.php`.
-Legado (não carregado): `shortcodes/aulas.php`, `shortcodes/blog.php`, `assets/images/logo-eme.png`.
+Legado removido do repositório em dez/2026, mas ainda no servidor (o deploy não apaga arquivos): `shortcodes/aulas.php`,
+`shortcodes/blog.php`, `assets/images/logo-eme.png` e os antigos `page-<slug>.php`. Apagar pelo Gerenciador de Arquivos.
 
 ## Design system (manter)
 - Cores: verde-escuro `#0F2E23`, verde `#1B4332`, verde-claro `#2D6A4F`, terracota `#C17B4A`,
   âmbar `#D97706`, âmbar-ouro `#E5A93C`, off-white `#FDFBF7`, grafite `#22252A`. Use as variáveis CSS, não hex soltos.
-- Tipografia **100% sans-serif**: `Montserrat` (títulos) e `Source Sans 3` (corpo). **Não** reintroduzir `Cinzel`.
+- Tipografia **100% sans-serif**: `Montserrat` (títulos) e `Source Sans 3` (corpo), servidas de `assets/fonts/`. **Não** reintroduzir `Cinzel` nem Google Fonts.
 - **Sem emojis**: ícones SVG inline (helper `eme_get_instrument_svg()` em `functions.php`). Corpo de texto sem excesso de negrito.
 - Mobile-first. Não exibir contadores fixos de modalidades ("27 modalidades" foi removido de propósito).
 
@@ -77,9 +84,15 @@ Legado (não carregado): `shortcodes/aulas.php`, `shortcodes/blog.php`, `assets/
 Resolvido em dez/2026: form da Home migrado para o iframe Emusys (handler `eme_submit_contact` removido),
 `emeToast` com `textContent`, colisão `eme_projetos`, shortcodes carregados por lista explícita em `functions.php`,
 `politicas` no `page.php`, OpenGraph/Twitter por página (`eme_seo_pages()`), JSON-LD da escola + FAQPage.
+Também em dez/2026: fontes locais, fotos reais em Home/Eventos/Galeria/Quem Somos/Estúdio, filtro por instrumento em
+Professores, ampliação de fotos na Galeria, modal LGPD removido (a política é a página `/politicas`).
 Pendente:
-1. Fotos reais (galeria, eventos, home, quem somos) e uma imagem de compartilhamento 1200×630 (`EME_SHARE_IMAGE`).
-2. Agenda de Eventos ainda fixa em `shortcodes/eventos.php`.
-3. Reduzir estilos inline, `<script>` inline nos shortcodes e o uso de `!important`.
+1. Fora do tema (wp-admin): desativar os snippets de CSS e o botão de WhatsApp duplicado no WPCode; aviso de cookies
+   antes do Analytics; regenerar miniaturas (tamanho `eme-thumb`, 480 px); apagar `readme.html` e os arquivos legados.
+2. Conteúdo a confirmar com a coordenação: idade da musicalização (3 ou 4 anos), aulas aos sábados, lista de modalidades
+   do FAQ x página Aulas, percentual de bolsas, depoimentos da Home, texto jurídico da política de privacidade.
+3. Imagem de compartilhamento 1200×630 (`EME_SHARE_IMAGE`) e foto no hero da Home.
+4. Agenda de Eventos e demais dados (professores, galeria) ainda fixos nos shortcodes.
+5. Reduzir o uso de `!important` (depende do item 1) e o CSS sem uso (formulários antigos, modal, toast).
 
 `AGENTS.md` e `.agents/rules/` são as regras usadas pela ferramenta anterior (Antigravity). Este arquivo prevalece.

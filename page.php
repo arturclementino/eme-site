@@ -1,64 +1,38 @@
 <?php
 /**
- * Template Name: Page EME Fallback
+ * Template de todas as páginas: renderiza o shortcode do tema correspondente ao slug.
+ * Páginas fora do mapa mostram o conteúdo normal do WordPress.
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
+$eme_page_shortcodes = array(
+    'home'          => 'eme_home',
+    'quem-somos'    => 'eme_quemsomos',
+    'aulas'         => 'eme_cursos',
+    'professores'   => 'eme_professores',
+    'eventos'       => 'eme_eventos',
+    'projetos'      => 'eme_projetos',
+    'amigos-da-eme' => 'eme_amigos',
+    'estudio'       => 'eme_estudio',
+    'galeria'       => 'eme_galeria',
+    'faq'           => 'eme_faq',
+    'contato'       => 'eme_contato',
+    'politicas'     => 'eme_politicas',
+);
+
 get_header();
 
-if (have_posts()) {
-    while (have_posts()) {
-        the_post();
-        $slug = get_post_field('post_name', get_the_ID());
-
-        switch ($slug) {
-            case 'home':
-                echo do_shortcode('[eme_home]');
-                break;
-            case 'contato':
-                echo do_shortcode('[eme_contato]');
-                break;
-            case 'professores':
-                echo do_shortcode('[eme_professores]');
-                break;
-            case 'quem-somos':
-                echo do_shortcode('[eme_quemsomos]');
-                break;
-            case 'eventos':
-                echo do_shortcode('[eme_eventos]');
-                break;
-            case 'galeria':
-                echo do_shortcode('[eme_galeria]');
-                break;
-            case 'aulas':
-            case 'cursos':
-                echo do_shortcode('[eme_cursos]');
-                break;
-            case 'faq':
-                echo do_shortcode('[eme_faq]');
-                break;
-            case 'amigos-da-eme':
-                echo do_shortcode('[eme_amigos]');
-                break;
-            case 'estudio':
-                echo do_shortcode('[eme_estudio]');
-                break;
-            case 'projetos':
-                echo do_shortcode('[eme_projetos]');
-                break;
-            case 'politicas':
-                echo do_shortcode('[eme_politicas]');
-                break;
-            default:
-                the_content();
-                break;
-        }
+while (have_posts()) {
+    the_post();
+    $eme_slug = (string) get_post_field('post_name', get_the_ID());
+    if (isset($eme_page_shortcodes[$eme_slug])) {
+        echo do_shortcode('[' . $eme_page_shortcodes[$eme_slug] . ']');
+    } else {
+        the_content();
     }
-} else {
-    echo do_shortcode('[eme_home]');
 }
 
 get_footer();

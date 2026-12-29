@@ -73,7 +73,7 @@ function eme_shortcode_home($atts) {
                         <a href="<?php echo esc_url(home_url('/quem-somos')); ?>" class="eme-btn-outline eme-mt-sm">Conheça nossa história &rarr;</a>
                     </div>
                     <div class="eme-home-about-img">
-                        <img src="<?php echo esc_url(eme_sized_image_url('https://escolaeme.com/wp-content/uploads/2026/12/eme-home-professora-e-aluno-em-aula-de-violino-na-eme.jpg', 'medium_large')); ?>" alt="Professora e aluno em aula de violino na EME" class="eme-img-card" width="768" height="511" decoding="async" loading="lazy" />
+                        <img src="<?php echo esc_url(eme_sized_image_url('https://escolaeme.com/wp-content/uploads/2026/12/eme-home-professora-e-aluno-em-aula-de-violino-na-eme.jpg', 'medium_large')); ?>"<?php echo eme_img_srcset('https://escolaeme.com/wp-content/uploads/2026/12/eme-home-professora-e-aluno-em-aula-de-violino-na-eme.jpg', '(max-width: 992px) 100vw, 570px'); ?> alt="Professora e aluno em aula de violino na EME" class="eme-img-card" width="768" height="511" decoding="async" loading="lazy" />
                     </div>
                 </div>
             </div>
@@ -218,7 +218,7 @@ function eme_shortcode_home($atts) {
                 <div class="eme-home-events-grid">
                     <?php foreach ($eme_home_eventos as $ev): ?>
                         <article class="eme-home-event-card">
-                            <img src="<?php echo esc_url(eme_sized_image_url($ev['img'], 'medium_large')); ?>" alt="<?php echo esc_attr($ev['titulo']); ?>" width="768" height="512" loading="lazy" decoding="async" />
+                            <img src="<?php echo esc_url(eme_sized_image_url($ev['img'], 'medium_large')); ?>"<?php echo eme_img_srcset($ev['img'], '(max-width: 768px) 100vw, 380px'); ?> alt="<?php echo esc_attr($ev['titulo']); ?>" width="768" height="512" loading="lazy" decoding="async" />
                             <div class="eme-home-event-body">
                                 <span class="eme-home-event-date"><?php echo esc_html($ev['data']); ?></span>
                                 <h3><?php echo esc_html($ev['titulo']); ?></h3>
@@ -283,7 +283,8 @@ function eme_shortcode_home($atts) {
                     </div>
                     <div class="eme-lead-form-box eme-lead-form-emusys">
                         <h3>Agende sua Visita Presencial</h3>
-                        <iframe src="https://web.emusys.com.br/eme/Zm9ybV9sZWFkcy8x" title="Formulário de agendamento de visita da EME (Emusys)" class="eme-emusys-iframe" loading="lazy"></iframe>
+                        <iframe src="<?php echo esc_url(EME_EMUSYS_FORM_URL); ?>" title="Formulário de agendamento de visita da EME (Emusys)" class="eme-emusys-iframe" loading="lazy"></iframe>
+                        <p class="eme-form-alt">O formulário não abriu? <a href="<?php echo esc_url(eme_wa_link('Olá! Gostaria de agendar uma visita à EME.')); ?>" target="_blank" rel="noopener noreferrer">Fale com a secretaria pelo WhatsApp</a>.</p>
                     </div>
                 </div>
             </div>

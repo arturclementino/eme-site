@@ -7,6 +7,40 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// 0. Dados institucionais em um só lugar (usados por header, footer, shortcodes e JSON-LD).
+define('EME_WHATSAPP_NUMERO', '5531984201358');
+define('EME_WHATSAPP_EXIBICAO', '(31) 98420-1358');
+define('EME_EMAIL_CONTATO', 'contato@escolaeme.com');
+define('EME_EMAIL_COORDENACAO', 'coordenacao@escolaeme.com');
+define('EME_EMAIL_FINANCEIRO', 'financeiro@escolaeme.com');
+define('EME_INSTAGRAM_URL', 'https://www.instagram.com/eme.esperanca/');
+define('EME_SYMPLA_URL', 'https://www.sympla.com.br/produtor/escolaeme');
+define('EME_EMUSYS_FORM_URL', 'https://web.emusys.com.br/eme/Zm9ybV9sZWFkcy8x');
+
+/**
+ * Link do WhatsApp da secretaria com a mensagem já preenchida.
+ *
+ * @param string $mensagem Texto inicial da conversa (sem codificar).
+ * @return string URL (passe por esc_url() ao imprimir).
+ */
+function eme_wa_link($mensagem = '') {
+    $url = 'https://wa.me/' . EME_WHATSAPP_NUMERO;
+    return $mensagem !== '' ? $url . '?text=' . rawurlencode($mensagem) : $url;
+}
+
+/**
+ * Indica se a requisição atual é uma página montada pelos shortcodes do tema
+ * (as que constam em eme_seo_pages()), onde o CSS de blocos e do Elementor não é usado.
+ *
+ * @return bool
+ */
+function eme_is_theme_page() {
+    if (is_404()) {
+        return true;
+    }
+    return function_exists('eme_seo_slug') && isset(eme_seo_pages()[eme_seo_slug()]);
+}
+
 // 1. Carregar estilos e scripts do tema com versionamento por modificação de arquivo (filemtime)
 add_action('wp_enqueue_scripts', function() {
     $theme_dir = get_stylesheet_directory();
@@ -19,8 +53,8 @@ add_action('wp_enqueue_scripts', function() {
     // Parent Theme CSS
     wp_enqueue_style('hello-elementor-parent', get_template_directory_uri() . '/style.css', array(), '1.0.0');
 
-    // Google Fonts Sans-Serif (Montserrat para títulos/marca e Source Sans 3 para textos de leitura fluida)
-    wp_enqueue_style('eme-fonts', 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap', array(), null);
+    // Fontes: Montserrat e Source Sans 3 ficam no próprio tema (assets/fonts, @font-face em
+    // assets/css/style.css). Nenhuma chamada ao Google Fonts.
 
     // EME Child Styles
     wp_enqueue_style('eme-root-style', $theme_uri . '/style.css', array('hello-elementor-parent'), $style_ver);
@@ -47,8 +81,62 @@ add_action('wp_enqueue_scripts', function() {
         foreach (array('elementor-frontend', 'elementor-frontend-modules', 'elementor-webpack-runtime', 'elementor-waypoints', 'elementor-dialog') as $handle) {
             wp_dequeue_script($handle);
         }
+
+        // Nas páginas do tema, o CSS de blocos do WordPress e o do Elementor (Kit com Roboto e
+        // cores padrão, ~40 KB inline) não estilizam nada: o HTML vem dos shortcodes.
+        if (eme_is_theme_page()) {
+            foreach (array('wp-block-library', 'wp-block-library-theme', 'global-styles', 'classic-theme-styles') as $handle) {
+                wp_dequeue_style($handle);
+            }
+            foreach ((array) wp_styles()->queue as $handle) {
+                if (strpos($handle, 'elementor-') === 0) {
+                    wp_dequeue_style($handle);
+                }
+            }
+            remove_action('wp_footer', 'wp_enqueue_global_styles', 1);
+        }
     }
 }, 9999);
+
+// Pré-carrega as duas fontes usadas acima da dobra (títulos e corpo).
+add_action('wp_head', function() {
+    $fonts = get_stylesheet_directory_uri() . '/assets/fonts/';
+    foreach (array('montserrat-latin-variable.woff2', 'source-sans-3-latin-variable.woff2') as $file) {
+        echo '<link rel="preload" href="' . esc_url($fonts . $file) . '" as="font" type="font/woff2" crossorigin />' . "\n";
+    }
+}, 1);
+
+// Limpeza do <head>: sem blog, os feeds não têm uso; versão do WordPress e atalhos de edição remota não devem aparecer.
+add_action('after_setup_theme', function() {
+    remove_action('wp_head', 'feed_links', 2);
+    remove_action('wp_head', 'feed_links_extra', 3);
+    remove_action('wp_head', 'rsd_link');
+    remove_action('wp_head', 'wlwmanifest_link');
+    remove_action('wp_head', 'wp_generator');
+    remove_action('wp_head', 'wp_shortlink_wp_head', 10);
+    remove_action('template_redirect', 'wp_shortlink_header', 11);
+});
+
+// Segurança: arquivos de autor revelam o login dos usuários (/?author=1 -> /author/<login>/).
+add_action('template_redirect', function() {
+    if (is_author()) {
+        wp_safe_redirect(home_url('/'), 301);
+        exit;
+    }
+}, 1);
+
+// Segurança: cabeçalhos HTTP básicos em todas as respostas do front.
+add_action('send_headers', function() {
+    if (is_admin() || headers_sent()) {
+        return;
+    }
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('X-Frame-Options: SAMEORIGIN');
+    if (is_ssl()) {
+        header('Strict-Transport-Security: max-age=31536000');
+    }
+});
 
 /**
  * Indica se a requisição atual é o editor/preview do Elementor (onde o JS dele é necessário).
@@ -89,7 +177,7 @@ unset($eme_shortcodes, $eme_shortcode, $eme_file);
 
 // Forçar e-mail remetente oficial contato@escolaeme.com para todas as mensagens de sistema
 add_filter('wp_mail_from', function($original_email) {
-    return 'contato@escolaeme.com';
+    return EME_EMAIL_CONTATO;
 });
 add_filter('wp_mail_from_name', function($original_name) {
     return 'Escola de Música Esperança — EME';
@@ -105,7 +193,7 @@ add_filter('wp_mail_from_name', function($original_name) {
  */
 function eme_seo_pages() {
     return array(
-        'home'          => array('tab' => 'EME — Escola de Música', 'title' => 'Escola de Música Esperança — EME', 'desc' => 'Aulas de música em Belo Horizonte (Padre Eustáquio): violão, piano, canto, bateria, cordas e musicalização infantil, para crianças, jovens e adultos.'),
+        'home'          => array('tab' => 'Escola de Música em BH', 'title' => 'Escola de Música Esperança — EME', 'desc' => 'Aulas de música em Belo Horizonte (Padre Eustáquio): violão, piano, canto, bateria, cordas e musicalização infantil, para crianças, jovens e adultos.'),
         'quem-somos'    => array('tab' => 'Quem somos — EME', 'title' => 'Quem Somos — EME', 'desc' => 'Conheça a história, a missão e a proposta pedagógica da Escola de Música Esperança, em Belo Horizonte.'),
         'aulas'         => array('tab' => 'Aulas de música em BH', 'title' => 'Aulas de música em Belo Horizonte — EME', 'desc' => 'Violão, guitarra, piano, canto, bateria, violino, contrabaixo, sopros, musicalização infantil e prática de banda na EME.'),
         'professores'   => array('tab' => 'Professores — EME', 'title' => 'Professores de música — EME', 'desc' => 'Conheça os professores da EME: músicos com formação acadêmica e experiência em palco, orquestras e estúdio.'),
@@ -181,6 +269,9 @@ add_action('wp_head', function() {
     }
     $seo = eme_seo_current();
 
+    // Plugins (Site Kit etc.) também imprimem <meta name="generator"> com a versão: remove.
+    $head = preg_replace('/<meta\s+name=["\']generator["\'][^>]*>\s*/i', '', $head);
+
     $plugin_desc = '';
     if (preg_match('/<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)["\']/i', $head, $m)) {
         $plugin_desc = html_entity_decode($m[1], ENT_QUOTES, 'UTF-8');
@@ -233,8 +324,8 @@ function eme_print_schema() {
             'url'       => home_url('/'),
             'logo'      => $logo,
             'image'     => $logo,
-            'telephone' => '+55-31-98420-1358',
-            'email'     => 'contato@escolaeme.com',
+            'telephone' => '+' . EME_WHATSAPP_NUMERO,
+            'email'     => EME_EMAIL_CONTATO,
             'address'   => array(
                 '@type'           => 'PostalAddress',
                 'streetAddress'   => 'Rua Bonaparte, 86',
@@ -250,7 +341,7 @@ function eme_print_schema() {
                 'opens'     => '08:00',
                 'closes'    => '22:00',
             ),
-            'sameAs'         => array('https://www.instagram.com/eme.esperanca/'),
+            'sameAs'         => array(EME_INSTAGRAM_URL, EME_SYMPLA_URL),
             'parentOrganization' => array('@type' => 'Organization', 'name' => 'Igreja Esperança'),
         ),
     );
@@ -371,7 +462,7 @@ function eme_get_instrument_svg($key, $size = 36) {
  * @return string
  */
 function eme_sized_image_url($url, $size = 'medium') {
-    $id = attachment_url_to_postid($url);
+    $id = eme_attachment_id($url);
     if ($id) {
         $sized = wp_get_attachment_image_url($id, $size);
         if ($sized) {
@@ -380,6 +471,53 @@ function eme_sized_image_url($url, $size = 'medium') {
     }
     return $url;
 }
+
+/**
+ * ID do anexo de uma URL da Biblioteca de Mídia (0 se não existir), com cache por requisição.
+ *
+ * @param string $url URL do arquivo enviado.
+ * @return int
+ */
+function eme_attachment_id($url) {
+    static $cache = array();
+    if (!isset($cache[$url])) {
+        $cache[$url] = (int) attachment_url_to_postid($url);
+    }
+    return $cache[$url];
+}
+
+/**
+ * Atributos srcset/sizes de uma imagem da Biblioteca de Mídia, para o navegador baixar a versão
+ * do tamanho em que a foto aparece (celular não precisa do arquivo de 768 px).
+ * Devolve string vazia se a imagem não estiver na biblioteca.
+ *
+ * @param string $url   URL do arquivo enviado.
+ * @param string $sizes Valor do atributo sizes (largura ocupada na tela).
+ * @return string Atributos já escapados, com espaço inicial.
+ */
+function eme_img_srcset($url, $sizes) {
+    $id = eme_attachment_id($url);
+    $srcset = $id ? wp_get_attachment_image_srcset($id, 'medium_large') : '';
+    if (!$srcset) {
+        return '';
+    }
+    // Nunca oferecer arquivos maiores que o de 768 px usado como src (telas de alta densidade
+    // escolheriam o original e a página ficaria mais pesada do que é hoje).
+    $candidatos = array_filter(explode(', ', $srcset), function($c) {
+        return preg_match('/ (\d+)w$/', $c, $m) && (int) $m[1] <= 768;
+    });
+    if (count($candidatos) < 2) {
+        return '';
+    }
+    $srcset = implode(', ', $candidatos);
+    return ' srcset="' . esc_attr($srcset) . '" sizes="' . esc_attr($sizes) . '"';
+}
+
+// Miniatura intermediária (480 px) para cards e galeria em celulares. Vale para novos envios;
+// as fotos já enviadas precisam ter as miniaturas regeneradas para ganhar este tamanho.
+add_action('after_setup_theme', function() {
+    add_image_size('eme-thumb', 480, 0, false);
+});
 
 /**
  * 12. Tag do contêiner de conteúdo aberto no header.php e fechado no footer.php.
